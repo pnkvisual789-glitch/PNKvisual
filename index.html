@@ -7,6 +7,59 @@
 <meta name="description" content="PNKvisual - Bilingual Competitive Exam Preparation, Visual Learning, Study Notes, Current Affairs and Online Tests.">
 <title>PNKvisual | Visual Learning Platform</title>
 
+/* MOBILE BOTTOM NAVIGATION */
+body {
+  padding-bottom: 85px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -3px 15px rgba(0,0,0,.12);
+  z-index: 9999;
+  border-top: 1px solid #e5eaf1;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: #66758a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.bottom-nav a span {
+  font-size: 21px;
+}
+
+.bottom-nav a.active {
+  color: #1765ad;
+}
+
+.bottom-nav a:active {
+  transform: scale(.95);
+}
+
+@media(min-width:768px) {
+  .bottom-nav {
+    max-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 15px 15px 0 0;
+  }
+}
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -152,7 +205,51 @@ section{padding:32px 5%}
   <p>Hindi + English | All Competitive Exams</p>
   <p class="small">© 2026 PNKvisual. All Rights Reserved.</p>
   <p class="small">Educational platform for learning and exam preparation.</p>
+
+<section id="about">
+  <h2 class="section-title">About PNKvisual</h2>
+  <p class="sub">
+    Your Bilingual Competitive Exam Learning Platform.
+    हिंदी और English में बेहतर शिक्षा।
+  </p>
+  <div class="card">
+    <h3>Learn With PNKvisual</h3>
+    <p>Visual Learning, Study Materials,
+    Current Affairs and Online Test Preparation.</p>
+  </div>
+</section>
 </footer>
+
+<!-- PNKvisual Fixed Bottom Navigation -->
+
+<div class="bottom-nav">
+
+  <a href="#home" class="active">
+    <span>🏠</span>
+    Home
+  </a>
+
+  <a href="#subjects">
+    <span>📚</span>
+    Study
+  </a>
+
+  <a href="#current">
+    <span>📰</span>
+    News
+  </a>
+
+  <a href="#tests">
+    <span>📝</span>
+    Test
+  </a>
+
+  <a href="#about">
+    <span>👤</span>
+    Profile
+  </a>
+
+</div>
 
 </body>
 </html>
