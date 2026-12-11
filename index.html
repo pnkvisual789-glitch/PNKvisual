@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PNKvisual | Visual Learning Platform</title>
-<meta name="description" content="PNKvisual - Bilingual Competitive Exam Preparation for UPSC, SSC, Railway, JPSC and all exams. Visual Learning, HD Notes, Current Affairs and Online Tests.">
+<meta name="description" content="PNKvisual - Bilingual Competitive Exam Preparation for UPSC, SSC, Railway, JPSC and all exams.">
 <meta name="keywords" content="PNKvisual, UPSC, SSC, Railway, JPSC, Current Affairs, Hindi English Study, Online Mock Test">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -21,7 +21,7 @@ nav{display:flex;align-items:center;gap:17px}nav a{color:white;font-size:13px}na
 .hero h1{font-size:40px;margin-bottom:10px}.hero h1 span{color:#ffd16b}.hero h2{font-size:21px}
 .hero p{max-width:700px;margin:15px auto;color:#e1ebf7}
 .btn{display:inline-block;padding:12px 22px;background:#f5bd55;color:#102b50;border-radius:7px;font-weight:bold;margin:8px 5px;border:0;cursor:pointer}
-.btn-white{background:white}
+.btn-white{background:white}.btn-blue{background:#1765ad;color:white}.btn-dark{background:#102b50;color:white}
 section{padding:42px 6%}
 .section-title{text-align:center;font-size:27px;color:#102b50;margin-bottom:8px}
 .sub{text-align:center;color:#687990;margin-bottom:27px;font-size:14px}
@@ -46,7 +46,7 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 .auth-card h2{text-align:center;color:#102b50;margin-bottom:8px}
 .auth-card input{width:100%;padding:13px;margin:8px 0;border:1px solid #d7e1ed;border-radius:8px;font-size:15px}
 .auth-card input:focus{outline:2px solid #b9d5f1}
-.auth-card .btn{width:100%;margin:10px 0}
+.auth-card .btn{width:100%;margin:8px 0}
 .auth-switch{text-align:center;margin-top:12px;font-size:14px}
 .auth-switch button{background:none;border:0;color:#1765ad;font-weight:bold;cursor:pointer;font-size:14px}
 #authMessage{text-align:center;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
@@ -63,6 +63,12 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 .admin-note{margin-top:15px;padding:12px;background:#fff8e8;border:1px solid #f1d99c;border-radius:8px;font-size:12px;color:#6b5524}
 #accountDebug{margin-top:12px;padding:12px;background:#eef5ff;border:1px solid #c9ddf5;border-radius:8px;text-align:left;font-size:12px;overflow-wrap:anywhere}
 #accountDebug strong{color:#153d69}
+.login-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.login-choice button{border:2px solid #dce6f2;border-radius:11px;padding:15px 8px;background:#f7faff;color:#17385d;font-weight:bold;font-size:15px;cursor:pointer}
+.login-choice button.active{border-color:#1765ad;background:#eaf3ff;color:#07549a}
+.login-choice button.admin-active{border-color:#d69b2e;background:#fff7e5;color:#76500a}
+.choice-icon{display:block;font-size:25px;margin-bottom:4px}
+.mode-label{text-align:center;font-weight:bold;color:#153d69;margin:8px 0}
 @media(max-width:650px){
  header{padding:12px 5%}.logo{font-size:24px}nav{display:none}
  .hero{padding:48px 5%}.hero h1{font-size:31px}.hero h2{font-size:18px}
@@ -71,7 +77,7 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
  .card{padding:16px 12px}.card h3{font-size:14px}.card p{font-size:12px}
  footer{padding:32px 6% 25px}
 }
-@media(max-width:400px){.admin-grid{grid-template-columns:1fr}}
+@media(max-width:400px){.admin-grid{grid-template-columns:1fr}.login-choice{gap:7px}.login-choice button{font-size:13px;padding:12px 5px}}
 @media(min-width:651px){.menu-btn{display:none}}
 </style>
 </head>
@@ -105,27 +111,35 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 <p>सीखें देखकर, समझें बेहतर तरीके से। Learn in Hindi + English with HD Visuals, Smart Notes, Videos, Current Affairs and Tests.</p>
 <a href="#exams" class="btn">Explore Exams →</a><a href="#subjects" class="btn btn-white">Start Learning</a>
 </section>
+
 <section id="account" class="auth-section">
-<h2 class="section-title">PNKvisual Account</h2><p class="sub">Create Your Account or Login</p>
+<h2 class="section-title">PNKvisual Account</h2><p class="sub">अपनी भूमिका चुनें और Login करें</p>
 <div class="auth-card">
+<div class="login-choice">
+<button type="button" id="studentModeBtn" class="active"><span class="choice-icon">👨‍🎓</span>Student Login</button>
+<button type="button" id="adminModeBtn"><span class="choice-icon">🔐</span>Admin Login</button>
+</div>
+<div class="mode-label" id="modeLabel">Student Account</div>
 <div id="authForms">
-<h2 id="authTitle">Create Account</h2><p class="sub" id="authSubtitle">PNKvisual पर अपना अकाउंट बनाएँ</p>
+<h2 id="authTitle">Student Login</h2>
+<p class="sub" id="authSubtitle">नया अकाउंट बनाएँ या अपने Student अकाउंट में Login करें</p>
 <form id="authForm">
-<input type="text" id="fullName" placeholder="Full Name / पूरा नाम" autocomplete="name" required>
+<input type="text" id="fullName" placeholder="Full Name / पूरा नाम" autocomplete="name">
 <input type="email" id="email" placeholder="Email Address" autocomplete="email" required>
-<input type="password" id="password" placeholder="Password (Minimum 6 Characters)" autocomplete="new-password" minlength="6" required>
-<button type="submit" class="btn" id="submitAuth">Sign Up</button>
+<input type="password" id="password" placeholder="Password (Minimum 6 Characters)" autocomplete="current-password" minlength="6" required>
+<button type="submit" class="btn btn-blue" id="submitAuth">Student Login</button>
 </form>
-<div class="auth-switch"><span id="switchText">पहले से अकाउंट है?</span> <button type="button" id="switchMode">Login करें</button></div>
+<div class="auth-switch"><span id="switchText">नया अकाउंट बनाना चाहते हैं?</span> <button type="button" id="switchMode">Sign Up करें</button></div>
 </div>
 <div id="userPanel">
 <h2>Welcome to PNKvisual!</h2>
 <p id="userName"></p><p id="userEmail"></p>
 <p id="loginRoleMessage">आप सफलतापूर्वक Login हो चुके हैं।</p>
 <div id="accountDebug">
-<strong>Account UID:</strong> <span id="currentUid">जाँच हो रही है...</span><br>
+<strong>Account UID:</strong> <span id="currentUid">—</span><br>
 <strong>Admin Document:</strong> <span id="adminDocStatus">जाँच हो रही है...</span>
 </div>
+<div id="studentPanel" class="admin-note" style="display:none">आप Student Account से Login हैं। Study Materials और Tests जल्द उपलब्ध होंगे।</div>
 <div id="adminDashboard">
  <div class="admin-heading">
   <h2>🔐 Admin Dashboard</h2>
@@ -140,7 +154,7 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
   <div class="admin-card"><h3>⚙️ Settings</h3><p>Admin सेटिंग्स</p></div>
   <div class="admin-card"><h3>🌐 Website Management</h3><p>वेबसाइट सामग्री प्रबंधन</p></div>
  </div>
- <div class="admin-note">यह शुरुआती Admin Dashboard है। PDF Upload, Students, Tests और Results के वास्तविक कार्य अगले चरण में सुरक्षित रूप से जोड़े जाएँगे।</div>
+ <div class="admin-note">यह शुरुआती Admin Dashboard है। PDF Upload, Students, Tests और Results के वास्तविक कार्य अगले चरण में जोड़े जाएँगे।</div>
 </div>
 <button class="btn" id="logoutBtn" type="button">Logout</button>
 </div>
@@ -244,7 +258,6 @@ document.addEventListener("click",function(e){
  if(!menu.contains(e.target)&&!button.contains(e.target)){menu.classList.remove("show")}
 });
 </script>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
@@ -260,15 +273,10 @@ const firebaseConfig={
  appId:"1:208552547277:web:075d6bae7054f75663ea84",
  measurementId:"G-0DMBB8316M"
 };
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
-try{
- if(await isSupported()) getAnalytics(app);
- console.log("Firebase initialized successfully");
-}catch(error){console.warn("Analytics unavailable:",error)}
+try{if(await isSupported())getAnalytics(app)}catch(error){console.warn("Analytics unavailable:",error)}
 
 const authForm=document.getElementById("authForm");
 const authForms=document.getElementById("authForms");
@@ -283,45 +291,101 @@ const fullName=document.getElementById("fullName");
 const email=document.getElementById("email");
 const password=document.getElementById("password");
 const adminDashboard=document.getElementById("adminDashboard");
+const studentPanel=document.getElementById("studentPanel");
 const loginRoleMessage=document.getElementById("loginRoleMessage");
 const currentUid=document.getElementById("currentUid");
 const adminDocStatus=document.getElementById("adminDocStatus");
-let isSignup=true;
+const studentModeBtn=document.getElementById("studentModeBtn");
+const adminModeBtn=document.getElementById("adminModeBtn");
+const modeLabel=document.getElementById("modeLabel");
+let loginMode="student";
+let isSignup=false;
+let authCheckInProgress=false;
 
+function setMode(mode){
+ loginMode=mode;
+ isSignup=false;
+ studentModeBtn.classList.toggle("active",mode==="student");
+ adminModeBtn.classList.toggle("admin-active",mode==="admin");
+ modeLabel.textContent=mode==="admin"?"Admin Secure Login":"Student Account";
+ authTitle.textContent=mode==="admin"?"Admin Login":"Student Login";
+ authSubtitle.textContent=mode==="admin"?"केवल अधिकृत Admin अकाउंट से Login करें":"अपने Student अकाउंट में Login करें";
+ submitAuth.textContent=mode==="admin"?"Admin Login":"Student Login";
+ submitAuth.className=mode==="admin"?"btn btn-dark":"btn btn-blue";
+ fullName.classList.add("hidden");
+ fullName.required=false;
+ switchText.textContent=mode==="student"?"नया अकाउंट बनाना चाहते हैं?":"Admin अकाउंट केवल अधिकृत रूप से बनाया जाता है।";
+ switchMode.style.display=mode==="student"?"inline":"none";
+ authMessage.textContent="";
+}
+studentModeBtn.addEventListener("click",()=>setMode("student"));
+adminModeBtn.addEventListener("click",()=>setMode("admin"));
 switchMode.addEventListener("click",()=>{
+ if(loginMode!=="student")return;
  isSignup=!isSignup;
- authTitle.textContent=isSignup?"Create Account":"Login";
- authSubtitle.textContent=isSignup?"PNKvisual पर अपना अकाउंट बनाएँ":"अपने अकाउंट में Login करें";
- submitAuth.textContent=isSignup?"Sign Up":"Login";
- switchText.textContent=isSignup?"पहले से अकाउंट है?":"नया अकाउंट बनाना चाहते हैं?";
- switchMode.textContent=isSignup?"Login करें":"Sign Up करें";
+ authTitle.textContent=isSignup?"Create Student Account":"Student Login";
+ authSubtitle.textContent=isSignup?"PNKvisual पर नया Student अकाउंट बनाएँ":"अपने Student अकाउंट में Login करें";
+ submitAuth.textContent=isSignup?"Student Sign Up":"Student Login";
  fullName.classList.toggle("hidden",!isSignup);
  fullName.required=isSignup;
  password.autocomplete=isSignup?"new-password":"current-password";
+ switchText.textContent=isSignup?"पहले से अकाउंट है?":"नया अकाउंट बनाना चाहते हैं?";
+ switchMode.textContent=isSignup?"Login करें":"Sign Up करें";
  authMessage.textContent="";
 });
 
+async function checkRole(user){
+ const snap=await getDoc(doc(db,"admins",user.uid));
+ return snap.exists()&&snap.data().role==="admin";
+}
+function showSignedInUser(user,isAdmin){
+ authForms.style.display="none";
+ userPanel.style.display="block";
+ document.getElementById("userName").textContent="नाम: "+(user.displayName||"User");
+ document.getElementById("userEmail").textContent="Email: "+(user.email||"");
+ currentUid.textContent=user.uid;
+ adminDocStatus.textContent=isAdmin?"Document मिला; role = admin":"Admin Document नहीं मिला / Admin role नहीं है";
+ adminDashboard.style.display=isAdmin?"block":"none";
+ studentPanel.style.display=isAdmin?"none":"block";
+ loginRoleMessage.textContent=isAdmin?"Admin के रूप में Login सफल रहा।":"Student के रूप में Login सफल रहा।";
+}
+
 authForm.addEventListener("submit",async(e)=>{
  e.preventDefault();
- authMessage.textContent="कृपया प्रतीक्षा करें...";
+ if(authCheckInProgress)return;
+ authCheckInProgress=true;
  submitAuth.disabled=true;
+ authMessage.textContent="कृपया प्रतीक्षा करें...";
  const userEmail=email.value.trim(),userPassword=password.value,name=fullName.value.trim();
  try{
   if(isSignup){
-   if(!name) throw new Error("कृपया अपना नाम लिखें।");
+   if(loginMode!=="student")throw new Error("Admin अकाउंट का Sign Up इस पेज से नहीं किया जा सकता।");
+   if(!name)throw new Error("कृपया अपना नाम लिखें।");
    const result=await createUserWithEmailAndPassword(auth,userEmail,userPassword);
    await updateProfile(result.user,{displayName:name});
    await setDoc(doc(db,"users",result.user.uid),{
     uid:result.user.uid,name:name,email:userEmail,createdAt:serverTimestamp()
    });
-   authMessage.textContent="अकाउंट सफलतापूर्वक बन गया!";
+   const isAdmin=await checkRole(result.user);
+   showSignedInUser(result.user,isAdmin);
+   authMessage.textContent="Student अकाउंट सफलतापूर्वक बन गया!";
   }else{
-   await signInWithEmailAndPassword(auth,userEmail,userPassword);
-   authMessage.textContent="Login सफल रहा!";
+   const result=await signInWithEmailAndPassword(auth,userEmail,userPassword);
+   const isAdmin=await checkRole(result.user);
+   if(loginMode==="admin"&&!isAdmin){
+    await signOut(auth);
+    throw new Error("यह अकाउंट Admin नहीं है। कृपया अधिकृत Admin Email से Login करें।");
+   }
+   if(loginMode==="student"&&isAdmin){
+    await signOut(auth);
+    throw new Error("यह Admin अकाउंट है। कृपया Admin Login विकल्प चुनें।");
+   }
+   showSignedInUser(result.user,isAdmin);
+   authMessage.textContent=isAdmin?"Admin Login सफल!":"Student Login सफल!";
   }
   authForm.reset();
  }catch(error){
-  console.error("Firebase auth/profile error:",error);
+  console.error("Authentication error:",error);
   const messages={
    "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
    "auth/invalid-email":"Email सही नहीं है।",
@@ -329,16 +393,22 @@ authForm.addEventListener("submit",async(e)=>{
    "auth/invalid-credential":"Email या Password गलत है।",
    "auth/user-not-found":"इस Email से अकाउंट नहीं मिला।",
    "auth/wrong-password":"Password गलत है।",
-   "auth/network-request-failed":"Internet कनेक्शन जाँचें।",
+   "auth/network-request-failed":"Internet कनेक्शन जाँचें。",
    "permission-denied":"Firestore Rules में अनुमति नहीं मिली।"
   };
   authMessage.textContent=messages[error.code]||error.message||"कुछ गलत हुआ। दोबारा कोशिश करें।";
- }finally{submitAuth.disabled=false}
+ }finally{
+  authCheckInProgress=false;
+  submitAuth.disabled=false;
+ }
 });
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
- try{await signOut(auth);authMessage.textContent="आप Logout हो गए हैं।"}
- catch(error){console.error("Logout error:",error);authMessage.textContent="Logout नहीं हो पाया।"}
+ try{
+  await signOut(auth);
+  authMessage.textContent="आप Logout हो गए हैं।";
+  setMode("student");
+ }catch(error){console.error("Logout error:",error);authMessage.textContent="Logout नहीं हो पाया।"}
 });
 
 onAuthStateChanged(auth,async(user)=>{
@@ -346,45 +416,27 @@ onAuthStateChanged(auth,async(user)=>{
   authForms.style.display="block";
   userPanel.style.display="none";
   adminDashboard.style.display="none";
+  studentPanel.style.display="none";
   currentUid.textContent="—";
   adminDocStatus.textContent="Login नहीं है";
   return;
  }
-
+ if(authCheckInProgress)return;
  authForms.style.display="none";
  userPanel.style.display="block";
- adminDashboard.style.display="none";
-
- document.getElementById("userName").textContent="नाम: "+(user.displayName||"Student");
- document.getElementById("userEmail").textContent="Email: "+(user.email||"");
- currentUid.textContent=user.uid;
- loginRoleMessage.textContent="Login सफल। Admin अनुमति जाँची जा रही है...";
- adminDocStatus.textContent="Firestore से जाँच हो रही है...";
-
+ loginRoleMessage.textContent="आपका अकाउंट सत्यापित किया जा रहा है...";
  try{
-  const adminRef=doc(db,"admins",user.uid);
-  const adminSnap=await getDoc(adminRef);
-
-  if(adminSnap.exists()){
-   const adminData=adminSnap.data();
-   adminDocStatus.textContent="Document मिला; role = "+String(adminData.role);
-   if(adminData.role==="admin"){
-    adminDashboard.style.display="block";
-    loginRoleMessage.textContent="Admin के रूप में Login सफल रहा।";
-   }else{
-    loginRoleMessage.textContent="Student के रूप में Login सफल रहा। Admin role का मान 'admin' होना चाहिए।";
-   }
-  }else{
-   adminDocStatus.textContent="इस UID के लिए admins Document नहीं मिला";
-   loginRoleMessage.textContent="Student के रूप में Login सफल रहा। यह अकाउंट Admin सूची में नहीं है।";
-  }
+  const isAdmin=await checkRole(user);
+  showSignedInUser(user,isAdmin);
  }catch(error){
-  console.error("Admin role check failed:",error);
-  adminDocStatus.textContent="जाँच असफल: "+(error.code||error.message||"Unknown error");
-  loginRoleMessage.textContent="Login सफल है, लेकिन Admin जाँच में Firestore अनुमति/नेटवर्क समस्या है।";
-  adminDashboard.style.display="none";
+  console.error("Role check failed:",error);
+  authForms.style.display="block";
+  userPanel.style.display="none";
+  authMessage.textContent="अकाउंट की भूमिका जाँची नहीं जा सकी। Firestore Rules और इंटरनेट जाँचें।";
+  await signOut(auth);
  }
 });
+setMode("student");
 </script>
 </body>
-</html>
+ </html>
