@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,7 +80,9 @@ background:#f5bd55;
 color:#102b50;
 border-radius:7px;
 font-weight:bold;
-margin:8px 5px
+margin:8px 5px;
+border:0;
+cursor:pointer
 }
 .btn-white{background:white}
 section{padding:42px 6%}
@@ -186,6 +189,59 @@ font-size:12px;
 color:#b8c9df
 }
 .social a{display:inline-block;margin-right:12px;color:#ffd16b}
+
+/* LOGIN AND SIGNUP */
+.auth-section{background:#e9f1fb}
+.auth-card{
+max-width:480px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:14px;
+box-shadow:0 4px 20px #142c5015;
+border:1px solid #e7edf5
+}
+.auth-card h2{
+text-align:center;
+color:#102b50;
+margin-bottom:8px
+}
+.auth-card input{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #d7e1ed;
+border-radius:8px;
+font-size:15px
+}
+.auth-card input:focus{
+outline:2px solid #b9d5f1
+}
+.auth-card .btn{width:100%;margin:10px 0}
+.auth-switch{
+text-align:center;
+margin-top:12px;
+font-size:14px
+}
+.auth-switch button{
+background:none;
+border:0;
+color:#1765ad;
+font-weight:bold;
+cursor:pointer;
+font-size:14px
+}
+#authMessage{
+text-align:center;
+margin-top:12px;
+font-size:13px;
+overflow-wrap:anywhere
+}
+#userPanel{display:none;text-align:center}
+#userPanel p{margin:10px 0;color:#53647b}
+#logoutBtn{background:#d9534f;color:white}
+.hidden{display:none!important}
+
 @media(max-width:650px){
 header{padding:12px 5%}
 .logo{font-size:24px}
@@ -216,6 +272,7 @@ footer{padding:32px 6% 25px}
 <a href="#subjects">Subjects</a>
 <a href="#current">Current Affairs</a>
 <a href="#tests">Tests</a>
+<a href="#account">Account</a>
 </nav>
 
 <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
@@ -232,6 +289,7 @@ footer{padding:32px 6% 25px}
 <a href="#quiz" onclick="toggleMenu()">🏆 Quiz Contest</a>
 <a href="#about" onclick="toggleMenu()">ℹ️ About Us</a>
 <a href="#contact" onclick="toggleMenu()">✉️ Contact Us</a>
+<a href="#account" onclick="toggleMenu()">👤 Login / Account</a>
 </div>
 </header>
 
@@ -247,6 +305,67 @@ Smart Notes, Videos, Current Affairs and Tests.
 </p>
 <a href="#exams" class="btn">Explore Exams →</a>
 <a href="#subjects" class="btn btn-white">Start Learning</a>
+</section>
+
+<!-- ACCOUNT SECTION -->
+<section id="account" class="auth-section">
+<h2 class="section-title">PNKvisual Account</h2>
+<p class="sub">Create Your Account or Login</p>
+
+<div class="auth-card">
+
+<div id="authForms">
+<h2 id="authTitle">Create Account</h2>
+<p class="sub" id="authSubtitle">PNKvisual पर अपना अकाउंट बनाएँ</p>
+
+<form id="authForm">
+<input
+type="text"
+id="fullName"
+placeholder="Full Name / पूरा नाम"
+autocomplete="name"
+required
+>
+
+<input
+type="email"
+id="email"
+placeholder="Email Address"
+autocomplete="email"
+required
+>
+
+<input
+type="password"
+id="password"
+placeholder="Password (Minimum 6 Characters)"
+autocomplete="new-password"
+minlength="6"
+required
+>
+
+<button type="submit" class="btn" id="submitAuth">
+Sign Up
+</button>
+</form>
+
+<div class="auth-switch">
+<span id="switchText">पहले से अकाउंट है?</span>
+<button type="button" id="switchMode">Login करें</button>
+</div>
+</div>
+
+<div id="userPanel">
+<h2>Welcome to PNKvisual!</h2>
+<p id="userName"></p>
+<p id="userEmail"></p>
+<p>आप सफलतापूर्वक Login हो चुके हैं।</p>
+<button class="btn" id="logoutBtn" type="button">Logout</button>
+</div>
+
+<p id="authMessage" role="status" aria-live="polite"></p>
+
+</div>
 </section>
 
 <section id="exams">
@@ -367,7 +486,7 @@ for competitive exam preparation.
 <div class="card" style="text-align:center">
 <h3>PNKvisual Support</h3>
 <p>For educational queries and suggestions, contact us through our official email.</p>
-<p>Email: Add your official email here</p>
+<p>Email: pnkvisual789@gmail.com</p>
 </div>
 </section>
 
@@ -432,550 +551,279 @@ for competitive exam preparation.
 <a href="#subjects"><span>📚</span>Study</a>
 <a href="#current"><span>📰</span>News</a>
 <a href="#tests"><span>📝</span>Test</a>
-<a href="#about"><span>👤</span>Profile</a>
+<a href="#account"><span>👤</span>Account</a>
 </div>
 
-<!-- Existing website JavaScript -->
+<!-- WEBSITE JAVASCRIPT -->
 <script>
 function toggleMenu(){
-  document.getElementById("mobileMenu").classList.toggle("show");
+ document.getElementById("mobileMenu").classList.toggle("show");
 }
 
-const navLinks = document.querySelectorAll(".bottom-nav a");
+const navLinks=document.querySelectorAll(".bottom-nav a");
 
-navLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.forEach(item => item.classList.remove("active"));
-    link.classList.add("active");
-  });
+navLinks.forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.forEach(item=>item.classList.remove("active"));
+  link.classList.add("active");
+ });
 });
 
-document.addEventListener("click", function(e){
-  const menu = document.getElementById("mobileMenu");
-  const button = document.querySelector(".menu-btn");
-  if(!menu.contains(e.target) && !button.contains(e.target)){
-    menu.classList.remove("show");
-  }
+document.addEventListener("click",function(e){
+ const menu=document.getElementById("mobileMenu");
+ const button=document.querySelector(".menu-btn");
+
+ if(!menu.contains(e.target)&&!button.contains(e.target)){
+  menu.classList.remove("show");
+ }
 });
 </script>
 
-<!-- Firebase initialization -->
+<!-- FIREBASE AUTHENTICATION + FIRESTORE -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged,
+ updateProfile
+}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+import {
+ getAnalytics,
+ isSupported
+}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA9z_OLCiRg5CSMa-it8zyrcUQb3nH-Wk",
-  authDomain: "pnkvisual-e6076.firebaseapp.com",
-  projectId: "pnkvisual-e6076",
-  storageBucket: "pnkvisual-e6076.firebasestorage.app",
-  messagingSenderId: "208552547277",
-  appId: "1:208552547277:web:333960ad66f9234963ea84",
-  measurementId: "G-96K3PS5EQL"
+ apiKey: "AIzaSyA9z_OLCiRg5CSMa-it8zyrcUQbq3nH-Wk",
+ authDomain: "pnkvisual-e6076.firebaseapp.com",
+ projectId: "pnkvisual-e6076",
+ storageBucket: "pnkvisual-e6076.firebasestorage.app",
+ messagingSenderId: "208552547277",
+ appId: "1:208552547277:web:075d6bae7054f75663ea84",
+ measurementId: "G-0DMBB8316M"
 };
 
-const app = initializeApp(firebaseConfig);
-window.firebaseApp = app;
+/* INITIALIZE FIREBASE */
 
-try {
-  if (await isSupported()) {
-    getAnalytics(app);
-  }
-  console.log("PNKvisual Firebase initialized successfully.");
-} catch (error) {
-  console.warn("Firebase Analytics could not start:", error);
-}
-</script>
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+window.firebaseApp=app;
+window.firebaseAuth=auth;
+window.firebaseDb=db;
 
-<title>PNKvisual | Visual Learning Platform</title>
-<meta name="description" content="PNKvisual - Bilingual Competitive Exam Preparation for UPSC, SSC, Railway, JPSC and all exams. Visual Learning, HD Notes, Current Affairs and Online Tests.">
-<meta name="keywords" content="PNKvisual, UPSC, SSC, Railway, JPSC, Current Affairs, Hindi English Study, Online Mock Test">
+/* ANALYTICS */
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{
-font-family:Arial,sans-serif;
-background:#f4f7fc;
-color:#17243a;
-line-height:1.6;
-padding-bottom:75px
-}
-a{text-decoration:none}
-header{
-background:#102b50;
-color:white;
-padding:14px 5%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-position:sticky;
-top:0;
-z-index:1000;
-box-shadow:0 3px 12px #0002
-}
-.logo{font-size:26px;font-weight:800;color:white}
-.logo span{color:#f5bd55}
-.menu-btn{
-background:#f5bd55;
-color:#102b50;
-border:0;
-padding:9px 13px;
-border-radius:7px;
-font-size:22px;
-cursor:pointer
-}
-nav{display:flex;align-items:center;gap:17px}
-nav a{color:white;font-size:13px}
-nav a:hover{color:#ffd16b}
-.mobile-menu{
-display:none;
-position:absolute;
-top:100%;
-left:0;
-width:100%;
-background:#102b50;
-padding:15px 22px;
-box-shadow:0 8px 12px #0002
-}
-.mobile-menu.show{display:block}
-.mobile-menu a{
-display:block;
-color:white;
-padding:11px 5px;
-border-bottom:1px solid #ffffff20
-}
-.hero{
-background:linear-gradient(120deg,#102b50,#28629a);
-color:white;
-text-align:center;
-padding:65px 6%
-}
-.hero h1{font-size:40px;margin-bottom:10px}
-.hero h1 span{color:#ffd16b}
-.hero h2{font-size:21px}
-.hero p{max-width:700px;margin:15px auto;color:#e1ebf7}
-.btn{
-display:inline-block;
-padding:12px 22px;
-background:#f5bd55;
-color:#102b50;
-border-radius:7px;
-font-weight:bold;
-margin:8px 5px
-}
-.btn-white{background:white}
-section{padding:42px 6%}
-.section-title{
-text-align:center;
-font-size:27px;
-color:#102b50;
-margin-bottom:8px
-}
-.sub{
-text-align:center;
-color:#687990;
-margin-bottom:27px;
-font-size:14px
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-gap:17px
-}
-.card{
-background:white;
-padding:22px 18px;
-border-radius:13px;
-box-shadow:0 4px 18px #142c5010;
-border:1px solid #e7edf5;
-transition:.2s
-}
-.card:hover{transform:translateY(-4px)}
-.card h3{color:#153d69;margin-bottom:8px;font-size:17px}
-.card p{font-size:13px;color:#66758a}
-.card .icon{font-size:30px;margin-bottom:8px}
-.card a{display:inline-block;color:#1765ad;margin-top:10px;font-weight:bold;font-size:13px}
-.highlight{background:#e9f1fb}
-.banner{
-background:#102b50;
-color:white;
-border-radius:15px;
-padding:30px 20px;
-text-align:center
-}
-.banner h2{font-size:25px;margin-bottom:10px}
-.search-box{
-display:block;
-width:100%;
-max-width:500px;
-margin:20px auto;
-padding:13px;
-border:1px solid #d7e1ed;
-border-radius:9px;
-font-size:15px
-}
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:white;
-display:flex;
-justify-content:space-around;
-align-items:center;
-padding:9px 3px calc(9px + env(safe-area-inset-bottom));
-box-shadow:0 -3px 15px #0002;
-z-index:9999;
-border-top:1px solid #e5eaf1
-}
-.bottom-nav a{
-color:#687990;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:2px;
-font-size:11px;
-font-weight:600;
-flex:1
-}
-.bottom-nav a span{font-size:21px}
-.bottom-nav a.active{color:#1765ad}
-footer{
-background:#0c203b;
-color:#dce7f5;
-padding:38px 6% 25px
-}
-.footer-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:28px
-}
-footer h3{color:#ffd16b;margin-bottom:13px}
-footer p{font-size:13px;margin-bottom:8px}
-footer a{
-display:block;
-color:#dce7f5;
-font-size:13px;
-margin:9px 0
-}
-footer a:hover{color:#ffd16b}
-.footer-bottom{
-text-align:center;
-border-top:1px solid #ffffff25;
-margin-top:25px;
-padding-top:18px;
-font-size:12px;
-color:#b8c9df
-}
-.social a{display:inline-block;margin-right:12px;color:#ffd16b}
-@media(max-width:650px){
-header{padding:12px 5%}
-.logo{font-size:24px}
-nav{display:none}
-.hero{padding:48px 5%}
-.hero h1{font-size:31px}
-.hero h2{font-size:18px}
-section{padding:33px 5%}
-.section-title{font-size:24px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{padding:16px 12px}
-.card h3{font-size:14px}
-.card p{font-size:12px}
-footer{padding:32px 6% 25px}
-}
-@media(min-width:651px){.menu-btn{display:none}}
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="logo">PNK<span>visual</span></div>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#exams">Exams</a>
-<a href="#subjects">Subjects</a>
-<a href="#current">Current Affairs</a>
-<a href="#tests">Tests</a>
-</nav>
-
-<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-
-<div class="mobile-menu" id="mobileMenu">
-<a href="#home" onclick="toggleMenu()">🏠 Home</a>
-<a href="#exams" onclick="toggleMenu()">🏛️ Competitive Exams</a>
-<a href="#subjects" onclick="toggleMenu()">📚 All Subjects</a>
-<a href="#current" onclick="toggleMenu()">📰 Current Affairs</a>
-<a href="#visual" onclick="toggleMenu()">🖼️ Visual Learning</a>
-<a href="#materials" onclick="toggleMenu()">📖 Study Materials</a>
-<a href="#videos" onclick="toggleMenu()">🎬 Video Classes</a>
-<a href="#tests" onclick="toggleMenu()">📝 Online Tests</a>
-<a href="#quiz" onclick="toggleMenu()">🏆 Quiz Contest</a>
-<a href="#about" onclick="toggleMenu()">ℹ️ About Us</a>
-<a href="#contact" onclick="toggleMenu()">✉️ Contact Us</a>
-</div>
-</header>
-
-<main>
-
-<section class="hero" id="home">
-<h1>Welcome to <span>PNKvisual</span></h1>
-<h2>Visual Learning. Better Understanding.</h2>
-<p>
-सीखें देखकर, समझें बेहतर तरीके से।
-Learn in Hindi + English with HD Visuals,
-Smart Notes, Videos, Current Affairs and Tests.
-</p>
-<a href="#exams" class="btn">Explore Exams →</a>
-<a href="#subjects" class="btn btn-white">Start Learning</a>
-</section>
-
-<section id="exams">
-<h2 class="section-title">Competitive Exams</h2>
-<p class="sub">सभी प्रमुख प्रतियोगी परीक्षाओं की तैयारी</p>
-<div class="grid">
-<div class="card"><div class="icon">🏛️</div><h3>UPSC</h3><p>Civil Services Examination | सिविल सेवा</p></div>
-<div class="card"><div class="icon">📚</div><h3>SSC</h3><p>CGL, CHSL, MTS and GD</p></div>
-<div class="card"><div class="icon">🚆</div><h3>Railway</h3><p>RRB NTPC, Group D and ALP</p></div>
-<div class="card"><div class="icon">🌳</div><h3>JPSC</h3><p>Jharkhand Public Service Commission</p></div>
-<div class="card"><div class="icon">🇮🇳</div><h3>State PCS</h3><p>State Level Competitive Exams</p></div>
-<div class="card"><div class="icon">🎯</div><h3>Other Exams</h3><p>Other Competitive Examinations</p></div>
-</div>
-</section>
-
-<section id="subjects" class="highlight">
-<h2 class="section-title">Explore All Subjects</h2>
-<p class="sub">हर विषय को आसान भाषा और Visuals के साथ सीखें</p>
-<div class="grid">
-<div class="card"><h3>📜 History | इतिहास</h3><p>Ancient, Medieval and Modern History</p></div>
-<div class="card"><h3>🌍 Geography | भूगोल</h3><p>Indian and World Geography</p></div>
-<div class="card"><h3>⚖️ Polity | राजव्यवस्था</h3><p>Indian Constitution and Governance</p></div>
-<div class="card"><h3>💰 Economy | अर्थव्यवस्था</h3><p>Indian Economy and Banking</p></div>
-<div class="card"><h3>🔬 Science | विज्ञान</h3><p>Physics, Chemistry and Biology</p></div>
-<div class="card"><h3>🧮 Mathematics | गणित</h3><p>Quantitative Aptitude</p></div>
-<div class="card"><h3>🧠 Reasoning | तर्कशक्ति</h3><p>Logical and Analytical Reasoning</p></div>
-<div class="card"><h3>💻 Computer | कंप्यूटर</h3><p>Computer Awareness and Technology</p></div>
-<div class="card"><h3>📝 Hindi & English</h3><p>Language and Grammar</p></div>
-<div class="card"><h3>🌿 Jharkhand GK</h3><p>Jharkhand History, Geography and Culture</p></div>
-</div>
-</section>
-
-<section id="current">
-<h2 class="section-title">Daily Current Affairs</h2>
-<p class="sub">रोजाना नई जानकारी और महत्वपूर्ण घटनाएँ</p>
-<div class="grid">
-<div class="card"><div class="icon">📰</div><h3>National Affairs</h3><p>राष्ट्रीय समसामयिकी</p></div>
-<div class="card"><div class="icon">🌐</div><h3>International Affairs</h3><p>अंतरराष्ट्रीय घटनाएँ</p></div>
-<div class="card"><div class="icon">📊</div><h3>Economy & Banking</h3><p>अर्थव्यवस्था और बैंकिंग</p></div>
-<div class="card"><div class="icon">🔬</div><h3>Science & Technology</h3><p>विज्ञान और तकनीक</p></div>
-<div class="card"><div class="icon">🌿</div><h3>Jharkhand Current Affairs</h3><p>झारखंड की महत्वपूर्ण खबरें</p></div>
-<div class="card"><div class="icon">🏅</div><h3>Sports & Awards</h3><p>खेल और पुरस्कार</p></div>
-</div>
-</section>
-
-<section id="visual" class="highlight">
-<h2 class="section-title">Visual Learning</h2>
-<p class="sub">देखकर सीखें, समझकर याद रखें</p>
-<div class="grid">
-<div class="card"><div class="icon">🖼️</div><h3>HD Infographics</h3><p>High Quality Visual Notes</p></div>
-<div class="card"><div class="icon">🎨</div><h3>Educational Pictures</h3><p>Visual Concepts and Diagrams</p></div>
-<div class="card"><div class="icon">🗺️</div><h3>Mind Maps</h3><p>Flowcharts and Mind Maps</p></div>
-<div class="card"><div class="icon">📊</div><h3>Charts & Tables</h3><p>Easy Concept Understanding</p></div>
-</div>
-</section>
-
-<section id="materials">
-<h2 class="section-title">Study Materials</h2>
-<p class="sub">सभी विषयों के अध्ययन सामग्री एक ही जगह</p>
-<div class="grid">
-<div class="card"><div class="icon">📖</div><h3>Short Notes</h3><p>Quick Revision Notes</p></div>
-<div class="card"><div class="icon">📚</div><h3>Detailed Notes</h3><p>Chapter-wise Complete Notes</p></div>
-<div class="card"><div class="icon">📄</div><h3>PDF Notes</h3><p>Downloadable Study PDFs</p></div>
-<div class="card"><div class="icon">✍️</div><h3>Handwritten Notes</h3><p>Handwritten Learning Materials</p></div>
-<div class="card"><div class="icon">❓</div><h3>Important Questions</h3><p>Exam-oriented Questions</p></div>
-<div class="card"><div class="icon">🔄</div><h3>Revision Notes</h3><p>Fast Revision Materials</p></div>
-</div>
-</section>
-
-<section id="videos" class="highlight">
-<h2 class="section-title">Video Classes</h2>
-<p class="sub">Visual Video Learning | आसान तरीके से पढ़ाई</p>
-<div class="grid">
-<div class="card"><div class="icon">🎬</div><h3>History Classes</h3><p>Learn History through Visual Videos</p></div>
-<div class="card"><div class="icon">🌍</div><h3>Geography Classes</h3><p>Maps, Diagrams and Video Lessons</p></div>
-<div class="card"><div class="icon">⚖️</div><h3>Polity Classes</h3><p>Understand the Constitution Visually</p></div>
-<div class="card"><div class="icon">🔬</div><h3>Science Classes</h3><p>Visual Science Learning</p></div>
-</div>
-</section>
-
-<section id="tests">
-<h2 class="section-title">Online Test Series</h2>
-<p class="sub">Practice Every Day. Improve Every Day.</p>
-<div class="grid">
-<div class="card"><div class="icon">📝</div><h3>Mock Test</h3><p>Full Length Exam Practice</p></div>
-<div class="card"><div class="icon">📘</div><h3>Chapter-wise Test</h3><p>Test Your Chapter Knowledge</p></div>
-<div class="card"><div class="icon">🎯</div><h3>Daily Practice Test</h3><p>Daily Question Practice</p></div>
-<div class="card"><div class="icon">📜</div><h3>Previous Year Papers</h3><p>Previous Exam Questions</p></div>
-</div>
-</section>
-
-<section id="quiz" class="highlight">
-<h2 class="section-title">Quiz Contest</h2>
-<p class="sub">ज्ञान की परीक्षा दें और अपनी तैयारी सुधारें</p>
-<div class="grid">
-<div class="card"><div class="icon">🏆</div><h3>Daily Quiz</h3><p>Participate in Daily Quiz</p></div>
-<div class="card"><div class="icon">🥇</div><h3>Weekly Contest</h3><p>Compete with Other Learners</p></div>
-<div class="card"><div class="icon">📊</div><h3>Leaderboard</h3><p>Check Your Ranking</p></div>
-<div class="card"><div class="icon">📈</div><h3>Performance</h3><p>Track Your Progress</p></div>
-</div>
-</section>
-
-<section id="about">
-<div class="banner">
-<h2>About PNKvisual</h2>
-<p>
-PNKvisual is a bilingual educational platform
-for competitive exam preparation.
-हमारा उद्देश्य Visual Learning के माध्यम से
-पढ़ाई को आसान और प्रभावी बनाना है।
-</p>
-</div>
-</section>
-
-<section id="contact">
-<h2 class="section-title">Contact Us</h2>
-<p class="sub">Have a question? हमसे संपर्क करें।</p>
-<div class="card" style="text-align:center">
-<h3>PNKvisual Support</h3>
-<p>For educational queries and suggestions, contact us through our official email.</p>
-<p>Email: Add your official email here</p>
-</div>
-</section>
-
-</main>
-
-<footer>
-<div class="footer-grid">
-<div>
-<div class="logo">PNK<span>visual</span></div>
-<p>Visual Learning. Better Understanding.</p>
-<p>Hindi + English | Competitive Exam Preparation Platform.</p>
-</div>
-<div>
-<h3>Quick Links</h3>
-<a href="#home">Home</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact Us</a>
-<a href="#exams">Competitive Exams</a>
-</div>
-<div>
-<h3>Learning Resources</h3>
-<a href="#subjects">All Subjects</a>
-<a href="#visual">Visual Learning</a>
-<a href="#materials">Study Materials</a>
-<a href="#videos">Video Classes</a>
-</div>
-<div>
-<h3>Practice & Tests</h3>
-<a href="#tests">Online Mock Test</a>
-<a href="#quiz">Daily Quiz</a>
-<a href="#quiz">Quiz Contest</a>
-<a href="#current">Current Affairs</a>
-</div>
-<div>
-<h3>Important Links</h3>
-<a href="#privacy">Privacy Policy</a>
-<a href="#terms">Terms & Conditions</a>
-<a href="#disclaimer">Disclaimer</a>
-<a href="#contact">Contact</a>
-</div>
-<div>
-<h3>Connect With Us</h3>
-<div class="social">
-<a href="#contact">YouTube</a>
-<a href="#contact">Instagram</a>
-<a href="#contact">Facebook</a>
-</div>
-<p>Follow PNKvisual for Learning Updates.</p>
-</div>
-</div>
-
-<div class="footer-bottom">
-<p>© 2026 PNKvisual. All Rights Reserved.</p>
-<p>Made for Learners. Built for Success.</p>
-<a href="#home">↑ Back to Top</a>
-</div>
-</footer>
-
-<!-- MOBILE BOTTOM NAVIGATION -->
-<div class="bottom-nav">
-<a href="#home" class="active"><span>🏠</span>Home</a>
-<a href="#subjects"><span>📚</span>Study</a>
-<a href="#current"><span>📰</span>News</a>
-<a href="#tests"><span>📝</span>Test</a>
-<a href="#about"><span>👤</span>Profile</a>
-</div>
-
-<!-- Existing website JavaScript -->
-<script>
-function toggleMenu(){
-  document.getElementById("mobileMenu").classList.toggle("show");
+try{
+ if(await isSupported()){
+  getAnalytics(app);
+ }
+ console.log("Firebase initialized successfully.");
+}catch(error){
+ console.warn("Analytics unavailable:",error);
 }
 
-const navLinks = document.querySelectorAll(".bottom-nav a");
+/* HTML ELEMENTS */
 
-navLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.forEach(item => item.classList.remove("active"));
-    link.classList.add("active");
-  });
+const authForm=document.getElementById("authForm");
+const authForms=document.getElementById("authForms");
+const userPanel=document.getElementById("userPanel");
+const authTitle=document.getElementById("authTitle");
+const authSubtitle=document.getElementById("authSubtitle");
+const submitAuth=document.getElementById("submitAuth");
+const switchMode=document.getElementById("switchMode");
+const switchText=document.getElementById("switchText");
+const authMessage=document.getElementById("authMessage");
+const fullName=document.getElementById("fullName");
+const email=document.getElementById("email");
+const password=document.getElementById("password");
+
+let isSignup=true;
+
+/* SWITCH SIGNUP / LOGIN */
+
+switchMode.addEventListener("click",()=>{
+
+ isSignup=!isSignup;
+
+ authTitle.textContent=isSignup?"Create Account":"Login";
+
+ authSubtitle.textContent=isSignup
+  ?"PNKvisual पर अपना अकाउंट बनाएँ"
+  :"अपने अकाउंट में Login करें";
+
+ submitAuth.textContent=isSignup?"Sign Up":"Login";
+
+ switchText.textContent=isSignup
+  ?"पहले से अकाउंट है?"
+  :"नया अकाउंट बनाना चाहते हैं?";
+
+ switchMode.textContent=isSignup
+  ?"Login करें"
+  :"Sign Up करें";
+
+ fullName.classList.toggle("hidden",!isSignup);
+ fullName.required=isSignup;
+
+ password.autocomplete=isSignup
+  ?"new-password"
+  :"current-password";
+
+ authMessage.textContent="";
 });
 
-document.addEventListener("click", function(e){
-  const menu = document.getElementById("mobileMenu");
-  const button = document.querySelector(".menu-btn");
-  if(!menu.contains(e.target) && !button.contains(e.target)){
-    menu.classList.remove("show");
+/* SIGNUP AND LOGIN */
+
+authForm.addEventListener("submit",async(e)=>{
+
+ e.preventDefault();
+
+ authMessage.textContent="कृपया प्रतीक्षा करें...";
+ submitAuth.disabled=true;
+
+ const userEmail=email.value.trim();
+ const userPassword=password.value;
+ const name=fullName.value.trim();
+
+ try{
+
+  if(isSignup){
+
+   if(!name){
+    throw new Error("कृपया अपना नाम लिखें।");
+   }
+
+   /* CREATE AUTH ACCOUNT */
+
+   const result=await createUserWithEmailAndPassword(
+    auth,
+    userEmail,
+    userPassword
+   );
+
+   /* SAVE DISPLAY NAME */
+
+   await updateProfile(result.user,{
+    displayName:name
+   });
+
+   /* SAVE USER PROFILE IN FIRESTORE */
+
+   await setDoc(
+    doc(db,"users",result.user.uid),
+    {
+     uid:result.user.uid,
+     name:name,
+     email:userEmail,
+     createdAt:serverTimestamp()
+    }
+   );
+
+   authMessage.textContent="अकाउंट सफलतापूर्वक बन गया!";
+
+  }else{
+
+   /* LOGIN EXISTING USER */
+
+   await signInWithEmailAndPassword(
+    auth,
+    userEmail,
+    userPassword
+   );
+
+   authMessage.textContent="Login सफल रहा!";
+
   }
+
+  authForm.reset();
+
+ }catch(error){
+
+  console.error("Firebase error:",error);
+
+  const messages={
+   "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
+   "auth/invalid-email":"Email सही नहीं है।",
+   "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
+   "auth/invalid-credential":"Email या Password गलत है।",
+   "auth/user-not-found":"इस Email से अकाउंट नहीं मिला।",
+   "auth/wrong-password":"Password गलत है।",
+   "auth/network-request-failed":"Internet कनेक्शन जाँचें।",
+   "permission-denied":"Firestore Rules में अनुमति नहीं मिली।"
+  };
+
+  authMessage.textContent=
+   messages[error.code]||
+   error.message||
+   "कुछ गलत हुआ। दोबारा कोशिश करें।";
+
+ }finally{
+  submitAuth.disabled=false;
+ }
+
 });
-</script>
 
-<!-- Firebase initialization -->
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+/* LOGOUT */
 
-const firebaseConfig = {
-  apiKey: "AIzaSyA9z_OLCiRg5CSMa-it8zyrcUQb3nH-Wk",
-  authDomain: "pnkvisual-e6076.firebaseapp.com",
-  projectId: "pnkvisual-e6076",
-  storageBucket: "pnkvisual-e6076.firebasestorage.app",
-  messagingSenderId: "208552547277",
-  appId: "1:208552547277:web:333960ad66f9234963ea84",
-  measurementId: "G-96K3PS5EQL"
-};
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
 
-const app = initializeApp(firebaseConfig);
-window.firebaseApp = app;
+ try{
 
-try {
-  if (await isSupported()) {
-    getAnalytics(app);
-  }
-  console.log("PNKvisual Firebase initialized successfully.");
-} catch (error) {
-  console.warn("Firebase Analytics could not start:", error);
-}
+  await signOut(auth);
+  authMessage.textContent="आप Logout हो गए हैं।";
+
+ }catch(error){
+
+  console.error(error);
+  authMessage.textContent="Logout नहीं हो पाया।";
+
+ }
+
+});
+
+/* CHECK LOGIN STATUS */
+
+onAuthStateChanged(auth,(user)=>{
+
+ if(user){
+
+  authForms.style.display="none";
+  userPanel.style.display="block";
+
+  document.getElementById("userName").textContent=
+   "नाम: "+(user.displayName||"Student");
+
+  document.getElementById("userEmail").textContent=
+   "Email: "+(user.email||"");
+
+ }else{
+
+  authForms.style.display="block";
+  userPanel.style.display="none";
+
+ }
+
+});
+
 </script>
 
 </body>
