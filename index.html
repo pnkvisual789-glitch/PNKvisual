@@ -61,6 +61,8 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 .admin-card h3{color:#153d69;font-size:15px;margin-bottom:5px}
 .admin-card p{font-size:12px;color:#66758a}
 .admin-note{margin-top:15px;padding:12px;background:#fff8e8;border:1px solid #f1d99c;border-radius:8px;font-size:12px;color:#6b5524}
+#accountDebug{margin-top:12px;padding:12px;background:#eef5ff;border:1px solid #c9ddf5;border-radius:8px;text-align:left;font-size:12px;overflow-wrap:anywhere}
+#accountDebug strong{color:#153d69}
 @media(max-width:650px){
  header{padding:12px 5%}.logo{font-size:24px}nav{display:none}
  .hero{padding:48px 5%}.hero h1{font-size:31px}.hero h2{font-size:18px}
@@ -120,6 +122,10 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 <h2>Welcome to PNKvisual!</h2>
 <p id="userName"></p><p id="userEmail"></p>
 <p id="loginRoleMessage">आप सफलतापूर्वक Login हो चुके हैं।</p>
+<div id="accountDebug">
+<strong>Account UID:</strong> <span id="currentUid">जाँच हो रही है...</span><br>
+<strong>Admin Document:</strong> <span id="adminDocStatus">जाँच हो रही है...</span>
+</div>
 <div id="adminDashboard">
  <div class="admin-heading">
   <h2>🔐 Admin Dashboard</h2>
@@ -258,10 +264,11 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-window.firebaseApp=app;window.firebaseAuth=auth;window.firebaseDb=db;
 
-try{if(await isSupported()){getAnalytics(app)}console.log("Firebase initialized successfully")}
-catch(error){console.warn("Analytics unavailable:",error)}
+try{
+ if(await isSupported()) getAnalytics(app);
+ console.log("Firebase initialized successfully");
+}catch(error){console.warn("Analytics unavailable:",error)}
 
 const authForm=document.getElementById("authForm");
 const authForms=document.getElementById("authForms");
@@ -277,6 +284,8 @@ const email=document.getElementById("email");
 const password=document.getElementById("password");
 const adminDashboard=document.getElementById("adminDashboard");
 const loginRoleMessage=document.getElementById("loginRoleMessage");
+const currentUid=document.getElementById("currentUid");
+const adminDocStatus=document.getElementById("adminDocStatus");
 let isSignup=true;
 
 switchMode.addEventListener("click",()=>{
@@ -299,7 +308,7 @@ authForm.addEventListener("submit",async(e)=>{
  const userEmail=email.value.trim(),userPassword=password.value,name=fullName.value.trim();
  try{
   if(isSignup){
-   if(!name)throw new Error("कृपया अपना नाम लिखें।");
+   if(!name) throw new Error("कृपया अपना नाम लिखें।");
    const result=await createUserWithEmailAndPassword(auth,userEmail,userPassword);
    await updateProfile(result.user,{displayName:name});
    await setDoc(doc(db,"users",result.user.uid),{
@@ -312,7 +321,7 @@ authForm.addEventListener("submit",async(e)=>{
   }
   authForm.reset();
  }catch(error){
-  console.error("Firebase error:",error);
+  console.error("Firebase auth/profile error:",error);
   const messages={
    "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
    "auth/invalid-email":"Email सही नहीं है।",
@@ -320,7 +329,7 @@ authForm.addEventListener("submit",async(e)=>{
    "auth/invalid-credential":"Email या Password गलत है।",
    "auth/user-not-found":"इस Email से अकाउंट नहीं मिला।",
    "auth/wrong-password":"Password गलत है।",
-   "auth/network-request-failed":"Internet कनेक्शन जाँचें。",
+   "auth/network-request-failed":"Internet कनेक्शन जाँचें।",
    "permission-denied":"Firestore Rules में अनुमति नहीं मिली।"
   };
   authMessage.textContent=messages[error.code]||error.message||"कुछ गलत हुआ। दोबारा कोशिश करें।";
@@ -329,31 +338,50 @@ authForm.addEventListener("submit",async(e)=>{
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
  try{await signOut(auth);authMessage.textContent="आप Logout हो गए हैं।"}
- catch(error){console.error(error);authMessage.textContent="Logout नहीं हो पाया।"}
+ catch(error){console.error("Logout error:",error);authMessage.textContent="Logout नहीं हो पाया।"}
 });
 
 onAuthStateChanged(auth,async(user)=>{
  if(!user){
-  authForms.style.display="block";userPanel.style.display="none";adminDashboard.style.display="none";
+  authForms.style.display="block";
+  userPanel.style.display="none";
+  adminDashboard.style.display="none";
+  currentUid.textContent="—";
+  adminDocStatus.textContent="Login नहीं है";
   return;
  }
- authForms.style.display="none";userPanel.style.display="block";
+
+ authForms.style.display="none";
+ userPanel.style.display="block";
+ adminDashboard.style.display="none";
+
  document.getElementById("userName").textContent="नाम: "+(user.displayName||"Student");
  document.getElementById("userEmail").textContent="Email: "+(user.email||"");
- adminDashboard.style.display="none";
- loginRoleMessage.textContent="आप सफलतापूर्वक Login हो चुके हैं।";
+ currentUid.textContent=user.uid;
+ loginRoleMessage.textContent="Login सफल। Admin अनुमति जाँची जा रही है...";
+ adminDocStatus.textContent="Firestore से जाँच हो रही है...";
+
  try{
   const adminRef=doc(db,"admins",user.uid);
   const adminSnap=await getDoc(adminRef);
-  if(adminSnap.exists()&&adminSnap.data().role==="admin"){
-   adminDashboard.style.display="block";
-   loginRoleMessage.textContent="Admin के रूप में Login सफल रहा।";
+
+  if(adminSnap.exists()){
+   const adminData=adminSnap.data();
+   adminDocStatus.textContent="Document मिला; role = "+String(adminData.role);
+   if(adminData.role==="admin"){
+    adminDashboard.style.display="block";
+    loginRoleMessage.textContent="Admin के रूप में Login सफल रहा।";
+   }else{
+    loginRoleMessage.textContent="Student के रूप में Login सफल रहा। Admin role का मान 'admin' होना चाहिए।";
+   }
   }else{
-   loginRoleMessage.textContent="Student के रूप में Login सफल रहा।";
+   adminDocStatus.textContent="इस UID के लिए admins Document नहीं मिला";
+   loginRoleMessage.textContent="Student के रूप में Login सफल रहा। यह अकाउंट Admin सूची में नहीं है।";
   }
  }catch(error){
   console.error("Admin role check failed:",error);
-  loginRoleMessage.textContent="Login हुआ, लेकिन Admin अनुमति जाँची नहीं जा सकी। Firestore Rules जाँचें।";
+  adminDocStatus.textContent="जाँच असफल: "+(error.code||error.message||"Unknown error");
+  loginRoleMessage.textContent="Login सफल है, लेकिन Admin जाँच में Firestore अनुमति/नेटवर्क समस्या है।";
   adminDashboard.style.display="none";
  }
 });
