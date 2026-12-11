@@ -42,7 +42,7 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 .footer-bottom{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:18px;font-size:12px;color:#b8c9df}
 .social a{display:inline-block;margin-right:12px;color:#ffd16b}
 .auth-section{background:#e9f1fb}
-.auth-card{max-width:650px;margin:auto;background:white;padding:25px;border-radius:14px;box-shadow:0 4px 20px #142c5015;border:1px solid #e7edf5}
+.auth-card{max-width:760px;margin:auto;background:white;padding:25px;border-radius:14px;box-shadow:0 4px 20px #142c5015;border:1px solid #e7edf5}
 .auth-card h2{text-align:center;color:#102b50;margin-bottom:8px}
 .auth-card input{width:100%;padding:13px;margin:8px 0;border:1px solid #d7e1ed;border-radius:8px;font-size:15px}
 .auth-card input:focus{outline:2px solid #b9d5f1}
@@ -69,6 +69,21 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 .login-choice button.admin-active{border-color:#d69b2e;background:#fff7e5;color:#76500a}
 .choice-icon{display:block;font-size:25px;margin-bottom:4px}
 .mode-label{text-align:center;font-weight:bold;color:#153d69;margin:8px 0}
+.admin-content-box{background:#fff;border:1px solid #dce6f2;border-radius:12px;padding:18px;margin-top:20px}
+.admin-content-box h3{color:#153d69;margin-bottom:12px}
+.admin-content-box input,.admin-content-box select,.admin-content-box textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #d7e1ed;border-radius:8px;font-size:14px}
+.admin-content-box textarea{min-height:80px;resize:vertical}
+.admin-content-box .btn{width:100%}
+.admin-item{border:1px solid #dce6f2;border-radius:10px;padding:13px;margin:10px 0;background:#f7faff}
+.admin-item h4{color:#153d69}.admin-item p{font-size:13px;color:#66758a}
+.delete-btn{background:#d9534f;color:white;border:0;padding:8px 12px;border-radius:6px;margin-top:8px}
+.content-card{background:#fff;border:1px solid #e2eaf4;border-radius:12px;padding:15px;margin:12px 0;overflow:hidden}
+.content-card h3{color:#153d69;margin:8px 0}
+.content-card p{font-size:13px;color:#66758a}
+.content-card iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f3ff;color:#1765ad;font-size:12px;margin:5px 0}
+.content-action{display:inline-block;background:#1765ad;color:white;padding:9px 14px;border-radius:7px;margin-top:10px;font-size:13px;font-weight:bold}
+.notice{background:#fff8e8;border:1px solid #f1d99c;color:#6b5524;padding:12px;border-radius:8px;font-size:12px;margin-top:12px}
 @media(max-width:650px){
  header{padding:12px 5%}.logo{font-size:24px}nav{display:none}
  .hero{padding:48px 5%}.hero h1{font-size:31px}.hero h2{font-size:18px}
@@ -139,22 +154,56 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 <strong>Account UID:</strong> <span id="currentUid">—</span><br>
 <strong>Admin Document:</strong> <span id="adminDocStatus">जाँच हो रही है...</span>
 </div>
-<div id="studentPanel" class="admin-note" style="display:none">आप Student Account से Login हैं। Study Materials और Tests जल्द उपलब्ध होंगे।</div>
+<div id="studentPanel" class="admin-note" style="display:none">आप Student Account से Login हैं। Free Videos देख सकते हैं। Premium Notes खरीदने की सुविधा पेमेंट सेटअप के बाद शुरू होगी।</div>
 <div id="adminDashboard">
  <div class="admin-heading">
   <h2>🔐 Admin Dashboard</h2>
-  <p style="color:#e1ebf7">Welcome to PNKvisual Website Management</p>
+  <p style="color:#e1ebf7">PNKvisual Website Management</p>
  </div>
  <div class="admin-grid">
+  <div class="admin-card"><h3>🎬 Free Videos</h3><p>YouTube लिंक जोड़ें और हटाएँ</p></div>
+  <div class="admin-card"><h3>📄 Notes</h3><p>Free और Premium PDF Notes</p></div>
   <div class="admin-card"><h3>👨‍🎓 Students</h3><p>विद्यार्थियों की जानकारी</p></div>
-  <div class="admin-card"><h3>📚 Materials</h3><p>PDF Notes प्रबंधन</p></div>
-  <div class="admin-card"><h3>📖 Subjects</h3><p>विषय जोड़ना और प्रबंधन</p></div>
   <div class="admin-card"><h3>📝 Tests</h3><p>Online Test प्रबंधन</p></div>
-  <div class="admin-card"><h3>📊 Results</h3><p>विद्यार्थियों के परिणाम</p></div>
-  <div class="admin-card"><h3>⚙️ Settings</h3><p>Admin सेटिंग्स</p></div>
-  <div class="admin-card"><h3>🌐 Website Management</h3><p>वेबसाइट सामग्री प्रबंधन</p></div>
  </div>
- <div class="admin-note">यह शुरुआती Admin Dashboard है। PDF Upload, Students, Tests और Results के वास्तविक कार्य अगले चरण में जोड़े जाएँगे।</div>
+
+ <div class="admin-content-box">
+  <h3>🎬 Add Free YouTube Video</h3>
+  <form id="videoForm">
+   <input id="videoTitle" type="text" placeholder="Video Title / वीडियो का नाम" required>
+   <select id="videoSubject" required>
+    <option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option>
+   </select>
+   <input id="youtubeUrl" type="url" placeholder="YouTube Video URL" required>
+   <textarea id="videoDescription" placeholder="Video Description"></textarea>
+   <button class="btn btn-blue" type="submit">Save Free Video</button>
+  </form>
+  <p id="videoMessage" role="status"></p>
+ </div>
+ <div class="admin-content-box">
+  <h3>📋 Manage Videos</h3><div id="adminVideoList">Loading...</div>
+ </div>
+
+ <div class="admin-content-box">
+  <h3>📄 Add Study Notes / PDF</h3>
+  <form id="notesForm">
+   <input id="noteTitle" type="text" placeholder="Notes Title / नोट्स का नाम" required>
+   <select id="noteSubject" required>
+    <option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Mathematics</option><option>Reasoning</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option>
+   </select>
+   <input id="pdfUrl" type="url" placeholder="PDF File Link (https://...)" required>
+   <textarea id="noteDescription" placeholder="Notes Description"></textarea>
+   <select id="noteType"><option value="free">Free Notes</option><option value="premium">Premium Notes</option></select>
+   <input id="notePrice" type="number" min="0" placeholder="Premium Price in ₹ (उदाहरण: 49)">
+   <button class="btn btn-blue" type="submit">Save Notes</button>
+  </form>
+  <p id="notesMessage" role="status"></p>
+  <div class="notice">PDF लिंक अभी बाहरी होस्टिंग (जैसे Supabase) से देना होगा। Premium PDF का लिंक सार्वजनिक सूची में नहीं दिखेगा। पेमेंट और खरीद की पुष्टि अलग सुरक्षित सिस्टम से जोड़नी होगी।</div>
+ </div>
+ <div class="admin-content-box">
+  <h3>📋 Manage Notes</h3><div id="adminNotesList">Loading...</div>
+ </div>
+ <div class="admin-note">ध्यान दें: YouTube वीडियो Free रहेंगे। Premium केवल Notes होंगे। अभी यह संस्करण Notes की कीमत दिखाता है, लेकिन पेमेंट अपने-आप नहीं लेता और खरीद की पुष्टि नहीं करता।</div>
 </div>
 <button class="btn" id="logoutBtn" type="button">Logout</button>
 </div>
@@ -200,22 +249,18 @@ footer a{display:block;color:#dce7f5;font-size:13px;margin:9px 0}footer a:hover{
 <div class="card"><div class="icon">🗺️</div><h3>Mind Maps</h3><p>Flowcharts and Mind Maps</p></div>
 <div class="card"><div class="icon">📊</div><h3>Charts & Tables</h3><p>Easy Concept Understanding</p></div>
 </div></section>
-<section id="materials"><h2 class="section-title">Study Materials</h2><p class="sub">सभी विषयों के अध्ययन सामग्री एक ही जगह</p>
-<div class="grid">
-<div class="card"><div class="icon">📖</div><h3>Short Notes</h3><p>Quick Revision Notes</p></div>
-<div class="card"><div class="icon">📚</div><h3>Detailed Notes</h3><p>Chapter-wise Complete Notes</p></div>
-<div class="card"><div class="icon">📄</div><h3>PDF Notes</h3><p>Downloadable Study PDFs</p></div>
-<div class="card"><div class="icon">✍️</div><h3>Handwritten Notes</h3><p>Handwritten Learning Materials</p></div>
-<div class="card"><div class="icon">❓</div><h3>Important Questions</h3><p>Exam-oriented Questions</p></div>
-<div class="card"><div class="icon">🔄</div><h3>Revision Notes</h3><p>Fast Revision Materials</p></div>
-</div></section>
-<section id="videos" class="highlight"><h2 class="section-title">Video Classes</h2><p class="sub">Visual Video Learning | आसान तरीके से पढ़ाई</p>
+<section id="materials"><h2 class="section-title">Study Materials</h2><p class="sub">Free और Premium Notes — अपनी तैयारी के अनुसार चुनें</p>
+<div id="publicNotesList"><p>Notes Loading...</p></div>
+</section>
+<section id="videos" class="highlight"><h2 class="section-title">Free Video Classes</h2><p class="sub">सभी YouTube Classes Free हैं | Visual Video Learning</p>
 <div class="grid">
 <div class="card"><div class="icon">🎬</div><h3>History Classes</h3><p>Learn History through Visual Videos</p></div>
 <div class="card"><div class="icon">🌍</div><h3>Geography Classes</h3><p>Maps, Diagrams and Video Lessons</p></div>
 <div class="card"><div class="icon">⚖️</div><h3>Polity Classes</h3><p>Understand the Constitution Visually</p></div>
 <div class="card"><div class="icon">🔬</div><h3>Science Classes</h3><p>Visual Science Learning</p></div>
-</div></section>
+</div>
+<div id="publicVideoList"></div>
+</section>
 <section id="tests"><h2 class="section-title">Online Test Series</h2><p class="sub">Practice Every Day. Improve Every Day.</p>
 <div class="grid">
 <div class="card"><div class="icon">📝</div><h3>Mock Test</h3><p>Full Length Exam Practice</p></div>
@@ -261,7 +306,7 @@ document.addEventListener("click",function(e){
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import {getFirestore,doc,setDoc,getDoc,serverTimestamp,collection,addDoc,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 import {getAnalytics,isSupported} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
 
 const firebaseConfig={
@@ -298,13 +343,18 @@ const adminDocStatus=document.getElementById("adminDocStatus");
 const studentModeBtn=document.getElementById("studentModeBtn");
 const adminModeBtn=document.getElementById("adminModeBtn");
 const modeLabel=document.getElementById("modeLabel");
+const videoForm=document.getElementById("videoForm");
+const notesForm=document.getElementById("notesForm");
+const adminVideoList=document.getElementById("adminVideoList");
+const adminNotesList=document.getElementById("adminNotesList");
+const publicVideoList=document.getElementById("publicVideoList");
+const publicNotesList=document.getElementById("publicNotesList");
 let loginMode="student";
 let isSignup=false;
 let authCheckInProgress=false;
 
 function setMode(mode){
- loginMode=mode;
- isSignup=false;
+ loginMode=mode;isSignup=false;
  studentModeBtn.classList.toggle("active",mode==="student");
  adminModeBtn.classList.toggle("admin-active",mode==="admin");
  modeLabel.textContent=mode==="admin"?"Admin Secure Login":"Student Account";
@@ -312,8 +362,7 @@ function setMode(mode){
  authSubtitle.textContent=mode==="admin"?"केवल अधिकृत Admin अकाउंट से Login करें":"अपने Student अकाउंट में Login करें";
  submitAuth.textContent=mode==="admin"?"Admin Login":"Student Login";
  submitAuth.className=mode==="admin"?"btn btn-dark":"btn btn-blue";
- fullName.classList.add("hidden");
- fullName.required=false;
+ fullName.classList.add("hidden");fullName.required=false;
  switchText.textContent=mode==="student"?"नया अकाउंट बनाना चाहते हैं?":"Admin अकाउंट केवल अधिकृत रूप से बनाया जाता है।";
  switchMode.style.display=mode==="student"?"inline":"none";
  authMessage.textContent="";
@@ -326,21 +375,18 @@ switchMode.addEventListener("click",()=>{
  authTitle.textContent=isSignup?"Create Student Account":"Student Login";
  authSubtitle.textContent=isSignup?"PNKvisual पर नया Student अकाउंट बनाएँ":"अपने Student अकाउंट में Login करें";
  submitAuth.textContent=isSignup?"Student Sign Up":"Student Login";
- fullName.classList.toggle("hidden",!isSignup);
- fullName.required=isSignup;
+ fullName.classList.toggle("hidden",!isSignup);fullName.required=isSignup;
  password.autocomplete=isSignup?"new-password":"current-password";
  switchText.textContent=isSignup?"पहले से अकाउंट है?":"नया अकाउंट बनाना चाहते हैं?";
  switchMode.textContent=isSignup?"Login करें":"Sign Up करें";
  authMessage.textContent="";
 });
-
 async function checkRole(user){
  const snap=await getDoc(doc(db,"admins",user.uid));
  return snap.exists()&&snap.data().role==="admin";
 }
 function showSignedInUser(user,isAdmin){
- authForms.style.display="none";
- userPanel.style.display="block";
+ authForms.style.display="none";userPanel.style.display="block";
  document.getElementById("userName").textContent="नाम: "+(user.displayName||"User");
  document.getElementById("userEmail").textContent="Email: "+(user.email||"");
  currentUid.textContent=user.uid;
@@ -348,14 +394,151 @@ function showSignedInUser(user,isAdmin){
  adminDashboard.style.display=isAdmin?"block":"none";
  studentPanel.style.display=isAdmin?"none":"block";
  loginRoleMessage.textContent=isAdmin?"Admin के रूप में Login सफल रहा।":"Student के रूप में Login सफल रहा।";
+ if(isAdmin){loadAdminVideos();loadAdminNotes()}
 }
+function youtubeIdFromUrl(url){
+ try{
+  const u=new URL(url);let id="";
+  if(u.hostname==="youtu.be")id=u.pathname.slice(1).split("/")[0];
+  else if(u.hostname.includes("youtube.com")){
+   if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
+   else if(u.pathname.startsWith("/embed/")||u.pathname.startsWith("/shorts/"))id=u.pathname.split("/")[2]||"";
+  }
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
+ }catch(e){return null}
+}
+function safeText(tag,text,className){
+ const el=document.createElement(tag);el.textContent=text||"";
+ if(className)el.className=className;return el;
+}
+async function saveVideo(e){
+ e.preventDefault();
+ const user=auth.currentUser;
+ if(!user||!(await checkRole(user))){alert("केवल Admin वीडियो जोड़ सकता है।");return}
+ const title=document.getElementById("videoTitle").value.trim();
+ const subject=document.getElementById("videoSubject").value;
+ const url=document.getElementById("youtubeUrl").value.trim();
+ const description=document.getElementById("videoDescription").value.trim();
+ const youtubeId=youtubeIdFromUrl(url);
+ const msg=document.getElementById("videoMessage");
+ if(!youtubeId){msg.textContent="सही YouTube URL डालें।";return}
+ try{
+  msg.textContent="Saving...";
+  await addDoc(collection(db,"videos"),{title,subject,url,youtubeId,description,active:true,createdAt:serverTimestamp(),createdBy:user.uid});
+  videoForm.reset();msg.textContent="Free वीडियो सेव हो गया।";
+  await loadAdminVideos();await loadPublicVideos();
+ }catch(error){console.error(error);msg.textContent="Save नहीं हुआ: "+error.message}
+}
+async function loadAdminVideos(){
+ if(!auth.currentUser)return;
+ try{
+  const snap=await getDocs(collection(db,"videos"));adminVideoList.innerHTML="";
+  if(snap.empty){adminVideoList.textContent="अभी कोई वीडियो नहीं है।";return}
+  snap.forEach(d=>{
+   const v=d.data(),box=safeText("div","", "admin-item");
+   box.append(safeText("h4",v.title),safeText("p",(v.subject||"")+" | Free"));
+   const del=safeText("button","Delete Video","delete-btn");
+   del.type="button";del.addEventListener("click",()=>deleteItem("videos",d.id,"वीडियो"));
+   box.appendChild(del);adminVideoList.appendChild(box);
+  });
+ }catch(e){adminVideoList.textContent="वीडियो लोड नहीं हुए: "+e.message}
+}
+async function saveNote(e){
+ e.preventDefault();
+ const user=auth.currentUser;
+ if(!user||!(await checkRole(user))){alert("केवल Admin Notes जोड़ सकता है।");return}
+ const title=document.getElementById("noteTitle").value.trim();
+ const subject=document.getElementById("noteSubject").value;
+ const fileUrl=document.getElementById("pdfUrl").value.trim();
+ const description=document.getElementById("noteDescription").value.trim();
+ const type=document.getElementById("noteType").value;
+ const price=Number(document.getElementById("notePrice").value||0);
+ const msg=document.getElementById("notesMessage");
+ try{
+  const parsed=new URL(fileUrl);
+  if(!["https:","http:"].includes(parsed.protocol))throw new Error("सही PDF लिंक डालें।");
+ }catch(e){msg.textContent="सही PDF URL डालें।";return}
+ if(type==="premium"&&price<=0){msg.textContent="Premium Notes की कीमत ₹ में डालें।";return}
+ try{
+  msg.textContent="Saving...";
+  const ref=await addDoc(collection(db,"notes"),{title,subject,fileUrl,description,type,price,active:true,createdAt:serverTimestamp(),createdBy:user.uid});
+  // Public document intentionally excludes the PDF URL for premium notes.
+  await setDoc(doc(db,"publicNotes",ref.id),{title,subject,description,type,price,fileUrl:type==="free"?fileUrl:null,active:true,createdAt:serverTimestamp()});
+  notesForm.reset();msg.textContent="Notes सेव हो गए।";
+  await loadAdminNotes();await loadPublicNotes();
+ }catch(error){console.error(error);msg.textContent="Notes सेव नहीं हुए: "+error.message}
+}
+async function loadAdminNotes(){
+ if(!auth.currentUser)return;
+ try{
+  const snap=await getDocs(collection(db,"notes"));adminNotesList.innerHTML="";
+  if(snap.empty){adminNotesList.textContent="अभी कोई Notes नहीं हैं।";return}
+  snap.forEach(d=>{
+   const n=d.data(),box=safeText("div","", "admin-item");
+   box.append(safeText("h4",n.title),safeText("p",(n.subject||"")+" | "+(n.type==="premium"?"Premium ₹"+n.price:"Free")));
+   const del=safeText("button","Delete Notes","delete-btn");del.type="button";
+   del.addEventListener("click",()=>deleteNote(d.id));
+   box.appendChild(del);adminNotesList.appendChild(box);
+  });
+ }catch(e){adminNotesList.textContent="Notes लोड नहीं हुए: "+e.message}
+}
+async function deleteItem(collectionName,id,label){
+ if(!confirm("क्या आप यह "+label+" हटाना चाहते हैं?"))return;
+ try{if(!(await checkRole(auth.currentUser)))throw new Error("Admin अनुमति आवश्यक है");
+  await deleteDoc(doc(db,collectionName,id));await loadAdminVideos();await loadPublicVideos();
+ }catch(e){alert("Delete नहीं हुआ: "+e.message)}
+}
+async function deleteNote(id){
+ if(!confirm("क्या आप ये Notes हटाना चाहते हैं?"))return;
+ try{
+  if(!(await checkRole(auth.currentUser)))throw new Error("Admin अनुमति आवश्यक है");
+  await deleteDoc(doc(db,"notes",id));await deleteDoc(doc(db,"publicNotes",id));
+  await loadAdminNotes();await loadPublicNotes();
+ }catch(e){alert("Delete नहीं हुआ: "+e.message)}
+}
+async function loadPublicVideos(){
+ try{
+  const snap=await getDocs(collection(db,"videos"));publicVideoList.innerHTML="";
+  if(snap.empty){publicVideoList.textContent="अभी कोई नया वीडियो उपलब्ध नहीं है।";return}
+  snap.forEach(d=>{
+   const v=d.data();if(v.active!==true||!v.youtubeId)return;
+   const box=safeText("div","","content-card");
+   box.append(safeText("h3",v.title),safeText("span","Free Video","pill"),safeText("p","Subject: "+(v.subject||"")));
+   const frame=document.createElement("iframe");
+   frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.youtubeId);
+   frame.title=v.title||"PNKvisual Free Video";frame.loading="lazy";
+   frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+   frame.allowFullscreen=true;box.appendChild(frame);
+   if(v.description)box.appendChild(safeText("p",v.description));
+   publicVideoList.appendChild(box);
+  });
+ }catch(e){console.error(e);publicVideoList.textContent="वीडियो लोड नहीं हो सके।"}
+}
+async function loadPublicNotes(){
+ try{
+  const snap=await getDocs(collection(db,"publicNotes"));publicNotesList.innerHTML="";
+  if(snap.empty){publicNotesList.textContent="अभी Notes उपलब्ध नहीं हैं।";return}
+  snap.forEach(d=>{
+   const n=d.data();if(n.active!==true)return;
+   const box=safeText("div","","content-card");
+   box.append(safeText("h3",n.title),safeText("p","Subject: "+(n.subject||"")),safeText("span",n.type==="premium"?"Premium Notes • ₹"+n.price:"Free Notes","pill"));
+   if(n.description)box.appendChild(safeText("p",n.description));
+   if(n.type==="free"&&n.fileUrl){
+    const a=safeText("a","Open / Download PDF","content-action");a.href=n.fileUrl;a.target="_blank";a.rel="noopener noreferrer";box.appendChild(a);
+   }else if(n.type==="premium"){
+    const p=safeText("p","यह Premium Notes है। खरीदने और सुरक्षित डाउनलोड की सुविधा जल्द शुरू होगी।");
+    box.appendChild(p);
+   }
+   publicNotesList.appendChild(box);
+  });
+ }catch(e){console.error(e);publicNotesList.textContent="Notes लोड नहीं हो सके।"}
+}
+videoForm.addEventListener("submit",saveVideo);
+notesForm.addEventListener("submit",saveNote);
 
 authForm.addEventListener("submit",async(e)=>{
- e.preventDefault();
- if(authCheckInProgress)return;
- authCheckInProgress=true;
- submitAuth.disabled=true;
- authMessage.textContent="कृपया प्रतीक्षा करें...";
+ e.preventDefault();if(authCheckInProgress)return;
+ authCheckInProgress=true;submitAuth.disabled=true;authMessage.textContent="कृपया प्रतीक्षा करें...";
  const userEmail=email.value.trim(),userPassword=password.value,name=fullName.value.trim();
  try{
   if(isSignup){
@@ -363,80 +546,42 @@ authForm.addEventListener("submit",async(e)=>{
    if(!name)throw new Error("कृपया अपना नाम लिखें।");
    const result=await createUserWithEmailAndPassword(auth,userEmail,userPassword);
    await updateProfile(result.user,{displayName:name});
-   await setDoc(doc(db,"users",result.user.uid),{
-    uid:result.user.uid,name:name,email:userEmail,createdAt:serverTimestamp()
-   });
-   const isAdmin=await checkRole(result.user);
-   showSignedInUser(result.user,isAdmin);
+   await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name,email:userEmail,createdAt:serverTimestamp()});
+   const isAdmin=await checkRole(result.user);showSignedInUser(result.user,isAdmin);
    authMessage.textContent="Student अकाउंट सफलतापूर्वक बन गया!";
   }else{
    const result=await signInWithEmailAndPassword(auth,userEmail,userPassword);
    const isAdmin=await checkRole(result.user);
-   if(loginMode==="admin"&&!isAdmin){
-    await signOut(auth);
-    throw new Error("यह अकाउंट Admin नहीं है। कृपया अधिकृत Admin Email से Login करें।");
-   }
-   if(loginMode==="student"&&isAdmin){
-    await signOut(auth);
-    throw new Error("यह Admin अकाउंट है। कृपया Admin Login विकल्प चुनें।");
-   }
-   showSignedInUser(result.user,isAdmin);
-   authMessage.textContent=isAdmin?"Admin Login सफल!":"Student Login सफल!";
+   if(loginMode==="admin"&&!isAdmin){await signOut(auth);throw new Error("यह अकाउंट Admin नहीं है। अधिकृत Admin Email से Login करें।")}
+   if(loginMode==="student"&&isAdmin){await signOut(auth);throw new Error("यह Admin अकाउंट है। कृपया Admin Login विकल्प चुनें।")}
+   showSignedInUser(result.user,isAdmin);authMessage.textContent=isAdmin?"Admin Login सफल!":"Student Login सफल!";
   }
   authForm.reset();
  }catch(error){
   console.error("Authentication error:",error);
-  const messages={
-   "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
-   "auth/invalid-email":"Email सही नहीं है।",
-   "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
-   "auth/invalid-credential":"Email या Password गलत है।",
-   "auth/user-not-found":"इस Email से अकाउंट नहीं मिला।",
-   "auth/wrong-password":"Password गलत है।",
-   "auth/network-request-failed":"Internet कनेक्शन जाँचें。",
-   "permission-denied":"Firestore Rules में अनुमति नहीं मिली।"
-  };
-  authMessage.textContent=messages[error.code]||error.message||"कुछ गलत हुआ। दोबारा कोशिश करें।";
- }finally{
-  authCheckInProgress=false;
-  submitAuth.disabled=false;
- }
+  const messages={"auth/email-already-in-use":"यह Email पहले से रजिस्टर है।","auth/invalid-email":"Email सही नहीं है।","auth/weak-password":"Password कम से कम 6 अक्षर का रखें।","auth/invalid-credential":"Email या Password गलत है।","auth/user-not-found":"इस Email से अकाउंट नहीं मिला।","auth/wrong-password":"Password गलत है。","auth/network-request-failed":"Internet कनेक्शन जाँचें।","permission-denied":"Firestore Rules में अनुमति नहीं मिली।"};
+  authMessage.textContent=messages[error.code]||error.message||"कुछ गलत हुआ।";
+ }finally{authCheckInProgress=false;submitAuth.disabled=false}
 });
-
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
-  authMessage.textContent="आप Logout हो गए हैं।";
-  setMode("student");
- }catch(error){console.error("Logout error:",error);authMessage.textContent="Logout नहीं हो पाया।"}
+ try{await signOut(auth);authMessage.textContent="आप Logout हो गए हैं।";setMode("student")}
+ catch(e){console.error(e);authMessage.textContent="Logout नहीं हो पाया।"}
 });
-
 onAuthStateChanged(auth,async(user)=>{
  if(!user){
-  authForms.style.display="block";
-  userPanel.style.display="none";
-  adminDashboard.style.display="none";
-  studentPanel.style.display="none";
-  currentUid.textContent="—";
-  adminDocStatus.textContent="Login नहीं है";
-  return;
+  authForms.style.display="block";userPanel.style.display="none";
+  adminDashboard.style.display="none";studentPanel.style.display="none";
+  currentUid.textContent="—";adminDocStatus.textContent="Login नहीं है";return;
  }
  if(authCheckInProgress)return;
- authForms.style.display="none";
- userPanel.style.display="block";
+ authForms.style.display="none";userPanel.style.display="block";
  loginRoleMessage.textContent="आपका अकाउंट सत्यापित किया जा रहा है...";
- try{
-  const isAdmin=await checkRole(user);
-  showSignedInUser(user,isAdmin);
- }catch(error){
-  console.error("Role check failed:",error);
-  authForms.style.display="block";
-  userPanel.style.display="none";
-  authMessage.textContent="अकाउंट की भूमिका जाँची नहीं जा सकी। Firestore Rules और इंटरनेट जाँचें।";
-  await signOut(auth);
- }
+ try{const isAdmin=await checkRole(user);showSignedInUser(user,isAdmin)}
+ catch(error){console.error(error);authForms.style.display="block";userPanel.style.display="none";authMessage.textContent="भूमिका जाँची नहीं जा सकी। Firestore Rules और इंटरनेट जाँचें।";await signOut(auth)}
 });
 setMode("student");
+loadPublicVideos();
+loadPublicNotes();
 </script>
 </body>
- </html>
+</html>
