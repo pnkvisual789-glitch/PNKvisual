@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123d70">
-<title>PNKvisualAcadmy | Smart Visual Study</title>
-<meta name="description" content="PNKvisualAcadmy - Smart visual learning, video classes, online tests and daily current affairs for competitive exams.">
+<title>PNK Visual Academy | Smart Visual Study</title>
+<meta name="description" content="PNK Visual Academy - Smart visual learning, video classes, online tests and daily current affairs for competitive exams.">
 <style>
 :root{--navy:#12365f;--blue:#1768b2;--sky:#eaf4ff;--gold:#f4bd55;--ink:#17283d;--muted:#66768b;--bg:#f4f8fd;--line:#e2eaf3;--white:#fff;--shadow:0 8px 25px #173e6810}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,system-ui,sans-serif;line-height:1.55;padding-bottom:78px}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}
 header{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:1000;box-shadow:0 3px 14px #0002}
 .brand{display:flex;align-items:center;gap:10px;color:white;font-size:20px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;flex-shrink:0}.brand-mark{width:37px;height:37px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:20px}
-.brand-main{display:inline-flex;align-items:baseline;gap:3px;font-size:20px;letter-spacing:-.65px}.brand-academy{font-size:13px;font-weight:700;opacity:.88;letter-spacing:0}.desktop-nav{display:flex;align-items:center;gap:5px}.desktop-nav a{color:#eaf3ff;padding:9px 11px;border-radius:8px;font-size:13px;font-weight:700}.desktop-nav a:hover,.desktop-nav a.active{background:#ffffff18;color:#fff}
+.brand-main{display:inline-flex;align-items:baseline;gap:3px;font-size:20px;letter-spacing:-.65px}.brand-academy{font-size:inherit;font-weight:inherit;opacity:1;letter-spacing:inherit}.desktop-nav{display:flex;align-items:center;gap:5px}.desktop-nav a{color:#eaf3ff;padding:9px 11px;border-radius:8px;font-size:13px;font-weight:700}.desktop-nav a:hover,.desktop-nav a.active{background:#ffffff18;color:#fff}
 .header-login{border:0;border-radius:9px;background:var(--gold);color:var(--navy);padding:10px 14px;font-weight:800;cursor:pointer}
 .wrap{max-width:1120px;margin:auto;padding:24px 18px 36px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#102f55,#1768b2 70%,#3694dc);border-radius:22px;padding:36px;color:#fff;box-shadow:var(--shadow)}
 .hero:after{content:"";position:absolute;width:240px;height:240px;border:36px solid #ffffff12;border-radius:50%;right:-75px;top:-110px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#cfe6ff;font-weight:800}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.13;margin:10px 0}.hero h1 span{color:#ffdb8d}.hero p{max-width:650px;color:#e4f0ff;margin:0 0 20px;font-size:15px}.btn{display:inline-block;border:0;border-radius:9px;padding:11px 17px;font-weight:800;cursor:pointer}.btn-gold{background:var(--gold);color:var(--navy)}.btn-blue{background:var(--blue);color:#fff}.btn-soft{background:var(--sky);color:var(--blue)}
@@ -26,7 +26,7 @@ header{height:68px;background:var(--navy);color:#fff;display:flex;align-items:ce
 .admin-box{border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:15px}.admin-box h3{margin:0 0 9px;color:#173e68;font-size:16px}.admin-box textarea{min-height:70px;resize:vertical}.admin-box .btn{width:100%;margin-top:5px}.admin-item,.content-card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#fff}.admin-item h4{margin:0 0 4px;color:#173e68}.admin-item p,.content-card p{font-size:12px;color:var(--muted);margin:4px 0}.delete-btn{background:#d9534f;color:white;border:0;padding:7px 11px;border-radius:6px;margin-top:7px;cursor:pointer}.content-card h3{color:#173e68;margin:6px 0}.content-card iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-top:8px}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--sky);color:var(--blue);font-size:11px;margin:5px 0}.content-action{display:inline-block;background:var(--blue);color:#fff;padding:8px 12px;border-radius:7px;margin-top:8px;font-size:12px;font-weight:800}
 footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font-size:12px}footer b{color:#ffdb8d}
 .bottom-nav{display:none}
-@media(max-width:760px){.brand-main{font-size:clamp(16px,4.8vw,19px)}.brand-academy{font-size:11px}header{height:62px;padding:0 14px}.desktop-nav{display:none}.wrap{padding:16px 13px 28px}.hero{padding:27px 21px;border-radius:18px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;min-height:137px}.quick-grid{grid-template-columns:1fr}.section-head{margin-top:23px}.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:999;box-shadow:0 -3px 14px #0001}.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#728197;font-size:10px;font-weight:700}.bottom-nav a span{font-size:19px}.bottom-nav a.active{color:var(--blue)}.panel{padding:16px}}
+@media(max-width:760px){.brand-main{font-size:clamp(16px,4.8vw,19px)}.brand-academy{font-size:inherit}header{height:62px;padding:0 14px}.desktop-nav{display:none}.wrap{padding:16px 13px 28px}.hero{padding:27px 21px;border-radius:18px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;min-height:137px}.quick-grid{grid-template-columns:1fr}.section-head{margin-top:23px}.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:999;box-shadow:0 -3px 14px #0001}.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#728197;font-size:10px;font-weight:700}.bottom-nav a span{font-size:19px}.bottom-nav a.active{color:var(--blue)}.panel{padding:16px}}
 @media(max-width:390px){.grid{gap:8px}.tile{padding:12px}.tile h3{font-size:13px}.item-grid{grid-template-columns:1fr}.admin-stats{grid-template-columns:1fr}}
 
 /* Growth + free-to-premium experience */
@@ -37,17 +37,37 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
 @media(max-width:480px){
   .logo{white-space:nowrap;flex-wrap:nowrap;font-size:clamp(16px,4.7vw,21px);letter-spacing:-.45px}
 }
+
+/* Premium visual refresh — layout and interaction logic are preserved */
+:root{--navy:#102b4e;--blue:#2367d1;--sky:#edf4ff;--gold:#ffc857;--ink:#14243a;--muted:#64748b;--bg:#f5f7fc;--line:#e6ebf3;--shadow:0 14px 38px rgba(16,43,78,.08)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 85% 4%,#eaf2ff 0,transparent 24rem),#f6f8fc;color:var(--ink)}
+header{height:74px;background:rgba(12,34,63,.97);backdrop-filter:blur(14px);padding-left:max(22px,calc((100% - 1180px)/2));padding-right:max(22px,calc((100% - 1180px)/2));box-shadow:0 8px 26px #0b24401c}
+.brand{gap:11px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ffd979,#f4b83e);box-shadow:0 5px 14px #0002;font-weight:900}.brand-main{font-size:21px;letter-spacing:-.7px;gap:5px}.brand-academy{font-size:inherit;font-weight:inherit;letter-spacing:inherit}
+.desktop-nav{gap:3px}.desktop-nav a{font-size:12px;padding:10px 10px;border-radius:10px;color:#e5efff}.desktop-nav a:hover,.desktop-nav a.active{background:#ffffff20}
+.header-login{border-radius:11px;padding:11px 16px;background:linear-gradient(135deg,#ffda83,#f4b83f);box-shadow:0 5px 15px #0002;transition:transform .2s}.header-login:hover,.btn:hover{transform:translateY(-2px)}
+.wrap{max-width:1180px;padding:30px 22px 48px}.hero{min-height:380px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);align-items:center;gap:22px;padding:44px 48px;border-radius:28px;background:radial-gradient(circle at 82% 40%,#2c78c8 0,transparent 26%),linear-gradient(118deg,#0c2341 0%,#123d70 55%,#1d65a8 100%);box-shadow:0 22px 55px #12365f26}
+.hero:after{width:330px;height:330px;border-width:1px;border-color:#ffffff17;right:5%;top:8%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+.hero-copy{position:relative;z-index:2}.eyebrow{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:1.65px;color:#d5e7ff}.live-dot{width:8px;height:8px;border-radius:50%;background:#70e5b1;box-shadow:0 0 0 5px #70e5b122}.hero h1{font-size:clamp(34px,4.2vw,52px);line-height:1.15;letter-spacing:-1.4px;margin:17px 0 14px}.hero h1 span{color:#ffd77b}.hero p{font-size:15px;line-height:1.8;color:#dceaff;max-width:580px;margin-bottom:24px}.btn{border-radius:12px;padding:13px 18px;font-size:13px;transition:transform .2s,box-shadow .2s}.btn-gold{background:linear-gradient(135deg,#ffdc8b,#f3b83d);box-shadow:0 8px 20px #0002}.btn-blue{background:linear-gradient(135deg,#286ed4,#1d56b0);box-shadow:0 6px 15px #2367d126}.btn-soft{background:#edf4ff;color:#2059a9}.btn-outline-light{display:inline-block;border:1px solid #ffffff75;color:#fff;background:#ffffff12;border-radius:12px;padding:12px 17px;font-size:13px;font-weight:800;cursor:pointer}.hero-trust{display:flex;gap:17px;flex-wrap:wrap;margin-top:24px;color:#d6e8ff;font-size:11px;font-weight:700}.hero-trust span: first-letter{color:#80e4b6}
+.hero-visual{height:270px;position:relative;display:grid;place-items:center;z-index:1}.visual-orbit{position:absolute;border:1px solid #ffffff2b;border-radius:50%;transform:rotate(-18deg)}.orbit-one{width:245px;height:190px}.orbit-two{width:300px;height:230px;transform:rotate(24deg)}.visual-main-icon{width:136px;height:136px;border-radius:38px;display:grid;place-items:center;font-size:65px;background:linear-gradient(145deg,#ffffff35,#ffffff0c);border:1px solid #ffffff55;box-shadow:0 20px 55px #071a333d;backdrop-filter:blur(12px)}.visual-label{position:absolute;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:15px;background:#fff;color:#17365b;box-shadow:0 12px 30px #061a3540;min-width:174px}.visual-label>span{font-size:25px}.visual-label b,.visual-label small{display:block}.visual-label b{font-size:12px}.visual-label small{font-size:10px;color:#718096}.label-top{top:12px;right:-2px}.label-bottom{bottom:12px;left:-5px}.visual-caption{position:absolute;bottom:-10px;color:#d3e5ff;font-size:8px;letter-spacing:2px;font-weight:800}
+.offer-strip{gap:14px;margin:20px 0 28px}.offer{border:1px solid #e5ebf4;border-radius:16px;padding:16px 18px;box-shadow:0 8px 22px #173e6809;display:grid;grid-template-columns:38px 1fr;align-items:center;column-gap:10px}.offer-icon{grid-row:span 2;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eef4ff}.offer b{font-size:13px}.offer small{font-size:11px}.section-head{margin:34px 0 16px}.section-head h2{font-size:22px;letter-spacing:-.4px}.section-head p{font-size:12px}
+.content-grid{gap:15px}.preview-card,.tile,.quick,.panel,.price-card{border:1px solid #e7edf5;box-shadow:0 8px 24px rgba(21,49,85,.045);transition:transform .2s,box-shadow .2s,border-color .2s}.preview-card{padding:20px;border-radius:18px;position:relative;overflow:hidden}.preview-card:hover,.tile:hover{transform:translateY(-4px);box-shadow:0 16px 34px #15365a13;border-color:#c8d9f1}.preview-card h3{font-size:16px;letter-spacing:-.2px}.preview-card p{font-size:12px;line-height:1.7;min-height:40px}.tile{border-radius:17px;padding:19px;min-height:154px}.tile-icon{border-radius:14px;background:linear-gradient(145deg,#edf4ff,#e4edff);color:#245fb8}.tile h3{font-size:14px;line-height:1.4}.tile p{font-size:11px;line-height:1.6}.feature-band{border-radius:18px;padding:22px 24px;background:linear-gradient(110deg,#fff7e6,#fff 72%);box-shadow:0 10px 28px #a7791b0c}.feature-band h3{font-size:18px}.quick{border-radius:14px;padding:17px}.quick b{font-size:13px}.quick span{font-size:11px;line-height:1.7}.panel{border-radius:21px;padding:26px}.panel h2{font-size:23px;letter-spacing:-.4px}.item{border-radius:14px;padding:16px}.item b{font-size:13px}.item small{line-height:1.7}.chip{border-radius:9px;padding:8px 12px}.admin-box{border-radius:15px;padding:17px}.auth-panel{max-width:780px}.auth-panel input,.admin-box input,.admin-box select,.admin-box textarea{border-radius:11px;padding:13px}.login-choice button{border-radius:13px}.price-card{border-radius:17px;padding:21px}.price-card.featured{border-color:#efc66b}.bottom-nav{box-shadow:0 -8px 28px #0d284013}
+footer{background:linear-gradient(110deg,#091c34,#102f55);padding:32px 18px;font-size:12px;line-height:1.9}footer b{font-size:16px;letter-spacing:.2px}
+@media(max-width:900px){.desktop-nav{gap:0}.desktop-nav a{padding:9px 7px;font-size:11px}.hero{padding:36px 30px}.hero-visual{transform:scale(.9)}}
+@media(max-width:760px){header{height:66px;padding:0 14px}.brand-main{font-size:18px}.brand-mark{width:37px;height:37px}.desktop-nav{display:none}.header-login{font-size:11px;padding:10px 12px}.wrap{padding:18px 14px 32px}.hero{grid-template-columns:1fr;min-height:0;padding:30px 23px 24px;border-radius:22px;gap:4px}.hero h1{font-size:clamp(32px,8vw,43px);margin-top:14px}.hero p{font-size:13px;line-height:1.75}.hero-visual{height:205px;transform:scale(.82);margin:-4px 0 -10px}.hero-trust{gap:10px;font-size:10px}.offer-strip{gap:9px;margin:14px 0 22px}.offer{flex-basis:100%;padding:12px 14px}.section-head{margin:27px 0 13px}.section-head h2{font-size:19px}.content-grid{grid-template-columns:1fr;gap:11px}.preview-card{padding:17px}.preview-card p{min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px;min-height:145px}.tile h3{font-size:13px}.panel{padding:17px;border-radius:17px}.panel h2{font-size:20px}.feature-band{padding:18px}.quick-grid{grid-template-columns:1fr}.bottom-nav{padding:8px 3px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(14px)}}
+@media(max-width:390px){.brand-main{font-size:16px;gap:3px}.header-login{padding:9px 10px}.hero{padding:25px 18px}.hero h1{font-size:31px}.hero-visual{transform:scale(.72);margin:-15px 0 -20px}.grid{gap:8px}.tile{padding:11px}.tile h3{font-size:12px}}
+
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="#home" onclick="showPage('home')"><span class="brand-mark">P</span><span class="brand-main">PNKvisual<span class="brand-academy">Acadmy</span></span></a>
+  <a class="brand" href="#home" onclick="showPage('home')"><span class="brand-mark">P</span><span class="brand-main"><span>PNK</span><span class="brand-academy">Visual Academy</span></span></a>
   <nav class="desktop-nav" aria-label="Main navigation">
     <a href="#home" data-page="home" class="active" onclick="showPage('home')">Home</a>
     <a href="#smart-study" data-page="smart-study" onclick="showPage('smart-study')">Smart Visual Study</a>
     <a href="#videos" data-page="videos" onclick="showPage('videos')">Video Classes</a>
     <a href="#tests" data-page="tests" onclick="showPage('tests')">Online Test</a>
-    <a href="#current" data-page="current" onclick="showPage('current')">Daily Current Affairs</a>
+    <a href="#current" data-page="current" onclick="showPage('current')">Current Affairs</a>
+    <a href="#membership" data-page="membership" onclick="showPage('membership')">Membership</a>
     <a href="#account" data-page="account" onclick="showPage('account')">My Account</a>
   </nav>
   <button class="header-login" onclick="showPage('account')">Login / Sign Up</button>
@@ -57,25 +77,35 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
 <main class="wrap">
 <section id="home" class="page active">
   <div class="hero">
-    <div class="eyebrow">SMART LEARNING • VISUAL UNDERSTANDING • EXAM SUCCESS</div>
-    <h1>सीखें देखकर, समझें बेहतर तरीके से। <span>जीतें अपनी परीक्षा!</span></h1>
-    <p>PNKvisualAcadmy पर पाएं Visual Notes, PDF Preview, Video Free और Online Mock Tests — शुरुआत बिल्कुल Free।</p>
-    <div class="test-actions"><button class="btn btn-gold" onclick="showPage('tests')">🎯 Free Subject Test दें</button><button class="btn btn-soft" onclick="showPage('smart-study')">📚 Free Notes देखें</button></div>
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> SMART LEARNING • VISUAL UNDERSTANDING • EXAM SUCCESS</div>
+      <h1>सीखें देखकर,<br>समझें बेहतर। <span>सफलता की ओर बढ़ें!</span></h1>
+      <p>Visual Notes, आसान वीडियो क्लासेस और ऑनलाइन मॉक टेस्ट के साथ अपनी तैयारी को दें एक स्मार्ट दिशा।</p>
+      <div class="test-actions"><button class="btn btn-gold" onclick="showPage('tests')">🎯 मुफ्त टेस्ट शुरू करें</button><button class="btn btn-outline-light" onclick="showPage('smart-study')">📚 स्टडी मटेरियल देखें</button></div>
+      <div class="hero-trust"><span>✓ शुरुआत मुफ्त</span><span>✓ आसान भाषा</span><span>✓ परीक्षा-केंद्रित तैयारी</span></div>
+    </div>
+    <div class="hero-visual" aria-label="Learning highlights">
+      <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+      <div class="visual-main-icon">🎓</div>
+      <div class="visual-label label-top"><span>📘</span><div><b>Smart Notes</b><small>देखें • समझें • याद रखें</small></div></div>
+      <div class="visual-label label-bottom"><span>🏆</span><div><b>Mock Tests</b><small>अपनी तैयारी जाँचें</small></div></div>
+      <div class="visual-caption">YOUR LEARNING JOURNEY STARTS HERE</div>
+    </div>
   </div>
   <div class="offer-strip">
     <div class="offer"><span class="offer-icon">📝</span><b>2 Free Subject Tests</b><small>Subject + Full Mock</small></div>
     <div class="offer"><span class="offer-icon">📖</span><b>5–10 Page Preview</b><small>PDF का नमूना पढ़ें</small></div>
     <div class="offer"><span class="offer-icon">🎬</span><b>Short Video Free</b><small>वीडियो का Free Preview</small></div>
   </div>
-  <div class="section-head"><div><h2>पहले Free में अनुभव करें</h2><p>बिना Login के पढ़ाई और टेस्ट का नमूना देखें।</p></div></div>
+  <div class="section-head"><div><h2>शुरुआत यहाँ से करें</h2><p>बिना Login के पढ़ाई और टेस्ट का नमूना देखें।</p></div></div>
   <div class="content-grid">
-    <div class="preview-card"><div class="tile-icon">🧠</div><h3>Subject-wise Free Test</h3><p>एक विषय चुनें, अपनी तैयारी जाँचें और तुरंत Score देखें।</p><button class="btn btn-blue" onclick="showPage('tests')">Start Free Test →</button></div>
-    <div class="preview-card"><div class="tile-icon">🏆</div><h3>All Subjects Full Test</h3><p>सभी विषयों को मिलाकर एक Free Mock Test दें।</p><button class="btn btn-blue" onclick="showPage('tests')">Try Full Mock →</button></div>
-    <div class="preview-card"><div class="tile-icon">📄</div><h3>Free PDF Preview</h3><p>चुने हुए Notes के शुरुआती 5–10 पेज पढ़ें।</p><button class="btn btn-blue" onclick="showPage('smart-study')">Read Sample →</button></div>
-    <div class="preview-card"><div class="tile-icon">▶️</div><h3>Free Video Intro</h3><p>हर क्लास का छोटा Intro देखकर शिक्षक और पढ़ाने का तरीका समझें।</p><button class="btn btn-blue" onclick="showPage('videos')">Watch Free →</button></div>
+    <div class="preview-card"><div class="tile-icon">🧠</div><h3>विषयवार मुफ्त टेस्ट</h3><p>एक विषय चुनें, अपनी तैयारी जाँचें और तुरंत Score देखें।</p><button class="btn btn-blue" onclick="showPage('tests')">Start Free Test →</button></div>
+    <div class="preview-card"><div class="tile-icon">🏆</div><h3>सभी विषयों का मॉक टेस्ट</h3><p>सभी विषयों को मिलाकर एक Free Mock Test दें।</p><button class="btn btn-blue" onclick="showPage('tests')">Try Full Mock →</button></div>
+    <div class="preview-card"><div class="tile-icon">📄</div><h3>मुफ्त PDF नोट्स</h3><p>चुने हुए Notes के शुरुआती 5–10 पेज पढ़ें।</p><button class="btn btn-blue" onclick="showPage('smart-study')">Read Sample →</button></div>
+    <div class="preview-card"><div class="tile-icon">▶️</div><h3>वीडियो क्लास का परिचय</h3><p>हर क्लास का छोटा Intro देखकर शिक्षक और पढ़ाने का तरीका समझें।</p><button class="btn btn-blue" onclick="showPage('videos')">Watch Free →</button></div>
   </div>
   <div class="feature-band"><h3>✨ पूरी तैयारी एक ही जगह</h3><p class="muted">Free के बाद अकाउंट बनाकर अपनी Test History सेव करें, अधिक Study Material खोलें और Premium Test Series का लाभ लें।</p><button class="btn btn-gold" onclick="showPage('account')">Create Free Student Account →</button></div>
-  <div class="section-head"><div><h2>Explore Dashboard</h2><p>आपकी पढ़ाई के लिए 6 आसान सेक्शन।</p></div></div>
+  <div class="section-head"><div><h2>लर्निंग डैशबोर्ड</h2><p>आपकी पढ़ाई के लिए 6 आसान सेक्शन।</p></div></div>
   <div class="grid">
     <button class="tile" onclick="showPage('home')"><div class="tile-icon">🏠</div><h3>Home</h3><p>मुख्य डैशबोर्ड और जरूरी जानकारी।</p></button>
     <button class="tile" onclick="showPage('smart-study')"><div class="tile-icon">🧠</div><h3>Smart Visual Study Material with Visual</h3><p>Visual Notes, PDF, Mind Maps और Subjects।</p></button>
@@ -84,12 +114,12 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
     <button class="tile" onclick="showPage('current')"><div class="tile-icon">📰</div><h3>Daily Current Affairs</h3><p>National, International और Jharkhand अपडेट।</p></button>
     <button class="tile" onclick="showPage('account')"><div class="tile-icon">👤</div><h3>My Account</h3><p>Student Login, Registration और Profile।</p></button>
   </div>
-  <div class="section-head"><div><h2>Prepare for Your Exam</h2><p>मुख्य प्रतियोगी परीक्षाओं के लिए अध्ययन।</p></div></div>
+  <div class="section-head"><div><h2>अपनी परीक्षा चुनें</h2><p>मुख्य प्रतियोगी परीक्षाओं के लिए अध्ययन।</p></div></div>
   <div class="quick-grid"><div class="quick"><b>🎯 UPSC & State PCS</b><span>UPSC, JPSC और State Level Exams</span></div><div class="quick"><b>📘 SSC & Railway</b><span>CGL, CHSL, MTS, NTPC और Group D</span></div><div class="quick"><b>🌿 Jharkhand Exams</b><span>JPSC, JSSC और Jharkhand GK</span></div></div>
 </section>
 
 <section id="smart-study" class="page">
- <div class="panel"><h2>🧠 Smart Visual Study Material with Visual</h2><p class="muted">Notes को Visuals, Diagrams और आसान भाषा के साथ समझें। विषय या टॉपिक खोजें।</p>
+ <div class="panel"><h2>🧠 स्मार्ट विज़ुअल स्टडी मटेरियल</h2><p class="muted">Notes को Visuals, Diagrams और आसान भाषा के साथ समझें। विषय या टॉपिक खोजें।</p>
   <div class="chips"><span class="chip">HD Infographics</span><span class="chip">Mind Maps</span><span class="chip">Charts & Tables</span><span class="chip">PDF Notes</span></div>
   <input class="search" id="studySearch" placeholder="विषय खोजें..." oninput="filterStudy(this.value)" style="width:100%;max-width:440px;padding:11px;border:1px solid var(--line);border-radius:8px">
   <div class="item-grid" id="subjectList">
@@ -109,14 +139,14 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
 </section>
 
 <section id="videos" class="page">
- <div class="panel"><h2>▶️ Video Classes</h2><p class="muted">सभी विषयों की वीडियो क्लास एक ही जगह।</p>
+ <div class="panel"><h2>▶️ वीडियो क्लासेस</h2><p class="muted">सभी विषयों की वीडियो क्लास एक ही जगह।</p>
   <div class="chips"><span class="chip">History</span><span class="chip">Geography</span><span class="chip">Polity</span><span class="chip">Science</span><span class="chip">Jharkhand GK</span></div>
   <div id="publicVideoList"><p class="muted">वीडियो लोड हो रहे हैं...</p></div>
  </div>
 </section>
 
 <section id="tests" class="page">
- <div class="panel"><h2>📝 Online Test Zone</h2><p class="muted">पहले Free दें। अतिरिक्त Tests और अपनी Progress सेव करने के लिए Student Account बनाएँ।</p>
+ <div class="panel"><h2>📝 ऑनलाइन टेस्ट ज़ोन</h2><p class="muted">पहले Free दें। अतिरिक्त Tests और अपनी Progress सेव करने के लिए Student Account बनाएँ।</p>
   <div class="content-grid">
    <div class="preview-card"><span class="pill">FREE SUBJECT TEST</span><h3>📘 Subject-wise Test</h3><p>एक विषय का Free Test — बिना Login।</p><button class="btn btn-blue" onclick="showTestList('subject')">Choose Subject →</button></div>
    <div class="preview-card"><span class="pill">FREE FULL MOCK TEST</span><h3>🏆 All Subjects Full Test</h3><p>History, Geography, Polity, Science, Maths और Reasoning का मिश्रित टेस्ट।</p><button class="btn btn-blue" onclick="showTestList('full')">Start Full Mock →</button></div>
@@ -127,9 +157,9 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
  </div>
 </section>
 
-<section id="membership" class="page"><div class="panel"><h2>👑 Premium Membership</h2><p class="muted">अधिक अभ्यास, पूरी Notes Library और Full Video Classes के लिए Membership चुनें।</p><div class="content-grid"><div class="price-card"><h3>Free Student</h3><div class="price">₹0</div><p class="muted">2 Free Tests, सीमित PDF Preview और Video Intro।</p><button class="btn btn-soft" onclick="showPage('account')">Create Free Account</button></div><div class="price-card featured"><span class="pill">BEST FOR PREPARATION</span><h3>Premium Student</h3><div class="price">Plans जल्द</div><p class="muted">Full Test Series, Complete PDFs, Full Video Classes और Performance Reports।</p><button class="btn btn-gold" onclick="startPremiumCheckout()">Get Premium Access</button><p class="tiny">Online payment अभी सक्रिय नहीं है। इसे चालू करने के लिए Merchant Account, सुरक्षित payment server और payment verification जोड़ना होगा।</p></div></div></div></section>
+<section id="membership" class="page"><div class="panel"><h2>👑 प्रीमियम मेंबरशिप</h2><p class="muted">अधिक अभ्यास, पूरी Notes Library और Full Video Classes के लिए Membership चुनें।</p><div class="content-grid"><div class="price-card"><h3>Free Student</h3><div class="price">₹0</div><p class="muted">2 Free Tests, सीमित PDF Preview और Video Intro।</p><button class="btn btn-soft" onclick="showPage('account')">Create Free Account</button></div><div class="price-card featured"><span class="pill">BEST FOR PREPARATION</span><h3>Premium Student</h3><div class="price">Plans जल्द</div><p class="muted">Full Test Series, Complete PDFs, Full Video Classes और Performance Reports।</p><button class="btn btn-gold" onclick="startPremiumCheckout()">Get Premium Access</button><p class="tiny">Online payment अभी सक्रिय नहीं है। इसे चालू करने के लिए Merchant Account, सुरक्षित payment server और payment verification जोड़ना होगा।</p></div></div></div></section>
 <section id="current" class="page">
- <div class="panel"><h2>📰 Daily Current Affairs</h2><p class="muted">रोजाना की महत्वपूर्ण घटनाएँ और परीक्षा उपयोगी अपडेट।</p>
+ <div class="panel"><h2>📰 दैनिक करेंट अफेयर्स</h2><p class="muted">रोजाना की महत्वपूर्ण घटनाएँ और परीक्षा उपयोगी अपडेट।</p>
   <div class="item-grid">
    <div class="item"><b>🇮🇳 National Affairs</b><small>राष्ट्रीय समसामयिकी</small></div>
    <div class="item"><b>🌐 International Affairs</b><small>अंतरराष्ट्रीय घटनाएँ</small></div>
@@ -143,7 +173,7 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
 
 <section id="account" class="page">
  <div class="panel auth-panel">
-  <h2 style="text-align:center">👤 My Account</h2><p class="muted" style="text-align:center">अपनी पढ़ाई और टेस्ट प्रगति के लिए Login करें।</p>
+  <h2 style="text-align:center">👤 मेरा अकाउंट</h2><p class="muted" style="text-align:center">अपनी पढ़ाई और टेस्ट प्रगति के लिए Login करें।</p>
   <div class="login-choice"><button type="button" id="studentModeBtn" class="active"><span class="choice-icon">👨‍🎓</span>Student Login</button><button type="button" id="adminModeBtn"><span class="choice-icon">🔐</span>Admin Login</button></div>
   <div class="mode-label" id="modeLabel">Student Account</div>
   <div id="authForms">
@@ -158,11 +188,11 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
    <div class="auth-switch"><span id="switchText">नया अकाउंट बनाना चाहते हैं?</span> <button type="button" id="switchMode">Sign Up करें</button></div>
   </div>
   <div id="userPanel">
-   <h3>Welcome to PNKvisualAcadmy!</h3><p id="userName"></p><p id="userEmail"></p><p id="loginRoleMessage"></p>
+   <h3>Welcome to PNK Visual Academy!</h3><p id="userName"></p><p id="userEmail"></p><p id="loginRoleMessage"></p>
    <div class="debug"><b>Account UID:</b> <span id="currentUid">—</span><br><b>Admin Status:</b> <span id="adminDocStatus">Checking...</span></div>
    <div id="studentPanel" class="note" style="display:none"><b>Student Dashboard</b><p>आप Student Account से Login हैं। आपके टेस्ट परिणाम यहाँ सेव होकर दिखाई देंगे।</p><div id="studentResults"><span class="tiny">आपकी Test History लोड हो रही है...</span></div></div>
    <div id="adminDashboard">
-    <div class="admin-heading"><h2>Admin Dashboard</h2><p>PNKvisualAcadmy Website Management</p></div>
+    <div class="admin-heading"><h2>Admin Dashboard</h2><p>PNK Visual Academy Website Management</p></div>
     <div class="admin-stats"><div class="admin-stat"><b>🎬 Free Videos</b><small>YouTube वीडियो जोड़ें / हटाएँ</small></div><div class="admin-stat"><b>📄 Study Notes</b><small>Free और Premium PDF</small></div><div class="admin-stat"><b>👨‍🎓 Students</b><small>Student accounts</small></div><div class="admin-stat"><b>📝 Online Tests</b><small>Test management</small></div></div>
     <div class="admin-box"><h3>🎬 Add Free YouTube Video</h3><form id="videoForm"><input id="videoTitle" placeholder="Video Title" required><select id="videoSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="youtubeUrl" type="url" placeholder="YouTube Video URL" required><textarea id="videoDescription" placeholder="Video Description"></textarea><button class="btn btn-blue" type="submit">Save Free Video</button></form><p id="videoMessage" class="muted" role="status"></p></div>
     <div class="admin-box"><h3>Manage Videos</h3><div id="adminVideoList">Loading...</div></div>
@@ -175,7 +205,7 @@ footer{background:#0c203b;color:#dce7f5;padding:25px 18px;text-align:center;font
  </div>
 </section>
 </main>
-<footer><b>PNKvisualAcadmy</b><br>Visual Learning. Better Understanding.<br>© 2026 PNKvisualAcadmy. All Rights Reserved.</footer>
+<footer><b>PNK Visual Academy</b><br>देखकर सीखें • बेहतर समझें • आत्मविश्वास से आगे बढ़ें<br>© 2026 PNK Visual Academy. All Rights Reserved.</footer>
 <nav class="bottom-nav" aria-label="Main navigation">
  <a href="#home" data-page="home" class="active" onclick="showPage('home')"><span>⌂</span>Home</a>
  <a href="#smart-study" data-page="smart-study" onclick="showPage('smart-study')"><span>▤</span>Study</a>
@@ -204,7 +234,7 @@ let loginMode="student",isSignup=false,authBusy=false;
 const authForm=$("authForm"),authForms=$("authForms"),userPanel=$("userPanel"),fullName=$("fullName"),email=$("email"),password=$("password"),authMessage=$("authMessage");
 function setMode(mode){loginMode=mode;isSignup=false;$("studentModeBtn").classList.toggle("active",mode==="student");$("adminModeBtn").classList.toggle("admin-active",mode==="admin");$("modeLabel").textContent=mode==="admin"?"Admin Secure Login":"Student Account";$("authTitle").textContent=mode==="admin"?"Admin Login":"Student Login";$("authSubtitle").textContent=mode==="admin"?"केवल अधिकृत Admin अकाउंट से Login करें।":"अपने Student अकाउंट में Login करें।";$("submitAuth").textContent=mode==="admin"?"Admin Login":"Student Login";$("submitAuth").className=mode==="admin"?"btn btn-blue":"btn btn-blue";fullName.classList.add("hidden");fullName.required=false;$("switchText").textContent=mode==="student"?"नया अकाउंट बनाना चाहते हैं?":"Admin अकाउंट केवल अधिकृत रूप से बनाया जाता है।";$("switchMode").style.display=mode==="student"?"inline":"none";authMessage.textContent="";}
 $("studentModeBtn").addEventListener("click",()=>setMode("student"));$("adminModeBtn").addEventListener("click",()=>setMode("admin"));
-$("switchMode").addEventListener("click",()=>{isSignup=!isSignup;$("authTitle").textContent=isSignup?"Create Student Account":"Student Login";$("authSubtitle").textContent=isSignup?"PNKvisualAcadmy पर नया Student अकाउंट बनाएँ।":"अपने Student अकाउंट में Login करें।";$("submitAuth").textContent=isSignup?"Student Sign Up":"Student Login";fullName.classList.toggle("hidden",!isSignup);fullName.required=isSignup;password.autocomplete=isSignup?"new-password":"current-password";$("switchText").textContent=isSignup?"पहले से अकाउंट है?":"नया अकाउंट बनाना चाहते हैं?";$("switchMode").textContent=isSignup?"Login करें":"Sign Up करें";authMessage.textContent="";});
+$("switchMode").addEventListener("click",()=>{isSignup=!isSignup;$("authTitle").textContent=isSignup?"Create Student Account":"Student Login";$("authSubtitle").textContent=isSignup?"PNK Visual Academy पर नया Student अकाउंट बनाएँ।":"अपने Student अकाउंट में Login करें।";$("submitAuth").textContent=isSignup?"Student Sign Up":"Student Login";fullName.classList.toggle("hidden",!isSignup);fullName.required=isSignup;password.autocomplete=isSignup?"new-password":"current-password";$("switchText").textContent=isSignup?"पहले से अकाउंट है?":"नया अकाउंट बनाना चाहते हैं?";$("switchMode").textContent=isSignup?"Login करें":"Sign Up करें";authMessage.textContent="";});
 async function checkRole(user){const s=await getDoc(doc(db,"admins",user.uid));return s.exists()&&s.data().role==="admin";}
 function showUser(user,isAdmin){authForms.style.display="none";userPanel.style.display="block";$("userName").textContent="नाम: "+(user.displayName||"Student");$("userEmail").textContent="Email: "+(user.email||"");$("currentUid").textContent=user.uid;$("adminDocStatus").textContent=isAdmin?"Verified Admin":"Student Account";$("adminDashboard").style.display=isAdmin?"block":"none";$("studentPanel").style.display=isAdmin?"none":"block";$("loginRoleMessage").textContent=isAdmin?"Admin Login सफल रहा।":"आप Student के रूप में Login हैं।";if(isAdmin){loadAdminVideos();loadAdminNotes();loadAdminTests();}else{loadStudentResults(user);}}
 async function loadStudentResults(user){
@@ -256,8 +286,8 @@ async function saveAdminTest(e){e.preventDefault();const msg=$("testMessage");tr
 function startPremiumCheckout(){alert("Premium payment अभी सक्रिय नहीं है। Razorpay जैसे payment gateway को सुरक्षित Firebase Cloud Function के साथ जोड़ना बाकी है। कोई भुगतान न करें।");}
 
 function closePdfPreview(){$("pdfModal").style.display="none";$("pdfPages").innerHTML="";}
-async function openPdfPreview(url,title){const modal=$("pdfModal"),root=$("pdfPages");$("pdfModalTitle").textContent=title||"PDF Preview";modal.style.display="block";root.textContent="PDF लोड हो रहा है...";try{const pdfjs=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";const pdf=await pdfjs.getDocument(url).promise;root.innerHTML="";const count=Math.min(10,pdf.numPages);for(let i=1;i<=count;i++){const page=await pdf.getPage(i);const viewport=page.getViewport({scale:1.25});const canvas=document.createElement("canvas");const ctx=canvas.getContext("2d");canvas.width=viewport.width;canvas.height=viewport.height;root.append(canvas);await page.render({canvasContext:ctx,viewport}).promise;}if(pdf.numPages>10){const payNotice=document.createElement("div");payNotice.className="panel";payNotice.style.cssText="margin:18px 0;padding:18px;text-align:center;border:2px solid var(--gold);background:#fff9e8";payNotice.innerHTML=`<h3>🔒 10 पेज का Free Preview पूरा हुआ</h3><p>इस PDF के अगले पेज पढ़ने के लिए भुगतान करके Premium Access लेना होगा।</p><p class="muted">भुगतान सुविधा अभी वेबसाइट पर सक्रिय नहीं है। सक्रिय होने पर यहीं से सुरक्षित भुगतान किया जा सकेगा।</p><button class="btn btn-gold" type="button">Premium / भुगतान जानकारी देखें</button>`;payNotice.querySelector("button").onclick=()=>{closePdfPreview();showPage("membership");};root.append(payNotice);}}catch(e){root.textContent="PDF Preview नहीं खुल पाया। PDF URL और CORS permission जाँचें।";console.error(e);}}
-async function loadPublicVideos(){try{const snap=await getDocs(collection(db,"videos"));$("publicVideoList").innerHTML="";if(snap.empty){$("publicVideoList").textContent="अभी कोई वीडियो उपलब्ध नहीं है।";return;}snap.forEach(d=>{const v=d.data();if(v.active!==true||!v.youtubeId)return;const box=el("div","","content-card");box.append(el("h3",v.title),el("span","Free Video","pill"),el("p","Subject: "+(v.subject||"")));const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.youtubeId)+"?end=120&rel=0";frame.title=v.title||"PNKvisualAcadmy Video";frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;box.append(frame);if(v.description)box.append(el("p",v.description));$("publicVideoList").append(box);});}catch(e){console.error(e);$("publicVideoList").textContent="वीडियो लोड नहीं हो सके।";}}
+async function openPdfPreview(url,title){const modal=$("pdfModal"),root=$("pdfPages");$("pdfModalTitle").textContent=title||"PDF Preview";modal.style.display="block";root.textContent="PDF लोड हो रहा है...";try{const pdfjs=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";const pdf=await pdfjs.getDocument(url).promise;root.innerHTML="";const count=Math.min(10,pdf.numPages);for(let i=1;i<=count;i++){const page=await pdf.getPage(i);const viewport=page.getViewport({scale:1.25});const canvas=document.createElement("canvas");const ctx=canvas.getContext("2d");canvas.width=viewport.width;canvas.height=viewport.height;root.append(canvas);await page.render({canvasContext:ctx,viewport}).promise;}}catch(e){root.textContent="PDF Preview नहीं खुल पाया। PDF URL और CORS permission जाँचें।";console.error(e);}}
+async function loadPublicVideos(){try{const snap=await getDocs(collection(db,"videos"));$("publicVideoList").innerHTML="";if(snap.empty){$("publicVideoList").textContent="अभी कोई वीडियो उपलब्ध नहीं है।";return;}snap.forEach(d=>{const v=d.data();if(v.active!==true||!v.youtubeId)return;const box=el("div","","content-card");box.append(el("h3",v.title),el("span","Free Video","pill"),el("p","Subject: "+(v.subject||"")));const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.youtubeId)+"?end=120&rel=0";frame.title=v.title||"PNK Visual Academy Video";frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;box.append(frame);if(v.description)box.append(el("p",v.description));$("publicVideoList").append(box);});}catch(e){console.error(e);$("publicVideoList").textContent="वीडियो लोड नहीं हो सके।";}}
 async function loadPublicNotes(){try{const snap=await getDocs(collection(db,"publicNotes"));$("publicNotesList").innerHTML="";if(snap.empty){$("publicNotesList").textContent="अभी PDF उपलब्ध नहीं हैं।";return;}snap.forEach(d=>{const n=d.data();if(n.active!==true)return;const box=el("div","","content-card");box.append(el("h3",n.title),el("p","Subject: "+(n.subject||"")));if(n.description)box.append(el("p",n.description));if(n.fileUrl){const a=el("button","📄 PDF","btn btn-blue");a.type="button";a.onclick=()=>openPdfPreview(n.fileUrl,n.title);box.append(a);}$("publicNotesList").append(box);});}catch(e){console.error(e);$("publicNotesList").textContent="PDF लोड नहीं हो सके।";}}
 async function loadAdminVideos(){try{const snap=await getDocs(collection(db,"videos"));$("adminVideoList").innerHTML="";if(snap.empty){$("adminVideoList").textContent="अभी कोई वीडियो नहीं है।";return;}snap.forEach(d=>{const v=d.data(),box=el("div","","admin-item");box.append(el("h4",v.title),el("p",(v.subject||"")+" | Free"));const b=el("button","Delete Video","delete-btn");b.type="button";b.onclick=()=>deleteItem("videos",d.id);box.append(b);$("adminVideoList").append(box);});}catch(e){$("adminVideoList").textContent="वीडियो लोड नहीं हुए: "+e.message;}}
 async function loadAdminNotes(){try{const snap=await getDocs(collection(db,"notes"));$("adminNotesList").innerHTML="";if(snap.empty){$("adminNotesList").textContent="अभी Notes नहीं हैं।";return;}snap.forEach(d=>{const n=d.data(),box=el("div","","admin-item");box.append(el("h4",n.title),el("p",(n.subject||"")+" | "+(n.type==="premium"?"Premium ₹"+n.price:"Free")));const b=el("button","Delete Notes","delete-btn");b.type="button";b.onclick=()=>deleteNote(d.id);box.append(b);$("adminNotesList").append(box);});}catch(e){$("adminNotesList").textContent="Notes लोड नहीं हुए: "+e.message;}}
