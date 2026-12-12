@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PNK Visual Academy | Final UI build v2 | UPSC first, Jharkhand second | Existing Firebase project configuration retained -->
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -88,6 +89,35 @@ footer{background:linear-gradient(110deg,#091c34,#102f55);padding:32px 18px;font
 .auth-choice-note{font-size:12px;color:#61738a;text-align:center;background:#f5f8fd;border-radius:9px;padding:9px;margin:9px 0}
 body.student-authenticated .login-choice{display:none!important}
 body.student-authenticated #headerAuthButton{max-width:150px}
+
+/* PNK Visual Academy — final UI refinement */
+.dashboard-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 5px 18px #173e6808}
+.dashboard-block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.dashboard-block-head h3{margin:0;color:var(--navy);font-size:17px}
+.dashboard-block-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.dashboard-primary-action{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #d9e8f7;background:linear-gradient(110deg,#f2f8ff,#fff);border-radius:13px;padding:13px;color:var(--navy);cursor:pointer}
+.dashboard-primary-action:hover{border-color:#8db9e5;background:#edf6ff}
+.dashboard-action-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#e1efff;font-size:22px}
+.dashboard-primary-action b,.dashboard-primary-action small{display:block}
+.dashboard-primary-action b{font-size:13px}
+.dashboard-primary-action small{font-size:11px;color:var(--muted);margin-top:2px}
+.dashboard-action-arrow{margin-left:auto;font-size:25px;color:var(--blue)}
+.dashboard-text-link{border:0;background:#edf5ff;color:#1768b2;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.exam-category-grid .tile{position:relative;overflow:hidden}
+.exam-category-grid .tile:after{content:"";position:absolute;width:76px;height:76px;border-radius:50%;right:-35px;bottom:-42px;background:#eaf4ff;opacity:.65}
+.exam-category-grid .priority-exam{box-shadow:0 7px 20px #c58b241c}
+.exam-category-grid .priority-exam .tile-icon{background:#fff0c9}
+.section-head h2{letter-spacing:-.25px}
+.panel{box-shadow:0 8px 26px #173e680b}
+@media(max-width:760px){
+ .dashboard-block{padding:13px;margin:11px 0}
+ .dashboard-block-head{align-items:flex-start}
+ .dashboard-block-head h3{font-size:15px}
+ .dashboard-text-link{font-size:11px;padding:7px 8px}
+ .dashboard-primary-action{padding:11px;gap:9px}
+ .dashboard-action-icon{width:38px;height:38px;flex-basis:38px}
+}
+
 </style>
 </head>
 <body>
@@ -108,13 +138,53 @@ body.student-authenticated #headerAuthButton{max-width:150px}
 <main class="wrap">
 <section id="home" class="page active">
  <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> PNK VISUAL ACADEMY</div><h1>One Platform,<br><span>Multiple Exams.</span></h1><p>एक ही प्लेटफॉर्म पर प्रतियोगी परीक्षाओं की तैयारी — आसान भाषा, Visual Learning, Notes और Practice Tests के साथ।</p><div class="test-actions"><button class="btn btn-gold" onclick="showPage('smart-study')">📚 अपनी परीक्षा चुनें</button><button class="btn btn-outline-light" onclick="showPage('tests')">📝 टेस्ट शुरू करें</button></div><div class="hero-trust"><span>✓ हिंदी और English</span><span>✓ Chapter-wise तैयारी</span><span>✓ अभ्यास और टेस्ट</span></div></div><div class="hero-visual"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-main-icon">🎓</div><div class="visual-label label-top"><span>📘</span><div><b>Smart Notes</b><small>पढ़ें और समझें</small></div></div><div class="visual-label label-bottom"><span>🏆</span><div><b>Practice Tests</b><small>अपनी तैयारी जाँचें</small></div></div></div></div>
- <div id="studentHomePanel" class="panel" style="display:none;margin-top:16px"><h2 style="text-align:center;margin-bottom:14px">Student Dashboard</h2><div class="student-welcome"><div class="student-avatar" id="homeStudentAvatar">S</div><div><h3 id="homeStudentName">नमस्ते, Student</h3><p>आपका अध्ययन डैशबोर्ड</p></div></div><div class="student-home-grid"><button onclick="showPage('smart-study')"><span>📚</span>Study<small>Exam और Chapters</small></button><button onclick="showPage('tests')"><span>📝</span>Tests<small>Practice और Mock</small></button><button onclick="showPage('current')"><span>📰</span>Current Affairs</button><button onclick="showPage('account')"><span>📊</span>My Results<small>Test History</small></button></div><div class="student-profile-strip" id="studentTopDetails">आपकी प्रोफाइल जानकारी लोड हो रही है...</div><button class="btn" id="studentLogoutTop" style="background:#d9534f;color:white;margin-top:14px" onclick="document.getElementById('logoutBtn').click()">Logout</button></div>
- <div class="section-head"><div><h2>अपनी परीक्षा चुनें</h2><p>सबसे पहले झारखंड की प्रतियोगी परीक्षाएँ।</p></div></div>
+ <div id="studentHomePanel" class="panel student-dashboard" style="display:none;margin-top:16px">
+  <div class="student-dashboard-heading">
+    <div><span class="dashboard-kicker">PNK VISUAL ACADEMY</span><h2>Student Dashboard</h2><p>आपकी तैयारी, आपकी प्रगति — एक ही जगह।</p></div>
+    <div class="student-avatar" id="homeStudentAvatar">S</div>
+  </div>
+  <div class="student-welcome-line"><h3 id="homeStudentName">नमस्ते, Student</h3><span>आपका अध्ययन डैशबोर्ड</span></div>
+
+  <section class="dashboard-block free-test-block">
+    <div class="dashboard-block-head"><div><span class="dashboard-kicker">START PRACTISING</span><h3>📝 Free Tests</h3><p>बिना भुगतान के अपनी तैयारी जाँचें।</p></div><button class="dashboard-text-link" onclick="showPage('tests')">सभी टेस्ट देखें →</button></div>
+    <div id="dashboardFreeTests" class="dashboard-test-grid"><div class="dashboard-empty">Free Tests लोड हो रहे हैं...</div></div>
+  </section>
+
+  <section class="dashboard-block">
+    <div class="dashboard-block-head"><div><h3>📚 Continue Learning</h3><p>अपनी चुनी हुई परीक्षा से पढ़ाई आगे बढ़ाएँ।</p></div></div>
+    <button class="dashboard-primary-action" onclick="showPage('smart-study')">
+      <span class="dashboard-action-icon">📖</span>
+      <span><b>अपनी पढ़ाई जारी रखें</b><small>Exam → Subject → Chapter → Study Material</small></span>
+      <span class="dashboard-action-arrow">›</span>
+    </button>
+  </section>
+
+  <section class="dashboard-block">
+    <div class="dashboard-block-head"><div><h3>🎓 My Courses & Purchased Materials</h3><p>कोर्स और प्रीमियम सामग्री से जुड़ी जानकारी।</p></div></div>
+    <button class="dashboard-primary-action" onclick="showPage('membership')">
+      <span class="dashboard-action-icon">🔐</span>
+      <span><b>कोर्स और प्रीमियम विकल्प देखें</b><small>PDF, Video और Subject Course की जानकारी</small></span>
+      <span class="dashboard-action-arrow">›</span>
+    </button>
+  </section>
+
+  <section class="dashboard-block">
+    <div class="dashboard-block-head"><div><h3>📊 My Test Results & Progress</h3><p>अपने टेस्ट स्कोर और तैयारी की प्रगति देखें।</p></div><button class="dashboard-text-link" onclick="showPage('account')">रिजल्ट देखें →</button></div>
+  </section>
+
+  <section class="dashboard-block">
+    <div class="dashboard-block-head"><div><h3>📰 Current Affairs & Updates</h3><p>नई जानकारी और परीक्षा से जुड़े अपडेट।</p></div><button class="dashboard-text-link" onclick="showPage('current')">अपडेट देखें →</button></div>
+  </section>
+
+  <div class="student-profile-strip" id="studentTopDetails">आपकी प्रोफाइल जानकारी लोड हो रही है...</div>
+  <button class="btn" id="studentLogoutTop" style="background:#d9534f;color:white;margin-top:14px" onclick="document.getElementById('logoutBtn').click()">Logout</button>
+</div>
+ <div class="section-head"><div><h2>अपनी परीक्षा चुनें</h2><p>अपनी पसंद की प्रतियोगी परीक्षा चुनें और तैयारी शुरू करें।</p></div></div>
  <div class="grid exam-category-grid">
-  <button class="tile priority-exam" onclick="openExam('Jharkhand Exams')"><div class="tile-icon">🌿</div><h3>Jharkhand Exams</h3><p>JPSC | JSSC | Jharkhand GK | All Jharkhand Competitive Exams</p></button>
   <button class="tile" onclick="openExam('UPSC')"><div class="tile-icon">🏛️</div><h3>UPSC</h3><p>Civil Services और अन्य UPSC परीक्षाएँ</p></button>
+  <button class="tile priority-exam" onclick="openExam('Jharkhand Exams')"><div class="tile-icon">🌿</div><h3>Jharkhand Exams</h3><p>JPSC | JSSC | Jharkhand GK | All Jharkhand Competitive Exams</p></button>
   <button class="tile" onclick="openExam('SSC')"><div class="tile-icon">📘</div><h3>SSC</h3><p>CGL | CHSL | MTS | GD और अन्य</p></button>
-  <button class="tile" onclick="openExam('Railway')"><div class="tile-icon">🚆</div><h3>Railway</h3><p>NTPC | Group D | ALP और अन्य</p></button>
+  <button class="tile" onclick="openExam('Railway')"><div class="tile-icon">🚆</div><h3>Railway</h3><p>RRB NTPC | Group D | ALP | Technician | RPF Constable / SI</p></button>
   <button class="tile" onclick="openExam('Defence')"><div class="tile-icon">🛡️</div><h3>Defence</h3><p>NDA | CDS | Agniveer और अन्य</p></button>
   <button class="tile" onclick="openExam('Teaching')"><div class="tile-icon">🎓</div><h3>Teaching</h3><p>TET | CTET | TGT | PGT और अन्य</p></button>
  </div>
@@ -124,14 +194,12 @@ body.student-authenticated #headerAuthButton{max-width:150px}
 
 <section id="smart-study" class="page">
  <div class="panel"><h2>📚 Exam-wise Study</h2><p class="muted">पहले परीक्षा चुनें, फिर Subject और Chapter। उसी Chapter में सभी उपलब्ध Study Materials मिलेंगे।</p>
-  <label class="muted" for="studyExamSelect">Exam Category</label><select id="studyExamSelect" onchange="selectStudyExam(this.value)" style="width:100%;max-width:520px;padding:12px;border:1px solid var(--line);border-radius:10px"><option value="">परीक्षा चुनें</option><option>Jharkhand Exams</option><option>UPSC</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select>
+  <label class="muted" for="studyExamSelect">Exam Category</label><select id="studyExamSelect" onchange="selectStudyExam(this.value)" style="width:100%;max-width:520px;padding:12px;border:1px solid var(--line);border-radius:10px"><option value="">परीक्षा चुनें</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select>
   <div id="studySubjectArea" class="hidden"><h3 class="subhead">विषय चुनें</h3><div id="studySubjectList" class="grid"></div></div>
   <div id="studyChapterArea" class="hidden"><h3 class="subhead" id="selectedSubjectTitle">Chapter चुनें</h3><div id="studyChapterList" class="chips"></div><div id="chapterResourceArea" class="admin-box"><h3 id="chapterResourceTitle">अध्ययन सामग्री</h3><p class="muted">इस Chapter में उपलब्ध सामग्री यहाँ दिखाई देगी।</p><div id="chapterResourceList"></div></div></div>
   <div class="note">सामग्री का क्रम: PDF Notes • Video Classes • Mind Maps • Infographics • 3D Learning (यदि उपलब्ध हो) • Practice Questions • Chapter Test।</div>
  </div>
 </section>
-
-<section id="videos" class="page"><div class="panel"><h2>▶️ Video Classes</h2><p class="muted">वीडियो क्लास संबंधित Subject और Chapter के अंदर उपलब्ध होंगी।</p><div id="publicVideoList"></div></div></section>
 
 <section id="tests" class="page">
  <div class="panel"><h2>📝 ऑनलाइन टेस्ट ज़ोन</h2><p class="muted">पहले Free दें। अतिरिक्त Tests और अपनी Progress सेव करने के लिए Student Account बनाएँ।</p>
@@ -141,11 +209,11 @@ body.student-authenticated #headerAuthButton{max-width:150px}
   </div>
   <div id="testCatalog" class="admin-box"><h3>Available Free Tests</h3><p class="muted">Tests लोड हो रहे हैं...</p></div>
   <div id="testRunner" class="admin-box" style="display:none"></div>
-  <div class="lock-panel"><b>🔒 और Tests चाहिए?</b><p class="muted">Login करके Test History सेव करें। Premium Membership से पूरी Test Series और Detailed Analysis खोलें।</p><button class="btn btn-gold" onclick="showPage('account')">Student Login / Sign Up</button> <button class="btn btn-soft" onclick="showPage('membership')">View Premium Plans</button></div>
+  <div class="lock-panel"><b>🔒 और Tests चाहिए?</b><p class="muted">Login करके Test History सेव करें। Premium Premium सामग्री और उपलब्ध योजनाओं की जानकारी देखें।</p><button class="btn btn-gold" onclick="showPage('account')">Student Login / Sign Up</button> <button class="btn btn-soft" onclick="showPage('membership')">View Premium Plans</button></div>
  </div>
 </section>
 
-<section id="membership" class="page"><div class="panel"><h2>👑 प्रीमियम मेंबरशिप</h2><p class="muted">अधिक अभ्यास, पूरी Notes Library और Full Video Classes के लिए Membership चुनें।</p><div class="content-grid"><div class="price-card"><h3>Free Student</h3><div class="price">₹0</div><p class="muted">2 Free Tests, सीमित PDF Preview और Video Intro।</p><button class="btn btn-soft" onclick="showPage('account')">Create Free Account</button></div><div class="price-card featured"><span class="pill">BEST FOR PREPARATION</span><h3>Premium Student</h3><div class="price">Plans जल्द</div><p class="muted">Full Test Series, Complete PDFs, Full Video Classes और Performance Reports।</p><button class="btn btn-gold" onclick="startPremiumCheckout()">Get Premium Access</button><p class="tiny">Online payment अभी सक्रिय नहीं है। इसे चालू करने के लिए Merchant Account, सुरक्षित payment server और payment verification जोड़ना होगा।</p></div></div></div></section>
+<section id="membership" class="page"><div class="panel"><h2>👑 प्रीमियम मेंबरशिप</h2><p class="muted">अधिक अभ्यास, पूरी Notes Library और Full Video Classes के लिए Membership चुनें।</p><div class="content-grid"><div class="price-card"><h3>Free Student</h3><div class="price">₹0</div><p class="muted">2 Free Tests, सीमित PDF Preview और Video Intro।</p><button class="btn btn-soft" onclick="showPage('account')">Create Free Account</button></div><div class="price-card featured"><span class="pill">BEST FOR PREPARATION</span><h3>Premium Student</h3><div class="price">Plans जल्द</div><p class="muted">Full Test Series, Complete PDFs, Full Video Classes और Performance Reports।</p><button class="btn btn-gold" onclick="startPremiumCheckout()">Get Premium Access</button><p class="tiny">नोट: भुगतान सुविधा अभी सक्रिय नहीं है। खरीदारी तभी शुरू होगी जब सुरक्षित Payment Gateway और Server-side Verification जोड़े जाएँगे।</p><p class="tiny">Online payment अभी सक्रिय नहीं है। इसे चालू करने के लिए Merchant Account, सुरक्षित payment server और payment verification जोड़ना होगा।</p></div></div></div></section>
 <section id="current" class="page">
  <div class="panel"><h2>📰 दैनिक करेंट अफेयर्स</h2><p class="muted">रोजाना की महत्वपूर्ण घटनाएँ और परीक्षा उपयोगी अपडेट।</p>
   <div class="item-grid">
@@ -184,10 +252,10 @@ body.student-authenticated #headerAuthButton{max-width:150px}
    <div id="adminDashboard">
     <div class="admin-heading"><h2>Admin Dashboard</h2><p>PNK Visual Academy Website Management</p></div><p class="note">Security: Admin access is granted only when Firebase admins/{uid} contains role: "admin". Never create this record from the public website. Create it manually in Firebase Console for your own verified account. Firebase Firestore and Storage Security Rules must also enforce admin-only writes.</p>
     <div class="admin-stats"><div class="admin-stat"><b>🎬 Free Videos</b><small>YouTube वीडियो जोड़ें / हटाएँ</small></div><div class="admin-stat"><b>📄 Study Notes</b><small>Free और Premium PDF</small></div><div class="admin-stat"><b>👨‍🎓 Students</b><small>Student accounts</small></div><div class="admin-stat"><b>📝 Online Tests</b><small>Test management</small></div></div>
-    <div class="admin-box"><h3>🎬 Add Video (Upload / Link)</h3><form id="videoForm"><input id="videoTitle" placeholder="Video Title" required><select id="videoExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>Jharkhand Exams</option><option>UPSC</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="videoChapter" placeholder="Chapter Name" required><select id="videoSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="youtubeUrl" type="url" placeholder="YouTube / MP4 वीडियो लिंक (वैकल्पिक)"><label for="videoFile" class="muted">या मोबाइल से वीडियो फाइल चुनें (MP4/WebM, अधिकतम 500 MB)</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*"><textarea id="videoDescription" placeholder="Video Description"></textarea><button class="btn btn-blue" type="submit">Save Video</button></form><p id="videoMessage" class="muted" role="status"></p></div>
+    <div class="admin-box"><h3>🎬 Add Video (Upload / Link)</h3><form id="videoForm"><input id="videoTitle" placeholder="Video Title" required><select id="videoExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="videoChapter" placeholder="Chapter Name" required><select id="videoSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="youtubeUrl" type="url" placeholder="YouTube / MP4 वीडियो लिंक (वैकल्पिक)"><label for="videoFile" class="muted">या मोबाइल से वीडियो फाइल चुनें (MP4/WebM, अधिकतम 500 MB)</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*"><textarea id="videoDescription" placeholder="Video Description"></textarea><button class="btn btn-blue" type="submit">Save Video</button></form><p id="videoMessage" class="muted" role="status"></p></div>
     <div class="admin-box"><h3>Manage Videos</h3><div id="adminVideoList">Loading...</div></div>
-    <div class="admin-box"><h3>📄 Add Study Notes / PDF</h3><form id="notesForm"><input id="noteTitle" placeholder="Notes Title" required><select id="noteExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>Jharkhand Exams</option><option>UPSC</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="noteChapter" placeholder="Chapter Name" required><select id="noteSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Mathematics</option><option>Reasoning</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="pdfUrl" type="url" placeholder="PDF लिंक (वैकल्पिक)"><label for="pdfFile" class="muted">या मोबाइल से PDF फाइल चुनें (अधिकतम 30 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"><textarea id="noteDescription" placeholder="Notes Description"></textarea><select id="noteType"><option value="free">Free Notes</option><option value="premium">Premium Notes</option></select><input id="notePrice" type="number" min="0" placeholder="Premium Price in ₹"><button class="btn btn-blue" type="submit">Save Notes</button></form><p id="notesMessage" class="muted" role="status"></p><p class="note">महत्वपूर्ण: यह HTML PDF के शुरुआती 10 पेज दिखाने का Preview बनाता है, लेकिन यदि मूल PDF का URL सार्वजनिक है तो कोई व्यक्ति सीधे पूरी PDF खोल सकता है। असली Premium सुरक्षा के लिए private Firebase Storage और backend authorization जरूरी है।</p></div>
-    <div class="admin-box"><h3>Manage Notes</h3><div id="adminNotesList">Loading...</div></div><div class="admin-box"><h3>📝 Add / Manage Online Tests</h3><p class="muted">एक टेस्ट का JSON डालें। questions में हर प्रश्न के लिए options और correctIndex (0 से शुरू) दें।</p><form id="testForm"><input id="testTitle" placeholder="Test Title" required><select id="testExam"><option value="">Select Exam Category (optional)</option><option>Jharkhand Exams</option><option>UPSC</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="testSubject" placeholder="Subject (optional)"><input id="testChapter" placeholder="Chapter (optional)"><select id="testKind"><option value="subject">Subject-wise Test</option><option value="full">All Subjects Full Test</option></select><select id="testAccess"><option value="free">Free</option><option value="login">Login Required</option><option value="premium">Premium</option></select><label for="testDurationMinutes">टेस्ट का समय (मिनट)</label><input id="testDurationMinutes" type="number" min="0" max="600" value="30" placeholder="मिनट (0 = बिना टाइमर)"><p class="tiny">हर टेस्ट का समय अलग सेट करें। समय पूरा होने पर टेस्ट अपने-आप सबमिट होगा। 0 रखने पर टाइमर बंद रहेगा।</p><textarea id="testQuestions" class="json-input" placeholder='[{"question":"Sample question?","subject":"GK","options":["Option A","Option B","Option C","Option D"],"correctIndex":0,"explanation":"Explanation"}]' required></textarea><button class="btn btn-blue" type="submit">Save Test</button></form><p id="testMessage" class="muted" role="status"></p><div id="adminTestList"></div></div>
+    <div class="admin-box"><h3>📄 Add Study Notes / PDF</h3><form id="notesForm"><input id="noteTitle" placeholder="Notes Title" required><select id="noteExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="noteChapter" placeholder="Chapter Name" required><select id="noteSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Mathematics</option><option>Reasoning</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="pdfUrl" type="url" placeholder="PDF लिंक (वैकल्पिक)"><label for="pdfFile" class="muted">या मोबाइल से PDF फाइल चुनें (अधिकतम 30 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"><textarea id="noteDescription" placeholder="Notes Description"></textarea><select id="noteType"><option value="free">Free Notes</option><option value="premium">Premium Notes</option></select><input id="notePrice" type="number" min="0" placeholder="Premium Price in ₹"><button class="btn btn-blue" type="submit">Save Notes</button></form><p id="notesMessage" class="muted" role="status"></p><p class="note">महत्वपूर्ण: यह HTML PDF के शुरुआती 10 पेज दिखाने का Preview बनाता है, लेकिन यदि मूल PDF का URL सार्वजनिक है तो कोई व्यक्ति सीधे पूरी PDF खोल सकता है। असली Premium सुरक्षा के लिए private Firebase Storage और backend authorization जरूरी है।</p></div>
+    <div class="admin-box"><h3>Manage Notes</h3><div id="adminNotesList">Loading...</div></div><div class="admin-box"><h3>📝 Add / Manage Online Tests</h3><p class="muted">एक टेस्ट का JSON डालें। questions में हर प्रश्न के लिए options और correctIndex (0 से शुरू) दें।</p><form id="testForm"><input id="testTitle" placeholder="Test Title" required><select id="testExam"><option value="">Select Exam Category (optional)</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="testSubject" placeholder="Subject (optional)"><input id="testChapter" placeholder="Chapter (optional)"><select id="testKind"><option value="subject">Subject-wise Test</option><option value="full">All Subjects Full Test</option></select><select id="testAccess"><option value="free">Free</option><option value="login">Login Required</option><option value="premium">Premium</option></select><label for="testDurationMinutes">टेस्ट का समय (मिनट)</label><input id="testDurationMinutes" type="number" min="0" max="600" value="30" placeholder="मिनट (0 = बिना टाइमर)"><p class="tiny">हर टेस्ट का समय अलग सेट करें। समय पूरा होने पर टेस्ट अपने-आप सबमिट होगा। 0 रखने पर टाइमर बंद रहेगा।</p><textarea id="testQuestions" class="json-input" placeholder='[{"question":"Sample question?","subject":"GK","options":["Option A","Option B","Option C","Option D"],"correctIndex":0,"explanation":"Explanation"}]' required></textarea><button class="btn btn-blue" type="submit">Save Test</button></form><p id="testMessage" class="muted" role="status"></p><div id="adminTestList"></div></div>
    </div>
    <button class="btn" id="logoutBtn">Logout</button>
   </div>
@@ -210,6 +278,40 @@ body.student-authenticated #headerAuthButton{max-width:150px}
 body.test-active{padding-bottom:0!important;background:#f7f9fc}body.test-active header,body.test-active .bottom-nav,body.test-active footer{display:none!important}body.test-active .wrap{padding-top:12px;max-width:900px}body.test-active #globalTestTimer{top:8px;right:10px;position:fixed;z-index:3000}body.test-active #tests>.panel{padding-top:52px}
 #studySubjectList .tile{min-height:105px}.chapter-chip{border:0;cursor:pointer}.chapter-chip.active{background:#1f63bb;color:#fff}.resource-row{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:#fff}.resource-row b{display:block;color:var(--navy)}
 @media(max-width:760px){body.test-active .wrap{padding:8px 10px 20px}body.test-active #tests>.panel{padding:12px;padding-top:54px}}
+
+/* Student dashboard: free tests lead the page */
+.student-dashboard{padding:clamp(16px,3vw,28px)!important}
+.student-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 2px 18px;border-bottom:1px solid var(--line)}
+.student-dashboard-heading h2{margin:3px 0 2px!important;font-size:clamp(22px,3vw,28px)!important}
+.student-dashboard-heading p,.student-welcome-line span{margin:0;color:var(--muted);font-size:12px}
+.dashboard-kicker{display:block;color:#2b67bd;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.student-dashboard-heading .student-avatar{flex:0 0 48px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#e8f1ff,#d5e5ff);color:#174f9c;font-size:20px;font-weight:900}
+.student-welcome-line{padding:13px 2px 2px}
+.student-welcome-line h3{margin:0 0 2px;color:var(--navy);font-size:17px}
+.dashboard-block{margin-top:21px}
+.dashboard-block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.dashboard-block-head h3{margin:0;color:var(--navy);font-size:16px}
+.dashboard-block-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.dashboard-text-link{border:0;background:#edf4ff;color:#2059a9;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+.free-test-block{padding:16px;border:1px solid #cfe0fa;border-radius:17px;background:linear-gradient(135deg,#f3f8ff,#fff 75%);box-shadow:0 9px 25px #1d5caa0c}
+.dashboard-test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dashboard-test-card{background:#fff;border:1px solid #e0e9f5;border-radius:13px;padding:13px;min-width:0}
+.dashboard-test-card h4{margin:7px 0 4px;color:var(--navy);font-size:13px}
+.dashboard-test-card p{margin:0 0 10px;color:var(--muted);font-size:10px;line-height:1.5}
+.dashboard-test-card .btn{width:100%;padding:9px 10px;font-size:11px}
+.dashboard-free-badge{display:inline-block;background:#e8f8ef;color:#13743a;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:900}
+.dashboard-empty{grid-column:1/-1;padding:14px;border:1px dashed #cbd8e8;border-radius:11px;background:#fff;color:var(--muted);font-size:12px}
+.dashboard-shortcut{display:flex;align-items:center;gap:12px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:13px;cursor:pointer}
+.dashboard-shortcut>span:first-child{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:#edf4ff;border-radius:11px;font-size:19px}
+.dashboard-shortcut div{min-width:0;flex:1}
+.dashboard-shortcut b,.dashboard-shortcut small{display:block}
+.dashboard-shortcut b{color:var(--navy);font-size:12px}
+.dashboard-shortcut small{margin-top:3px;color:var(--muted);font-size:10px}
+.shortcut-arrow{font-size:23px;color:#7890ad}
+.student-dashboard .student-home-grid{margin-top:0}
+.student-dashboard .student-home-grid button{min-height:86px;border-radius:13px;background:#fff}
+@media(max-width:600px){.dashboard-test-grid{grid-template-columns:1fr}.dashboard-block-head{align-items:flex-start}.dashboard-text-link{padding:8px;font-size:10px}.free-test-block{padding:13px}.student-dashboard-heading .student-avatar{width:42px;height:42px;flex-basis:42px}}
+
 </style>
 <script>
 const PNK_TAXONOMY={
@@ -230,7 +332,7 @@ function selectStudyChapter(chapter){pnkSelectedChapter=chapter;document.querySe
 function showPage(id){if(id!=='tests')document.body.classList.remove('test-active');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===id));history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 
 function filterStudy(q){q=q.toLowerCase();document.querySelectorAll('#subjectList .item').forEach(el=>el.style.display=el.innerText.toLowerCase().includes(q)?'block':'none');}
-document.addEventListener('DOMContentLoaded',()=>{const id=location.hash.slice(1);if(['home','smart-study','videos','tests','current','account','membership'].includes(id))showPage(id);});
+document.addEventListener('DOMContentLoaded',()=>{const id=location.hash.slice(1);if(['home','smart-study','tests','current','account','membership'].includes(id))showPage(id);});
 </script>
 
 <script type="module">
@@ -395,9 +497,23 @@ const builtinFreeTests=[
  ]}
 ];
 let cachedTests=[...builtinFreeTests],activeTest=null,activeAnswers={},testTimer=null,testDeadline=0,submittingTest=false;
-async function loadPublicTests(){try{const snap=await getDocs(collection(db,"tests"));const online=snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.active!==false);const ids=new Set(online.map(t=>t.id));cachedTests=[...builtinFreeTests.filter(t=>!ids.has(t.id)),...online];renderTestCatalog("all");}catch(e){console.warn("Tests unavailable; showing built-in free frees",e);cachedTests=[...builtinFreeTests];renderTestCatalog("all");}}
+async function loadPublicTests(){try{const snap=await getDocs(collection(db,"tests"));const online=snap.docs.map(d=>({id:d.id,...d.data()})).filter(t=>t.active!==false);const ids=new Set(online.map(t=>t.id));cachedTests=[...builtinFreeTests.filter(t=>!ids.has(t.id)),...online];renderTestCatalog("all");renderDashboardFreeTests();}catch(e){console.warn("Tests unavailable; showing built-in free tests",e);cachedTests=[...builtinFreeTests];renderTestCatalog("all");renderDashboardFreeTests();}}
 function showTestList(kind){showPage("tests");renderTestCatalog(kind);}
 function renderTestCatalog(kind){const root=$("testCatalog");if(!root)return;const list=cachedTests.filter(t=>kind==="all"||t.kind===kind);root.innerHTML="<h3>Available Free Tests</h3>";if(!list.length){root.append(el("p","अभी Free Test प्रकाशित नहीं हुआ है। Admin Dashboard से प्रश्न जोड़ें।","muted"));return;}list.forEach(t=>{const card=el("div","","test-card");card.append(el("h3",t.title||"Practice Test"),el("p",(t.kind==="full"?"All Subjects Full Test":"Subject-wise Test")+" • "+((t.questions||[]).length)+" Questions • "+(Number(t.durationMinutes??30)>0?Number(t.durationMinutes??30)+" min":"No timer"),"test-meta"));const access=t.access||"free";const free=access==="free"&&!sessionStorage.getItem("pnk_free_"+t.id);card.append(el("span",access==="premium"?"Premium":"Free","pill"));const b=el("button",free?"Start Test →":access==="free"?"Free Completed — Login for More":access==="login"?"Login Required →":"Premium Access →","btn btn-blue");b.type="button";b.disabled=access==="free"&&!free;if(access!=="free"&&!auth.currentUser)b.onclick=()=>showPage("account");else if(access==="premium")b.onclick=()=>showPage("membership");else b.onclick=()=>startTest(t);card.append(b);root.append(card);});}
+function renderDashboardFreeTests(){
+ const root=$("dashboardFreeTests");if(!root)return;
+ const freeTests=(cachedTests||[]).filter(t=>t.active!==false&&(t.access||"free")==="free");
+ root.innerHTML="";
+ if(!freeTests.length){root.append(el("div","अभी Free Test उपलब्ध नहीं है। नए टेस्ट Admin द्वारा प्रकाशित होने पर यहाँ दिखेंगे।","dashboard-empty"));return;}
+ freeTests.slice(0,4).forEach(t=>{
+  const card=el("div","","dashboard-test-card");
+  card.append(el("span","FREE TEST","dashboard-free-badge"));
+  card.append(el("h4",t.title||"Practice Test"));
+  card.append(el("p",(t.questions||[]).length+" प्रश्न • "+(Number(t.durationMinutes??30)>0?Number(t.durationMinutes??30)+" मिनट":"बिना टाइमर")));
+  const b=el("button","टेस्ट शुरू करें →","btn btn-blue");b.type="button";b.onclick=()=>startTest(t);card.append(b);
+  root.append(card);
+ });
+}
 function stopTestTimer(){if(testTimer){clearInterval(testTimer);testTimer=null;}const badge=$("globalTestTimer");if(badge){badge.style.display="none";badge.classList.remove("urgent");badge.textContent="";}}
 async function startTest(t){
  document.body.classList.add("test-active");
