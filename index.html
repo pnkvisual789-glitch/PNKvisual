@@ -118,6 +118,31 @@ body.student-authenticated #headerAuthButton{max-width:150px}
  .dashboard-action-icon{width:38px;height:38px;flex-basis:38px}
 }
 
+
+/* PNK colorful navigation + compact test focus */
+.language-switch{display:flex;align-items:center;gap:4px;padding:4px;background:#ffffff18;border:1px solid #ffffff2b;border-radius:12px;margin-left:auto;margin-right:10px}
+.lang-btn{border:0;border-radius:8px;padding:7px 9px;background:transparent;color:#eaf3ff;font-size:11px;font-weight:900;cursor:pointer}
+.lang-btn.active{background:#ffd477;color:#102b4e;box-shadow:0 2px 8px #0002}
+.bottom-nav{gap:5px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#f8fbff}
+.bottom-nav a{flex:1;min-width:0;margin:0 1px;padding:7px 2px 6px;border:1px solid #e3eaf5;border-radius:12px;background:#fff;color:#60718a;box-shadow:0 2px 7px #173e680c;transition:transform .16s,background .16s,border-color .16s}
+.bottom-nav a span{width:29px;height:27px;display:grid;place-items:center;border-radius:9px;background:#edf3ff;color:#2867c8;font-size:18px}
+.bottom-nav a:nth-child(2) span{background:#e9f8ef;color:#16834a}.bottom-nav a:nth-child(3) span{background:#f1eaff;color:#7941c8}.bottom-nav a:nth-child(4) span{background:#fff1e5;color:#d46a18}.bottom-nav a:nth-child(5) span{background:#e5f7f5;color:#13877c}
+.bottom-nav a.active{color:#174f9f;background:#eaf2ff;border-color:#8db7ef;box-shadow:0 4px 12px #2367d126;transform:translateY(-2px)}
+.bottom-nav a.active span{background:#2367d1;color:#fff}
+.test-mode-banner{margin:0 0 12px;padding:17px 19px;border-radius:16px;background:linear-gradient(115deg,#102b4e,#2367d1);color:#fff;box-shadow:0 8px 22px #102b4e20}
+.test-mode-banner .hero-copy{position:relative;z-index:1}.test-mode-banner .hero-copy h1{font-size:clamp(23px,4vw,34px);line-height:1.12;margin:5px 0 7px}.test-mode-banner .hero-copy h1 span{color:#ffd77b}.test-mode-banner .hero-copy p{font-size:12px;line-height:1.5;margin:0;color:#e4efff}.test-mode-banner .eyebrow{color:#d5e7ff;font-size:10px;font-weight:900;letter-spacing:1.3px}
+.test-mode-banner h2{color:#fff!important;font-size:22px!important;margin:5px 0 2px!important}.test-mode-banner p{margin:0;color:#e4efff;font-size:12px}
+body.test-active #tests>.panel{padding:12px!important}
+body.test-active #tests>.panel>h2,body.test-active #tests>.panel>p,body.test-active #tests>.panel>.content-grid,body.test-active #tests>.panel>#testCatalog,body.test-active #tests>.panel>.lock-panel{display:none!important}
+body.test-active #tests>.panel>#testRunner{display:block!important;margin:0;border:0;padding:0;background:transparent;box-shadow:none}
+body.test-active #tests>.panel>#testRunner>h3{font-size:17px;margin:8px 0 2px}
+body.test-active #tests>.panel>#testRunner>p{margin:0 0 9px;font-size:11px}
+body.test-active .test-card{padding:11px 12px;margin:7px 0;border-radius:11px}
+body.test-active .test-option{padding:8px 9px;margin:5px 0;border-radius:8px;font-size:13px;line-height:1.35}
+body.test-active #testRunner>button{width:100%;margin:10px 0 18px}
+body.test-active #globalTestTimer{top:10px;right:10px}
+@media(max-width:760px){.language-switch{margin-left:auto;margin-right:7px;padding:3px}.lang-btn{padding:6px 7px;font-size:10px}.bottom-nav a{font-size:9px;padding:6px 1px}.bottom-nav a span{font-size:17px;width:27px;height:25px}.test-mode-banner{padding:14px 15px;margin-bottom:9px}.test-mode-banner h2{font-size:19px!important}}
+
 </style>
 </head>
 <body>
@@ -130,6 +155,7 @@ body.student-authenticated #headerAuthButton{max-width:150px}
     <a href="#current" data-page="current" onclick="showPage('current')">Current Affairs</a>
     <a href="#account" data-page="account" onclick="showPage('account')">My Account</a>
   </nav>
+  <div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn active" data-lang="hi" onclick="setPNKLanguage('hi')">हिंदी</button><button type="button" class="lang-btn" data-lang="en" onclick="setPNKLanguage('en')">EN</button></div>
   <button class="header-login" id="headerAuthButton" type="button" onclick="handleHeaderAuth()">Login / Sign Up</button>
 </header>
 <div id="globalTestTimer" role="status" aria-live="polite" aria-label="टेस्ट का बचा हुआ समय"></div>
@@ -541,9 +567,9 @@ async function startTest(t){
  }
  if(minutes>0&&!savedDeadline)savedDeadline=Date.now()+minutes*60000;
  if(savedDeadline)localStorage.setItem(deadlineKey,String(savedDeadline));
- $("testCatalog").style.display="none";const r=$("testRunner");r.style.display="block";window.scrollTo({top:0,behavior:"instant"});r.innerHTML="";r.append(el("h3",t.title||"Online Test"));r.append(el("p",(t.questions||[]).length+" प्रश्न • हर प्रश्न में A, B, C, D में से एक विकल्प चुनें","muted"));
+ $("testCatalog").style.display="none";const r=$("testRunner");r.style.display="block";window.scrollTo({top:0,behavior:"instant"});r.innerHTML="";const banner=document.createElement("div");banner.className="test-mode-banner";const originalHero=document.querySelector("#home .hero-copy");if(originalHero){const heroCopy=originalHero.cloneNode(true);heroCopy.querySelector(".test-actions")?.remove();heroCopy.querySelector(".hero-trust")?.remove();banner.append(heroCopy);}else{banner.innerHTML='<div class="eyebrow">PNK VISUAL ACADEMY</div><h2>One Platform, Multiple Exams.</h2>';}r.append(banner);r.append(el("h3",t.title||"Online Test"));r.append(el("p",(t.questions||[]).length+" प्रश्न • हर प्रश्न में A, B, C, D में से एक विकल्प चुनें","muted"));
  if(minutes>0){const timer=$("globalTestTimer");timer.style.display="block";testDeadline=savedDeadline;const tick=()=>{const left=Math.max(0,testDeadline-Date.now()),sec=Math.ceil(left/1000),mm=Math.floor(sec/60),ss=sec%60;timer.textContent="⏳ "+String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");timer.classList.toggle("urgent",left<=60000);if(left<=0){stopTestTimer();timer.style.display="block";timer.textContent="समय समाप्त";submitActiveTest(true);}};tick();testTimer=setInterval(tick,500);}
- (t.questions||[]).forEach((q,i)=>{const box=el("div","","test-card");box.append(el("b",(i+1)+". "+q.question));(q.options||[]).slice(0,4).forEach((o,j)=>{const lab=el("label","","test-option");lab.dataset.question=String(i);lab.dataset.option=String(j);const radio=document.createElement("input");radio.type="radio";radio.name="q"+i;radio.value=j;radio.addEventListener("change",()=>activeAnswers[i]=j);lab.append(radio,document.createTextNode(" "+String.fromCharCode(65+j)+". "+o));box.append(lab);});r.append(box);});
+ (t.questions||[]).forEach((q,i)=>{const box=el("div","","test-card");const currentLang=localStorage.getItem("pnk_language")||"hi";const questionText=currentLang==="en"?(q.questionEn||q.question_en||q.question):(q.questionHi||q.question_hi||q.question);box.append(el("b",(i+1)+". "+questionText));const visibleOptions=currentLang==="en"?(q.optionsEn||q.options_en||q.options):(q.optionsHi||q.options_hi||q.options);(visibleOptions||[]).slice(0,4).forEach((o,j)=>{const lab=el("label","","test-option");lab.dataset.question=String(i);lab.dataset.option=String(j);const radio=document.createElement("input");radio.type="radio";radio.name="q"+i;radio.value=j;radio.addEventListener("change",()=>activeAnswers[i]=j);lab.append(radio,document.createTextNode(" "+String.fromCharCode(65+j)+". "+o));box.append(lab);});r.append(box);});
  const submit=el("button","Submit Test","btn btn-blue");submit.onclick=()=>submitActiveTest(false);r.append(submit);
 }
 async function submitActiveTest(auto=false){if(!activeTest||submittingTest)return;submittingTest=true;stopTestTimer();const submitBtn=$("testRunner").querySelector("button.btn-blue");if(submitBtn){submitBtn.disabled=true;submitBtn.textContent="Submitting...";}const qs=activeTest.questions||[];let score=0,attempted=0;qs.forEach((q,i)=>{if(activeAnswers[i]!==undefined)attempted++;if(Number(activeAnswers[i])===Number(q.correctIndex))score++;});const wrong=attempted-score,unattempted=qs.length-attempted,accuracy=attempted?Math.round(score/attempted*100):0;const r=$("testRunner");r.querySelectorAll(".test-option").forEach(lab=>{const qi=Number(lab.dataset.question),oi=Number(lab.dataset.option),q=qs[qi],correct=oi===Number(q.correctIndex),chosen=Number(activeAnswers[qi])===oi;const input=lab.querySelector("input");input.disabled=true;if(correct){lab.classList.add("correct-answer");const mark=el("span","✓","answer-mark");mark.setAttribute("aria-label","सही उत्तर");lab.append(mark);}else if(chosen){lab.classList.add("wrong-answer");const mark=el("span","✗","answer-mark");mark.setAttribute("aria-label","गलत उत्तर");lab.append(mark);}});const result=el("div","","score-box");result.append(el("h3","Your Score: "+score+" / "+qs.length));result.append(el("p","कुल प्रश्न: "+qs.length+" • Attempted: "+attempted+" • सही: "+score+" • गलत: "+wrong+" • छोड़े गए: "+unattempted+" • Accuracy: "+accuracy+"%"));qs.forEach((q,i)=>{const ok=Number(activeAnswers[i])===Number(q.correctIndex);result.append(el("p",(i+1)+". "+(ok?"✓ सही":"✗ गलत — सही उत्तर: "+String.fromCharCode(65+Number(q.correctIndex))+". "+(q.options||[])[q.correctIndex])+(q.explanation?" — "+q.explanation:""),ok?"answer-correct":"answer-wrong"));});r.append(result);if((activeTest.access||"free")==="free")localStorage.setItem("pnk_free_"+activeTest.id,"1");const ownerKey=auth.currentUser?auth.currentUser.uid:"guest";localStorage.removeItem("pnk_deadline_"+ownerKey+"_"+activeTest.id);if(auth.currentUser){try{await runTransaction(db,async tx=>{const resultRef=doc(db,"users",auth.currentUser.uid,"testResults",activeTest.id);const attemptRef=doc(db,"users",auth.currentUser.uid,"testAttempts",activeTest.id);const prior=await tx.get(resultRef);if(prior.exists())throw new Error("TEST_ALREADY_COMPLETED");tx.set(resultRef,{testId:activeTest.id,title:activeTest.title,score,total:qs.length,completed:true,submittedAt:serverTimestamp()});tx.set(attemptRef,{testId:activeTest.id,status:"submitted",score,total:qs.length,submittedAt:serverTimestamp()},{merge:true});});localStorage.setItem("pnk_done_"+activeTest.id+"_"+auth.currentUser.uid,"1");}catch(e){console.warn("Could not save result",e);result.append(el("p",e.message==="TEST_ALREADY_COMPLETED"?"Test Already Completed — यह टेस्ट पहले सबमिट हो चुका है।":"रिजल्ट सर्वर पर सेव नहीं हो पाया। इंटरनेट जाँचें और Admin से संपर्क करें।","answer-wrong"));}}result.prepend(el("h3","✓ Test Completed"));const back=el("button","Back to Tests","btn btn-soft");back.onclick=()=>{document.body.classList.remove("test-active");r.style.display="none";$("testCatalog").style.display="block";renderTestCatalog("all");};r.append(back);}
@@ -601,5 +627,29 @@ onAuthStateChanged(auth,async user=>{
 });
 setMode("student");setAuthMethod("email");if(new URLSearchParams(location.search).get("admin")==="1")setMode("admin");loadPublicVideos();loadPublicNotes();loadPublicTests();if($("testForm"))$("testForm").addEventListener("submit",saveAdminTest);
 </script>
+
+<script>
+(function(){
+ const labels={
+  hi:{home:"होम",study:"पढ़ाई",tests:"टेस्ट",current:"करेंट अफेयर्स",account:"मेरा अकाउंट",login:"Login / Sign Up",heroSub:"एक ही प्लेटफॉर्म पर प्रतियोगी परीक्षाओं की तैयारी — आसान भाषा, Visual Learning, Notes और Practice Tests के साथ।",startTest:"📝 टेस्ट शुरू करें",chooseExam:"📚 अपनी परीक्षा चुनें",testTitle:"📝 ऑनलाइन टेस्ट ज़ोन",testSub:"पहले Free दें। अतिरिक्त Tests और अपनी Progress सेव करने के लिए Student Account बनाएँ।"},
+  en:{home:"Home",study:"Study",tests:"Tests",current:"Current Affairs",account:"My Account",login:"Login / Sign Up",heroSub:"Prepare for competitive exams on one platform with easy explanations, visual learning, notes and practice tests.",startTest:"📝 Start Test",chooseExam:"📚 Choose Your Exam",testTitle:"📝 Online Test Zone",testSub:"Try a free test. Create a student account to access more tests and save your progress."}
+ };
+ window.setPNKLanguage=function(lang){
+  if(!["hi","en"].includes(lang))return;
+  localStorage.setItem("pnk_language",lang);document.documentElement.lang=lang;
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  document.querySelectorAll('.desktop-nav a[data-page],.bottom-nav a[data-page]').forEach(a=>{
+   const key=a.dataset.page==="home"?"home":a.dataset.page==="smart-study"?"study":a.dataset.page==="tests"?"tests":a.dataset.page==="current"?"current":"account";
+   const icon=a.querySelector("span");if(icon){a.lastChild.textContent=labels[lang][key]}else a.textContent=labels[lang][key];
+  });
+  const auth=document.getElementById("headerAuthButton");if(auth)auth.textContent=labels[lang].login;
+  const hero=document.querySelector("#home .hero");if(hero){const p=hero.querySelector("p");if(p)p.textContent=labels[lang].heroSub;const btns=hero.querySelectorAll(".test-actions button");if(btns[0])btns[0].textContent=labels[lang].chooseExam;if(btns[1])btns[1].textContent=labels[lang].startTest;}
+  const test=document.querySelector("#tests>.panel");if(test){const h=test.querySelector(":scope>h2"),p=test.querySelector(":scope>p");if(h)h.textContent=labels[lang].testTitle;if(p)p.textContent=labels[lang].testSub;}
+ };
+ document.addEventListener("DOMContentLoaded",()=>window.setPNKLanguage(localStorage.getItem("pnk_language")||"hi"));
+ window.setPNKLanguage(localStorage.getItem("pnk_language")||"hi");
+})();
+</script>
+
 </body>
 </html>
