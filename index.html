@@ -316,11 +316,11 @@ body.test-active #globalTestTimer{top:10px;right:10px}
    <div class="debug" style="display:none" aria-hidden="true"><span id="currentUid">—</span><span id="adminDocStatus">Checking...</span></div>
    <div id="studentPanel" style="display:none"><h3 class="student-dashboard-title">आपकी पढ़ाई</h3><div class="student-tools"><button class="btn btn-soft" onclick="showPage('smart-study')">📚 Free PDFs</button><button class="btn btn-soft" onclick="showPage('tests')">📝 Practice Test</button><button class="btn btn-soft" onclick="showPage('videos')">▶️ Video Classes</button></div><div class="note"><b>आपकी Test History</b><div id="studentResults"><span class="tiny">आपकी Test History लोड हो रही है...</span></div></div><div class="admin-box" id="existingPhoneLinkBox"><h3>मोबाइल नंबर लिंक करें</h3><p class="muted">अगर आपने पहले ईमेल से अकाउंट बनाया है, तो मोबाइल सत्यापित करके उसी अकाउंट से जोड़ें।</p><div class="phone-input-wrap"><span class="phone-prefix">+91</span><input type="tel" id="accountPhoneNumber" placeholder="10 अंकों का मोबाइल नंबर" inputmode="numeric" maxlength="10" autocomplete="tel-national"></div><button type="button" class="btn btn-blue" id="accountSendOtp">मोबाइल लिंक करने के लिए OTP भेजें</button><input type="text" id="accountPhoneOtp" class="hidden" placeholder="6 अंकों का OTP" inputmode="numeric" maxlength="6"><button type="button" class="btn btn-blue hidden" id="accountVerifyOtp">OTP Verify करके मोबाइल लिंक करें</button><div id="account-recaptcha-container"></div><p class="muted" id="accountPhoneMessage"></p></div><div class="admin-box" id="existingEmailLinkBox"><h3>ईमेल भी जोड़ें</h3><p class="muted">मोबाइल से बने इसी अकाउंट में ईमेल और पासवर्ड जोड़ें, ताकि दोनों तरीकों से उसी अकाउंट में Login हो सके।</p><input type="email" id="accountEmail" placeholder="अपना ईमेल एड्रेस" autocomplete="email"><input type="password" id="accountEmailPassword" placeholder="कम से कम 6 अक्षर का पासवर्ड" minlength="6" autocomplete="new-password"><button type="button" class="btn btn-blue" id="accountLinkEmail">ईमेल इस अकाउंट से जोड़ें</button><p class="muted" id="accountEmailMessage"></p></div></div>
    <div id="adminDashboard">
-    <div class="admin-heading"><h2>Admin Dashboard</h2><p>PNK Visual Academy Website Management</p></div><p class="note">Security: Admin access is granted only when Firebase admins/{uid} contains role: "admin". Never create this record from the public website. Create it manually in Firebase Console for your own verified account. Firebase Firestore and Storage Security Rules must also enforce admin-only writes.</p>
+    <div class="admin-heading"><h2>Admin Dashboard</h2><p>PNK Visual Academy Website Management</p></div><p class="note">Security: Admin access is granted only when Firebase admins/{uid} contains role: "admin". Never create this record from the public website. Create it manually in Firebase Console for your own verified account. Firebase Firestore Rules must enforce admin-only writes. PDF files are stored in a private Supabase bucket; never expose the Supabase secret key in this HTML.</p>
     <div class="admin-stats"><div class="admin-stat"><b>🎬 Free Videos</b><small>YouTube वीडियो जोड़ें / हटाएँ</small></div><div class="admin-stat"><b>📄 Study Notes</b><small>Free और Premium PDF</small></div><div class="admin-stat"><b>👨‍🎓 Students</b><small>Student accounts</small></div><div class="admin-stat"><b>📝 Online Tests</b><small>Test management</small></div></div>
-    <div class="admin-box"><h3>🎬 Add Video (Upload / Link)</h3><form id="videoForm"><input id="videoTitle" placeholder="Video Title" required><select id="videoExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="videoChapter" placeholder="Chapter Name" required><select id="videoSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="youtubeUrl" type="url" placeholder="YouTube / MP4 वीडियो लिंक (वैकल्पिक)"><label for="videoFile" class="muted">या मोबाइल से वीडियो फाइल चुनें (MP4/WebM, अधिकतम 500 MB)</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*"><textarea id="videoDescription" placeholder="Video Description"></textarea><button class="btn btn-blue" type="submit">Save Video</button></form><p id="videoMessage" class="muted" role="status"></p></div>
+    <div class="admin-box"><h3>🎬 Add Free YouTube Video</h3><form id="videoForm"><input id="videoTitle" placeholder="Video Title" required><select id="videoExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="videoChapter" placeholder="Chapter Name" required><select id="videoSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="youtubeUrl" type="url" placeholder="YouTube Video URL (उदाहरण: https://youtu.be/...)" required><textarea id="videoDescription" placeholder="Video Description"></textarea><button class="btn btn-blue" type="submit">Save YouTube Video</button></form><p class="tiny">यहाँ केवल YouTube लिंक स्वीकार होगा। वीडियो फाइल वेबसाइट पर अपलोड नहीं होगी।</p><p id="videoMessage" class="muted" role="status"></p></div>
     <div class="admin-box"><h3>Manage Videos</h3><div id="adminVideoList">Loading...</div></div>
-    <div class="admin-box"><h3>📄 Add Study Notes / PDF</h3><form id="notesForm"><input id="noteTitle" placeholder="Notes Title" required><select id="noteExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="noteChapter" placeholder="Chapter Name" required><select id="noteSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Mathematics</option><option>Reasoning</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><input id="pdfUrl" type="url" placeholder="PDF लिंक (वैकल्पिक)"><label for="pdfFile" class="muted">या मोबाइल से PDF फाइल चुनें (अधिकतम 30 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"><textarea id="noteDescription" placeholder="Notes Description"></textarea><select id="noteType"><option value="free">Free Notes</option><option value="premium">Premium Notes</option></select><input id="notePrice" type="number" min="0" placeholder="Premium Price in ₹"><button class="btn btn-blue" type="submit">Save Notes</button></form><p id="notesMessage" class="muted" role="status"></p><p class="note">महत्वपूर्ण: यह HTML PDF के शुरुआती 10 पेज दिखाने का Preview बनाता है, लेकिन यदि मूल PDF का URL सार्वजनिक है तो कोई व्यक्ति सीधे पूरी PDF खोल सकता है। असली Premium सुरक्षा के लिए private Firebase Storage और backend authorization जरूरी है।</p></div>
+    <div class="admin-box"><h3>📄 Add Study Notes / PDF</h3><form id="notesForm"><input id="noteTitle" placeholder="Notes Title" required><select id="noteExam" class="admin-exam-select" required><option value="">Select Exam Category</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="noteChapter" placeholder="Chapter Name" required><select id="noteSubject" required><option value="">Select Subject</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Mathematics</option><option>Reasoning</option><option>Jharkhand GK</option><option>Current Affairs</option><option>Other</option></select><label for="pdfFile" class="muted">मोबाइल से PDF फाइल चुनें (अधिकतम 20 MB)</label><input id="pdfFile" type="file" accept="application/pdf,.pdf" required><textarea id="noteDescription" placeholder="Notes Description"></textarea><select id="noteType"><option value="free">Free Notes</option><option value="premium">Premium Notes</option></select><input id="notePrice" type="number" min="0" placeholder="Premium Price in ₹"><button class="btn btn-blue" type="submit">Upload PDF & Save Notes</button></form><p id="notesMessage" class="muted" role="status"></p><p class="note">PDF Supabase के Private Bucket में सेव होगी। Free PDF के लिए सुरक्षित अस्थायी लिंक बनाया जाएगा। Premium PDF अभी Admin के लिए ही उपलब्ध रहेगी; भुगतान और खरीद सत्यापन अभी सक्रिय नहीं है।</p></div>
     <div class="admin-box"><h3>Manage Notes</h3><div id="adminNotesList">Loading...</div></div><div class="admin-box"><h3>📝 Add / Manage Online Tests</h3><p class="muted">एक टेस्ट का JSON डालें। हर प्रश्न और चारों विकल्पों के लिए Hindi तथा English टेक्स्ट अलग-अलग दें। पुराना single-language JSON भी सपोर्ट होगा।</p><div class="exam-admin-bilingual-help"><b>Bilingual JSON format:</b> questionHi, questionEn, optionsHi और optionsEn (चार-चार विकल्प), correctIndex (0 से शुरू), explanationHi और explanationEn। उदाहरण नीचे दिया है।</div><form id="testForm"><input id="testTitle" placeholder="Test Title" required><select id="testExam"><option value="">Select Exam Category (optional)</option><option>UPSC</option><option>Jharkhand Exams</option><option>SSC</option><option>Railway</option><option>Defence</option><option>Teaching</option></select><input id="testSubject" placeholder="Subject (optional)"><input id="testChapter" placeholder="Chapter (optional)"><select id="testKind"><option value="subject">Subject-wise Test</option><option value="full">All Subjects Full Test</option></select><select id="testAccess"><option value="free">Free</option><option value="login">Login Required</option><option value="premium">Premium</option></select><label for="testDurationMinutes">पूरे टेस्ट का समय (मिनट)</label><input id="testDurationMinutes" type="number" min="0" max="600" value="30" placeholder="मिनट (0 = बिना टाइमर)"><div class="test-admin-settings"><label>सही उत्तर के अंक (+)<input id="testPositiveMarks" type="number" min="0" step="0.01" value="1"></label><label>गलत उत्तर पर कटौती<input id="testNegativeMarks" type="number" min="0" step="0.01" value="0.25"></label><label>Negative Marking<select id="testNegativeEnabled"><option value="false">बंद</option><option value="true">चालू</option></select></label><label>बिना उत्तर पर कटौती<input id="testUnansweredPenalty" type="number" min="0" step="0.01" value="0"></label><label>प्रति प्रश्न लक्ष्य समय (सेकंड)<input id="testQuestionTargetSeconds" type="number" min="0" max="3600" value="60"></label></div><p class="tiny">हर टेस्ट का समय और मार्किंग अलग सेट करें। प्रश्न का subject/section JSON में दें; प्रति प्रश्न targetSeconds देकर अलग लक्ष्य समय भी तय कर सकते हैं। 0 = कोई लक्ष्य समय नहीं।</p><textarea id="testQuestions" class="json-input" placeholder='[{"questionHi":"भारत का संविधान कब लागू हुआ?","questionEn":"When did the Constitution of India come into effect?","section":"General Studies","optionsHi":["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],"optionsEn":["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],"correctIndex":1,"explanationHi":"संविधान 26 जनवरी 1950 को लागू हुआ।","explanationEn":"The Constitution came into effect on 26 January 1950."}]' required></textarea><button class="btn btn-blue" type="submit">Save Test</button></form><p id="testMessage" class="muted" role="status"></p><div id="adminTestList"></div></div>
    </div>
    <button class="btn" id="logoutBtn">Logout</button>
@@ -456,14 +456,43 @@ document.addEventListener('DOMContentLoaded',()=>{const id=location.hash.slice(1
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,sendPasswordResetEmail,RecaptchaVerifier,signInWithPhoneNumber,linkWithPhoneNumber,EmailAuthProvider,linkWithCredential} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,serverTimestamp,collection,addDoc,getDocs,deleteDoc,updateDoc,runTransaction} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-import {getStorage,ref as storageRef,uploadBytesResumable,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
+import {getStorage,ref as storageRef,deleteObject} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
 import {getAnalytics,isSupported} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
 
 const firebaseConfig={apiKey:"AIzaSyA9z_OLCiRg5CSMa-it8zyrcUQbq3nH-Wk",authDomain:"pnkvisual-e6076.firebaseapp.com",projectId:"pnkvisual-e6076",storageBucket:"pnkvisual-e6076.firebasestorage.app",messagingSenderId:"208552547277",appId:"1:208552547277:web:075d6bae7054f75663ea84",measurementId:"G-0DMBB8316M"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+
+// Supabase browser settings: use the Project URL and the public anon/publishable key only.
+// Never place the Supabase secret/service-role key in this HTML file.
+const SUPABASE_URL = "https://YOUR_SUPABASE_PROJECT_REF.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_FUNCTION_NAME = "pnkvisual-storage";
+const SUPABASE_BUCKET = "pnkvisual-pdfs";
+
+async function callSupabaseStorage({action,file=null,path=null,access="free"}){
+ if(!auth.currentUser)throw new Error("पहले Admin/Student Login करें।");
+ if(!SUPABASE_URL.startsWith("https://")||SUPABASE_URL.includes("YOUR_SUPABASE")||!SUPABASE_ANON_KEY||SUPABASE_ANON_KEY.includes("YOUR_SUPABASE"))throw new Error("HTML में Supabase Project URL और public anon/publishable key भरना बाकी है।");
+ const token=await auth.currentUser.getIdToken();
+ const headers={Authorization:"Bearer "+token,apikey:SUPABASE_ANON_KEY};
+ let body;
+ if(file){
+  body=new FormData();
+  body.append("action",action);
+  body.append("file",file);
+  body.append("access",access);
+ }else{
+  headers["Content-Type"]="application/json";
+  body=JSON.stringify({action,path});
+ }
+ const response=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/functions/v1/"+SUPABASE_FUNCTION_NAME,{method:"POST",headers,body});
+ let result={};
+ try{result=await response.json();}catch(e){throw new Error("Supabase से सही जवाब नहीं मिला।")}
+ if(!response.ok)throw new Error(result.error||"Supabase अनुरोध असफल रहा ("+response.status+")");
+ return result;
+}
 try{if(await isSupported())getAnalytics(app)}catch(e){console.warn("Analytics unavailable",e)}
 const $=id=>document.getElementById(id);
-window.loadChapterResources=async function(){const root=document.getElementById('chapterResourceList');if(!root)return;try{const [ns,vs]=await Promise.all([getDocs(collection(db,'publicNotes')),getDocs(collection(db,'videos'))]);const matches=[];ns.forEach(d=>{const n=d.data();if(n.active===true&&n.examCategory===pnkSelectedExam&&n.subject===pnkSelectedSubject&&n.chapter===pnkSelectedChapter)matches.push({kind:'PDF Notes',data:n})});vs.forEach(d=>{const v=d.data();if(v.active===true&&v.examCategory===pnkSelectedExam&&v.subject===pnkSelectedSubject&&v.chapter===pnkSelectedChapter)matches.push({kind:'Video Class',data:v})});if(!matches.length){root.innerHTML='<p class="muted">इस Chapter के लिए अभी सामग्री अपलोड नहीं हुई है।</p>';return}root.innerHTML='';matches.forEach(m=>{const box=document.createElement('div');box.className='resource-row';const b=document.createElement('b');b.textContent=m.kind+' — '+(m.data.title||'Untitled');const p=document.createElement('p');p.className='muted';p.textContent=m.data.description||'';box.append(b,p);if(m.kind==='PDF Notes'&&m.data.fileUrl){const a=document.createElement('button');a.className='btn btn-soft';a.textContent='PDF Preview';a.onclick=()=>openPdfPreview(m.data.fileUrl,m.data.title);box.append(a)}if(m.kind==='Video Class'&&m.data.youtubeId){const a=document.createElement('a');a.className='content-action';a.href='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(m.data.youtubeId);a.target='_blank';a.rel='noopener noreferrer';a.textContent='वीडियो देखें';box.append(a)}root.append(box)})}catch(e){root.innerHTML='<p class="muted">सामग्री लोड नहीं हो सकी।</p>'}};
+window.loadChapterResources=async function(){const root=document.getElementById('chapterResourceList');if(!root)return;try{const [ns,vs]=await Promise.all([getDocs(collection(db,'publicNotes')),getDocs(collection(db,'videos'))]);const matches=[];ns.forEach(d=>{const n=d.data();if(n.active===true&&n.examCategory===pnkSelectedExam&&n.subject===pnkSelectedSubject&&n.chapter===pnkSelectedChapter)matches.push({kind:'PDF Notes',data:n})});vs.forEach(d=>{const v=d.data();if(v.active===true&&v.examCategory===pnkSelectedExam&&v.subject===pnkSelectedSubject&&v.chapter===pnkSelectedChapter&&v.youtubeId)matches.push({kind:'Video Class',data:v})});if(!matches.length){root.innerHTML='<p class="muted">इस Chapter के लिए अभी सामग्री अपलोड नहीं हुई है।</p>';return}root.innerHTML='';matches.forEach(m=>{const box=document.createElement('div');box.className='resource-row';const b=document.createElement('b');b.textContent=m.kind+' — '+(m.data.title||'Untitled');const p=document.createElement('p');p.className='muted';p.textContent=m.data.description||'';box.append(b,p);if(m.kind==='PDF Notes'&&(m.data.storagePath||m.data.fileUrl)){const a=document.createElement('button');a.className='btn btn-soft';a.textContent='PDF Preview';a.onclick=()=>m.data.storageProvider==='supabase'?openStoredPdfPreview(m.data.storagePath,m.data.title):openPdfPreview(m.data.fileUrl,m.data.title);box.append(a)}else if(m.kind==='PDF Notes'&&m.data.type==='premium'){const lock=document.createElement('p');lock.className='tiny';lock.textContent='🔒 Premium PDF — ₹'+(m.data.price||0)+' • खरीद सुविधा अभी सक्रिय नहीं है।';box.append(lock)}if(m.kind==='Video Class'&&m.data.youtubeId){const a=document.createElement('a');a.className='content-action';a.href='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(m.data.youtubeId);a.target='_blank';a.rel='noopener noreferrer';a.textContent='वीडियो देखें';box.append(a)}root.append(box)})}catch(e){root.innerHTML='<p class="muted">सामग्री लोड नहीं हो सकी।</p>'}};
 
 let loginMode="student",isSignup=false,authBusy=false,authMethod="email",phoneConfirmation=null,phoneVerifier=null,pendingPhoneSignup=false,accountPhoneConfirmation=null,accountPhoneVerifier=null;
 const authForm=$("authForm"),authForms=$("authForms"),userPanel=$("userPanel"),fullName=$("fullName"),email=$("email"),password=$("password"),authMessage=$("authMessage");
@@ -591,7 +620,7 @@ async function loadStudentResults(user){
   });
  }catch(e){root.textContent="Test History नहीं खुली। Firebase Rules जाँचें।";console.warn(e);}
 }
-function youtubeId(url){try{const u=new URL(url);let id="";if(u.hostname==="youtu.be")id=u.pathname.slice(1).split("/")[0];else if(u.hostname.includes("youtube.com")){if(u.pathname==="/watch")id=u.searchParams.get("v")||"";else if(u.pathname.startsWith("/embed/")||u.pathname.startsWith("/shorts/"))id=u.pathname.split("/")[2]||"";}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;}catch{return null;}}
+function youtubeId(url){try{const u=new URL(url);let id="";if(u.hostname==="youtu.be")id=u.pathname.slice(1).split("/")[0];else if(["youtube.com","www.youtube.com","m.youtube.com","www.youtube-nocookie.com","youtube-nocookie.com"].includes(u.hostname)){if(u.pathname==="/watch")id=u.searchParams.get("v")||"";else if(u.pathname.startsWith("/embed/")||u.pathname.startsWith("/shorts/"))id=u.pathname.split("/")[2]||"";}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;}catch{return null;}}
 function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text||"";if(cls)n.className=cls;return n;}
 
 const builtinFreeTests=[
@@ -690,26 +719,142 @@ let activePdf=null,activePdfPage=0,pdfLoading=false;
 function closePdfPreview(){if(activePdf){try{activePdf.destroy();}catch(e){}}activePdf=null;activePdfPage=0;pdfLoading=false;$("pdfModal").style.display="none";$("pdfPages").innerHTML="";}
 async function renderNextPdfPage(){if(!activePdf||pdfLoading)return;const root=$("pdfPages"),next=$("pdfNextPage");if(activePdfPage>=activePdf.numPages){if(next)next.disabled=true;return;}pdfLoading=true;if(next){next.disabled=true;next.textContent="पेज लोड हो रहा है...";}try{const pageNo=++activePdfPage,page=await activePdf.getPage(pageNo);const maxWidth=Math.max(260,Math.min(root.clientWidth-24,760));const base=page.getViewport({scale:1});const scale=Math.min(1.15,maxWidth/base.width);const viewport=page.getViewport({scale});const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{alpha:false});canvas.width=Math.floor(viewport.width);canvas.height=Math.floor(viewport.height);canvas.style.width="100%";canvas.style.height="auto";const label=el("p","पेज "+pageNo+" / "+activePdf.numPages,"tiny");root.insertBefore(label,next||null);root.insertBefore(canvas,next||null);await page.render({canvasContext:ctx,viewport}).promise;page.cleanup();if(next){next.disabled=activePdfPage>=activePdf.numPages;next.textContent=activePdfPage>=activePdf.numPages?"सभी पेज दिखा दिए गए":"अगला पेज देखें";}}catch(e){console.warn("PDF page render failed",e);if(next)next.textContent="पेज नहीं खुला — फिर कोशिश करें";}finally{pdfLoading=false;if(next&&activePdfPage<activePdf.numPages)next.disabled=false;}}
 async function openPdfPreview(url,title){const modal=$("pdfModal"),root=$("pdfPages");if(activePdf){try{activePdf.destroy();}catch(e){}}activePdf=null;activePdfPage=0;$("pdfModalTitle").textContent=title||"PDF Preview";modal.style.display="block";root.innerHTML="PDF लोड हो रहा है...";try{const pdfjs=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs");pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";activePdf=await pdfjs.getDocument({url,disableAutoFetch:true,disableStream:true}).promise;root.innerHTML="";const next=el("button","अगला पेज देखें","btn btn-blue");next.id="pdfNextPage";next.type="button";next.onclick=renderNextPdfPage;root.append(next);await renderNextPdfPage();}catch(e){console.warn("PDF preview unavailable",e);root.innerHTML="";root.append(el("p","PDF Preview इस लिंक पर नहीं खुल पाया। आप इसे नए टैब में खोल सकते हैं।","muted"));const open=el("a","📄 PDF नए टैब में खोलें","btn btn-blue");open.href=url;open.target="_blank";open.rel="noopener noreferrer";root.append(open);}}
-async function loadPublicVideos(){try{const snap=await getDocs(collection(db,"videos"));$("publicVideoList").innerHTML="";if(snap.empty){$("publicVideoList").textContent="अभी कोई वीडियो उपलब्ध नहीं है।";return;}snap.forEach(d=>{const v=d.data();if(v.active!==true||(!v.youtubeId&&!v.videoUrl))return;const box=el("div","","content-card");box.append(el("h3",v.title||"Video Class"),el("span","Video Class","pill"),el("p","Subject: "+(v.subject||"")));if(v.youtubeId){const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.youtubeId)+"?rel=0";frame.title=v.title||"PNK Visual Academy Video";frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;box.append(frame);}else{const player=document.createElement("video");player.src=v.videoUrl;player.controls=true;player.preload="metadata";player.playsInline=true;player.style.width="100%";player.style.maxHeight="420px";player.style.borderRadius="9px";box.append(player);}if(v.description)box.append(el("p",v.description));$("publicVideoList").append(box);});}catch(e){console.error(e);$("publicVideoList").textContent="वीडियो लोड नहीं हो सके। Firebase Firestore Rules जाँचें।";}}
+async function loadPublicVideos(){
+ try{
+  const snap=await getDocs(collection(db,"videos"));
+  $("publicVideoList").innerHTML="";
+  const videos=snap.docs.map(d=>({id:d.id,...d.data()})).filter(v=>v.active===true&&!!v.youtubeId);
+  if(!videos.length){$("publicVideoList").textContent="अभी कोई YouTube वीडियो उपलब्ध नहीं है।";return;}
+  videos.forEach(v=>{
+   const box=el("div","","content-card");
+   box.append(el("h3",v.title||"Video Class"),el("span","Free YouTube Video","pill"),el("p","Subject: "+(v.subject||"")));
+   const frame=document.createElement("iframe");
+   frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.youtubeId)+"?rel=0";
+   frame.title=v.title||"PNK Visual Academy Video";frame.loading="lazy";
+   frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+   frame.allowFullscreen=true;box.append(frame);
+   if(v.description)box.append(el("p",v.description));
+   $("publicVideoList").append(box);
+  });
+ }catch(e){console.error(e);$("publicVideoList").textContent="वीडियो लोड नहीं हो सके। Firebase Firestore Rules जाँचें।";}
+}
+async function openStoredPdfPreview(path,title){
+ try{
+  const result=await callSupabaseStorage({action:"download",path});
+  if(!result.signedUrl)throw new Error("Private PDF का अस्थायी लिंक नहीं मिला।");
+  await openPdfPreview(result.signedUrl,title);
+ }catch(e){
+  console.error("Private PDF access failed",e);
+  alert("PDF नहीं खुल सकी: "+(e.message||"कृपया फिर कोशिश करें।"));
+ }
+}
 async function loadPublicNotes(){
  const roots=[$("homeFreePdfList"),$("publicNotesList")].filter(Boolean);
  try{
   const snap=await getDocs(collection(db,"publicNotes"));
-  const notes=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.active===true&&n.type!=="premium"&&!!n.fileUrl).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  roots.forEach(root=>{root.innerHTML="";if(!notes.length){root.textContent="अभी कोई Free PDF उपलब्ध नहीं है। नई PDF जल्द यहाँ दिखाई देगी।";return;}
-   notes.forEach((n,index)=>{const box=el("div","","preview-card");box.append(el("span",index===0?"नई Free PDF":"FREE PDF","pill"));box.append(el("h3",n.title||"Study PDF"));box.append(el("p",(n.subject?"विषय: "+n.subject+" • ":"")+(n.description||"मुफ्त अध्ययन सामग्री")));const a=el("button","📄 PDF Preview खोलें","btn btn-blue");a.type="button";a.onclick=()=>openPdfPreview(n.fileUrl,n.title);box.append(a);root.append(box);});
+  const notes=snap.docs.map(d=>({id:d.id,...d.data()}))
+   .filter(n=>n.active===true&&n.type!=="premium"&&(!!n.storagePath||!!n.fileUrl))
+   .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  roots.forEach(root=>{
+   root.innerHTML="";
+   if(!notes.length){root.textContent="अभी कोई Free PDF उपलब्ध नहीं है। नई PDF जल्द यहाँ दिखाई देगी।";return;}
+   notes.forEach((n,index)=>{
+    const box=el("div","","preview-card");
+    box.append(el("span",index===0?"नई Free PDF":"FREE PDF","pill"));
+    box.append(el("h3",n.title||"Study PDF"));
+    box.append(el("p",(n.subject?"विषय: "+n.subject+" • ":"")+(n.description||"मुफ्त अध्ययन सामग्री")));
+    const a=el("button","📄 PDF Preview खोलें","btn btn-blue");a.type="button";
+    a.onclick=()=>n.storageProvider==="supabase"?openStoredPdfPreview(n.storagePath,n.title):openPdfPreview(n.fileUrl,n.title);
+    box.append(a);root.append(box);
+   });
   });
  }catch(e){console.warn("Free PDFs unavailable",e);roots.forEach(root=>root.textContent="Free PDFs अभी लोड नहीं हो सकीं। कृपया कुछ देर बाद फिर कोशिश करें।");}
 }
-async function loadAdminVideos(){try{const snap=await getDocs(collection(db,"videos"));$("adminVideoList").innerHTML="";if(snap.empty){$("adminVideoList").textContent="अभी कोई वीडियो नहीं है।";return;}snap.forEach(d=>{const v=d.data(),box=el("div","","admin-item");box.append(el("h4",v.title||"Video"),el("p",(v.subject||"")+" | "+(v.storagePath?"Uploaded file":"External / YouTube link")));const b=el("button","Delete Video","delete-btn");b.type="button";b.onclick=()=>deleteItem("videos",d.id);box.append(b);$("adminVideoList").append(box);});}catch(e){$("adminVideoList").textContent="वीडियो लोड नहीं हुए: "+e.message;}}
-async function loadAdminNotes(){try{const snap=await getDocs(collection(db,"notes"));$("adminNotesList").innerHTML="";if(snap.empty){$("adminNotesList").textContent="अभी Notes नहीं हैं।";return;}snap.forEach(d=>{const n=d.data(),box=el("div","","admin-item");box.append(el("h4",n.title),el("p",(n.subject||"")+" | "+(n.type==="premium"?"Premium ₹"+n.price:"Free")));const b=el("button","Delete Notes","delete-btn");b.type="button";b.onclick=()=>deleteNote(d.id);box.append(b);$("adminNotesList").append(box);});}catch(e){$("adminNotesList").textContent="Notes लोड नहीं हुए: "+e.message;}}
-async function loadAdminTests(){try{const snap=await getDocs(collection(db,'tests'));const root=$('adminTestList');if(!root)return;root.innerHTML='';if(snap.empty){root.textContent='अभी कोई टेस्ट नहीं है।';return;}snap.forEach(d=>{const t=d.data(),box=el('div','','admin-item');box.append(el('h4',t.title||'Test'),el('p',(t.kind||'')+' • '+(t.access||'free')+' • '+((t.questions||[]).length)+' प्रश्न • '+(t.durationMinutes||0)+' मिनट'));const edit=el('button','Edit Test','btn btn-soft');edit.type='button';edit.onclick=()=>editAdminTest(d.id);const del=el('button','Delete Test','delete-btn');del.type='button';del.onclick=async()=>{if(!confirm('यह टेस्ट हटाएँ?'))return;try{if(!auth.currentUser||!(await checkRole(auth.currentUser)))throw Error('Admin अनुमति आवश्यक है');await deleteDoc(doc(db,'tests',d.id));await loadAdminTests();await loadPublicTests();}catch(e){alert('टेस्ट हटाया नहीं जा सका: '+e.message);}};box.append(edit,del);root.append(box);});}catch(e){console.warn(e);}}
-async function deleteItem(col,id){if(!confirm("क्या आप यह वीडियो हटाना चाहते हैं?"))return;try{if(!auth.currentUser||!(await checkRole(auth.currentUser)))throw Error("Admin अनुमति आवश्यक है");const snap=await getDoc(doc(db,col,id));const data=snap.exists()?snap.data():{};if(data.storagePath){try{await deleteObject(storageRef(storage,data.storagePath));}catch(storageErr){console.warn("Storage file delete warning",storageErr);}}await deleteDoc(doc(db,col,id));await loadAdminVideos();await loadPublicVideos();}catch(e){alert("Delete नहीं हुआ: "+e.message);}}
-async function deleteNote(id){if(!confirm("क्या आप ये Notes हटाना चाहते हैं?"))return;try{if(!auth.currentUser||!(await checkRole(auth.currentUser)))throw Error("Admin अनुमति आवश्यक है");const snap=await getDoc(doc(db,"notes",id));const data=snap.exists()?snap.data():{};if(data.storagePath){try{await deleteObject(storageRef(storage,data.storagePath));}catch(storageErr){console.warn("Storage file delete warning",storageErr);}}await deleteDoc(doc(db,"notes",id));await deleteDoc(doc(db,"publicNotes",id));await loadAdminNotes();await loadPublicNotes();}catch(e){alert("Delete नहीं हुआ: "+e.message);}}
-async function uploadAdminFile(file,pathPrefix,maxBytes,allowedMime,onProgress,extraMetadata={}){if(!file)throw new Error("फाइल चुनें।");if(file.size>maxBytes)throw new Error("फाइल का आकार निर्धारित सीमा से अधिक है।");if(!allowedMime(file))throw new Error("इस फाइल का फॉर्मेट स्वीकार नहीं है।");const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=pathPrefix+"/"+Date.now()+"_"+safeName;const task=uploadBytesResumable(storageRef(storage,path),file,{contentType:file.type||"application/octet-stream",customMetadata:{uploadedBy:auth.currentUser.uid,...extraMetadata}});await new Promise((resolve,reject)=>task.on("state_changed",snap=>{if(onProgress)onProgress(Math.round(snap.bytesTransferred/snap.totalBytes*100));},reject,resolve));return {url:await getDownloadURL(task.snapshot.ref),path};}
-function isHttpUrl(value){try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:";}catch{return false;}}
-$("videoForm").addEventListener("submit",async e=>{e.preventDefault();const user=auth.currentUser,msg=$("videoMessage"),btn=$("videoForm").querySelector('button[type="submit"]');try{if(!user||!(await checkRole(user)))throw Error("केवल Admin वीडियो जोड़ सकता है।");const title=$("videoTitle").value.trim(),examCategory=$("videoExam").value,chapter=$("videoChapter").value.trim(),subject=$("videoSubject").value,url=$("youtubeUrl").value.trim(),file=$("videoFile").files[0],description=$("videoDescription").value.trim();if(!title)throw Error("वीडियो का नाम लिखें।");if(!examCategory||!chapter)throw Error("Exam Category और Chapter चुनें/लिखें।");if(!file&&!url)throw Error("वीडियो फाइल चुनें या वीडियो लिंक पेस्ट करें।");let videoUrl=null,storagePath=null,yId=null;if(file){btn.disabled=true;const uploaded=await uploadAdminFile(file,"videos",500*1024*1024,f=>f.type.startsWith("video/"),pct=>msg.textContent="वीडियो अपलोड हो रहा है: "+pct+"%",{access:"public"});videoUrl=uploaded.url;storagePath=uploaded.path;}else{if(!isHttpUrl(url))throw Error("सही https:// या http:// वीडियो लिंक डालें।");yId=youtubeId(url);if(!yId)videoUrl=url;}msg.textContent="वीडियो की जानकारी सेव हो रही है...";await addDoc(collection(db,"videos"),{title,examCategory,subject,chapter,url:url||null,youtubeId:yId,videoUrl,storagePath,description,active:true,createdAt:serverTimestamp(),createdBy:user.uid});$("videoForm").reset();msg.textContent="वीडियो सफलतापूर्वक सेव हो गया।";await loadAdminVideos();await loadPublicVideos();}catch(err){msg.textContent="अपलोड/सेव नहीं हुआ: "+(err.message||"कृपया फिर कोशिश करें।");}finally{btn.disabled=false;}});
-$("notesForm").addEventListener("submit",async e=>{e.preventDefault();const user=auth.currentUser,msg=$("notesMessage"),btn=$("notesForm").querySelector('button[type="submit"]');try{if(!user||!(await checkRole(user)))throw Error("केवल Admin Notes जोड़ सकता है।");const title=$("noteTitle").value.trim(),examCategory=$("noteExam").value,chapter=$("noteChapter").value.trim(),subject=$("noteSubject").value,url=$("pdfUrl").value.trim(),file=$("pdfFile").files[0],description=$("noteDescription").value.trim(),type=$("noteType").value,price=Number($("notePrice").value||0);if(!title)throw Error("Notes का नाम लिखें।");if(!examCategory||!chapter)throw Error("Exam Category और Chapter चुनें/लिखें।");if(!file&&!url)throw Error("PDF फाइल चुनें या PDF लिंक पेस्ट करें।");if(url&&!isHttpUrl(url))throw Error("सही PDF लिंक डालें।");if(type==="premium"&&price<=0)throw Error("Premium Notes की कीमत डालें।");let fileUrl=url||null,storagePath=null;if(file){btn.disabled=true;const uploaded=await uploadAdminFile(file,"notes",30*1024*1024,f=>f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf"),pct=>msg.textContent="PDF अपलोड हो रही है: "+pct+"%",{access:type});fileUrl=uploaded.url;storagePath=uploaded.path;}msg.textContent="Notes सेव हो रहे हैं...";const ref=await addDoc(collection(db,"notes"),{title,examCategory,subject,chapter,fileUrl,storagePath,description,type,price,active:true,createdAt:serverTimestamp(),createdBy:user.uid});await setDoc(doc(db,"publicNotes",ref.id),{title,examCategory,subject,chapter,description,type,price,fileUrl:type==="free"?fileUrl:null,active:true,createdAt:serverTimestamp()});$("notesForm").reset();msg.textContent="PDF / Notes सफलतापूर्वक सेव हो गए।";await loadAdminNotes();await loadPublicNotes();}catch(err){msg.textContent="अपलोड/सेव नहीं हुआ: "+(err.message||"कृपया फिर कोशिश करें।");}finally{btn.disabled=false;}});
+async function loadAdminVideos(){
+ try{
+  const snap=await getDocs(collection(db,"videos"));$("adminVideoList").innerHTML="";
+  if(snap.empty){$("adminVideoList").textContent="अभी कोई YouTube वीडियो नहीं है।";return;}
+  snap.forEach(d=>{const v=d.data(),box=el("div","","admin-item");box.append(el("h4",v.title||"Video"),el("p",(v.subject||"")+" | YouTube Link"));const b=el("button","Delete Video","delete-btn");b.type="button";b.onclick=()=>deleteItem("videos",d.id);box.append(b);$("adminVideoList").append(box);});
+ }catch(e){$("adminVideoList").textContent="वीडियो लोड नहीं हुए: "+e.message;}
+}
+async function loadAdminNotes(){
+ try{
+  const snap=await getDocs(collection(db,"notes"));$("adminNotesList").innerHTML="";
+  if(snap.empty){$("adminNotesList").textContent="अभी Notes नहीं हैं।";return;}
+  snap.forEach(d=>{const n=d.data(),box=el("div","","admin-item");box.append(el("h4",n.title),el("p",(n.subject||"")+" | "+(n.type==="premium"?"Premium ₹"+n.price:"Free")+" | "+(n.storageProvider==="supabase"?"Supabase Private PDF":"Legacy PDF")));const b=el("button","Delete Notes","delete-btn");b.type="button";b.onclick=()=>deleteNote(d.id);box.append(b);$("adminNotesList").append(box);});
+ }catch(e){$("adminNotesList").textContent="Notes लोड नहीं हुए: "+e.message;}
+}
+async function deleteItem(col,id){
+ if(!confirm("क्या आप यह YouTube वीडियो हटाना चाहते हैं?"))return;
+ try{
+  if(!auth.currentUser||!(await checkRole(auth.currentUser)))throw Error("Admin अनुमति आवश्यक है");
+  const snap=await getDoc(doc(db,col,id));const data=snap.exists()?snap.data():{};
+  // पुराने Firebase Storage वीडियो की सफाई; नए वीडियो YouTube लिंक होते हैं।
+  if(data.storagePath){try{await deleteObject(storageRef(storage,data.storagePath));}catch(storageErr){console.warn("Legacy Firebase Storage delete warning",storageErr);}}
+  await deleteDoc(doc(db,col,id));await loadAdminVideos();await loadPublicVideos();
+ }catch(e){alert("Delete नहीं हुआ: "+e.message);}
+}
+async function deleteNote(id){
+ if(!confirm("क्या आप ये Notes हटाना चाहते हैं?"))return;
+ try{
+  if(!auth.currentUser||!(await checkRole(auth.currentUser)))throw Error("Admin अनुमति आवश्यक है");
+  const snap=await getDoc(doc(db,"notes",id));const data=snap.exists()?snap.data():{};
+  if(data.storagePath){
+   if(data.storageProvider==="supabase"){
+    await callSupabaseStorage({action:"delete",path:data.storagePath});
+   }else{
+    // पुराने Firebase Storage PDF records के लिए legacy cleanup।
+    try{await deleteObject(storageRef(storage,data.storagePath));}catch(storageErr){console.warn("Legacy Firebase Storage delete warning",storageErr);}
+   }
+  }
+  await deleteDoc(doc(db,"notes",id));await deleteDoc(doc(db,"publicNotes",id));await loadAdminNotes();await loadPublicNotes();
+ }catch(e){alert("Delete नहीं हुआ: "+e.message);}
+}
+$("videoForm").addEventListener("submit",async e=>{
+ e.preventDefault();const user=auth.currentUser,msg=$("videoMessage"),btn=$("videoForm").querySelector('button[type="submit"]');
+ try{
+  if(!user||!(await checkRole(user)))throw Error("केवल Admin वीडियो जोड़ सकता है।");
+  const title=$("videoTitle").value.trim(),examCategory=$("videoExam").value,chapter=$("videoChapter").value.trim(),subject=$("videoSubject").value,url=$("youtubeUrl").value.trim(),description=$("videoDescription").value.trim();
+  if(!title)throw Error("वीडियो का नाम लिखें।");
+  if(!examCategory||!chapter||!subject)throw Error("Exam Category, Subject और Chapter भरें।");
+  const yId=youtubeId(url);if(!yId)throw Error("सही YouTube लिंक डालें। केवल YouTube URL स्वीकार होगा।");
+  btn.disabled=true;msg.textContent="YouTube वीडियो की जानकारी सेव हो रही है...";
+  await addDoc(collection(db,"videos"),{title,examCategory,subject,chapter,url,youtubeId:yId,videoUrl:null,storagePath:null,description,access:"free",active:true,createdAt:serverTimestamp(),createdBy:user.uid});
+  $("videoForm").reset();msg.textContent="Free YouTube वीडियो सफलतापूर्वक सेव हो गया।";
+  await loadAdminVideos();await loadPublicVideos();
+ }catch(err){msg.textContent="वीडियो सेव नहीं हुआ: "+(err.message||"कृपया फिर कोशिश करें।");}
+ finally{btn.disabled=false;}
+});
+$("notesForm").addEventListener("submit",async e=>{
+ e.preventDefault();const user=auth.currentUser,msg=$("notesMessage"),btn=$("notesForm").querySelector('button[type="submit"]');let uploadedPath=null,createdNoteId=null;
+ try{
+  if(!user||!(await checkRole(user)))throw Error("केवल Admin Notes जोड़ सकता है।");
+  const title=$("noteTitle").value.trim(),examCategory=$("noteExam").value,chapter=$("noteChapter").value.trim(),subject=$("noteSubject").value,file=$("pdfFile").files[0],description=$("noteDescription").value.trim(),type=$("noteType").value,price=Number($("notePrice").value||0);
+  if(!title)throw Error("Notes का नाम लिखें।");
+  if(!examCategory||!chapter||!subject)throw Error("Exam Category, Subject और Chapter भरें।");
+  if(!file)throw Error("PDF फाइल चुनें।");
+  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))throw Error("केवल PDF फाइल स्वीकार होगी।");
+  if(file.size===0||file.size>20*1024*1024)throw Error("PDF का आकार 20 MB से कम होना चाहिए।");
+  if(type==="premium"&&price<=0)throw Error("Premium Notes की कीमत डालें।");
+  btn.disabled=true;msg.textContent="Supabase Private Bucket में PDF अपलोड हो रही है...";
+  const uploaded=await callSupabaseStorage({action:"upload",file,access:type});
+  uploadedPath=uploaded.path;
+  if(!uploadedPath)throw Error("Supabase ने PDF path नहीं लौटाया।");
+  msg.textContent="PDF अपलोड हो गई। Firestore में जानकारी सेव हो रही है...";
+  const noteData={title,examCategory,subject,chapter,fileUrl:null,storagePath:uploadedPath,storageProvider:"supabase",bucket:SUPABASE_BUCKET,description,type,price,active:true,createdAt:serverTimestamp(),createdBy:user.uid};
+  const ref=await addDoc(collection(db,"notes"),noteData);createdNoteId=ref.id;
+  const publicData={title,examCategory,subject,chapter,description,type,price,active:true,createdAt:serverTimestamp()};
+  if(type==="free"){publicData.storagePath=uploadedPath;publicData.storageProvider="supabase";}
+  await setDoc(doc(db,"publicNotes",ref.id),publicData);
+  $("notesForm").reset();msg.textContent=type==="premium"?"Premium PDF Private Bucket में सेव हो गई। अभी केवल Admin इसे खोल सकता है।":"Free PDF सुरक्षित रूप से अपलोड और प्रकाशित हो गई।";
+  uploadedPath=null;
+  await loadAdminNotes();await loadPublicNotes();
+ }catch(err){
+  if(createdNoteId){try{await deleteDoc(doc(db,"notes",createdNoteId));await deleteDoc(doc(db,"publicNotes",createdNoteId));}catch(cleanupError){console.warn("Firestore cleanup failed",cleanupError);}}
+  if(uploadedPath){try{await callSupabaseStorage({action:"delete",path:uploadedPath});}catch(cleanupError){console.warn("Uploaded PDF cleanup failed",cleanupError);}}
+  msg.textContent="अपलोड/सेव नहीं हुआ: "+(err.message||"कृपया फिर कोशिश करें।");
+ }finally{btn.disabled=false;}
+});
 
 authForm.addEventListener("submit",async e=>{
  e.preventDefault();if(authMethod==="phone")return;if(authBusy)return;authBusy=true;$("submitAuth").disabled=true;authMessage.textContent="कृपया प्रतीक्षा करें...";
