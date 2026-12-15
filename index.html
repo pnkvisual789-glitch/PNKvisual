@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <!-- PNK Visual Academy | Final UI build v2 | UPSC first, Jharkhand second | Existing Firebase project configuration retained -->
 <html lang="hi">
@@ -1862,5 +1861,93 @@ label[for="password"]{direction:ltr!important;text-align:left!important}
 <style id="pnk-single-exam-header-layout">
 #pnkExamHeader{display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}#pnkExamHeader #testSubExamArea,#pnkExamHeader #testSubjectArea,#pnkExamHeader #testCatalogArea{width:100%;margin:0!important;padding-top:10px;border-top:1px solid #eadbb9}#pnkExamHeader .test-category-grid,#pnkExamHeader .subject-grid,#pnkExamHeader .test-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pnkExamHeader .test-step-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#pnkExamHeader .test-step-heading h3{margin:0;font-size:16px;color:#173e68}@media(max-width:520px){#pnkExamHeader .pnk-exam-actions{grid-template-columns:1fr!important}#pnkExamHeader .test-category-grid,#pnkExamHeader .subject-grid,#pnkExamHeader .test-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+
+
+<!-- PNK Visual Academy: consolidated exam-selection and live-test focus update -->
+<style id="pnk-consolidated-exam-mode">
+/* Selected exam dashboard: show only the chosen exam and its tests. */
+#studentHomePanel.pnk-exam-selected #studentTestCategoryGrid button{display:none!important}
+#studentHomePanel.pnk-exam-selected #studentTestCategoryGrid button.active{display:flex!important}
+#studentHomePanel.pnk-exam-selected #studentTestCategoryGrid button[data-exam="All Exams"]{display:none!important}
+#studentHomePanel.pnk-exam-selected .student-exam-picker-label,
+#studentHomePanel.pnk-exam-selected #studentExamPicker{display:none!important}
+#studentHomePanel.pnk-exam-selected .free-test-block{border-color:#d9b76f}
+#studentHomePanel.pnk-exam-selected .dashboard-block-head h3{font-size:18px}
+#studentHomePanel .pnk-all-exams-back{display:none;border:1px solid #d9b76f;background:#fff9eb;color:#805b1b;border-radius:9px;padding:8px 12px;font-weight:800;cursor:pointer;margin:0 0 10px}
+#studentHomePanel.pnk-exam-selected .pnk-all-exams-back{display:inline-flex}
+/* Live test: question remains at the top; grid occupies only the lower half. */
+body.test-active{padding-bottom:0!important;overflow-x:hidden!important}
+body.test-active header,body.test-active .bottom-nav,body.test-active footer,
+body.test-active .test-zone-heading,body.test-active #mockModeGrid,
+body.test-active #testCategoryGrid,body.test-active #testSubExamArea,
+body.test-active #testSubjectArea,body.test-active #testCatalogArea,
+body.test-active .lock-panel,body.test-active .home-mock-hub{display:none!important}
+body.test-active .wrap{max-width:100%!important;padding:5px 8px 8px!important}
+body.test-active #tests>.panel{padding:5px!important;margin:0!important;border:0!important;box-shadow:none!important}
+body.test-active #testRunner{margin:0!important}
+body.test-active .exam-topbar{position:sticky!important;top:0!important;z-index:1200!important}
+body.test-active .question-display{min-height:0!important;margin-top:7px!important}
+body.test-active .exam-layout{display:block!important}
+body.test-active .exam-main{width:100%!important;min-width:0!important}
+body.test-active .exam-side#questionGridPanel{display:none!important}
+body.test-active .exam-side#questionGridPanel.open{
+ display:block!important;position:fixed!important;left:8px!important;right:8px!important;
+ top:auto!important;bottom:0!important;width:auto!important;height:43dvh!important;max-height:43dvh!important;
+ z-index:5000!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ background:#f6f9fd!important;padding:12px 12px calc(14px + env(safe-area-inset-bottom))!important;
+ border:1px solid #cbd9e9!important;border-bottom:0!important;border-radius:15px 15px 0 0!important;
+ box-shadow:0 -8px 25px #102b5030!important;visibility:visible!important
+}
+body.test-active .exam-side#questionGridPanel.open .question-palette{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}
+body.test-active .exam-side#questionGridPanel.open .question-number{min-height:39px!important;font-size:13px!important;border-radius:9px!important}
+body.test-active.test-grid-open .question-display,
+body.test-active.test-grid-open .exam-main,
+body.test-active.test-grid-open .question-actions,
+body.test-active.test-grid-open #testProgress{visibility:visible!important;pointer-events:auto!important}
+body.test-active.test-grid-open .exam-topbar{visibility:visible!important;pointer-events:auto!important}
+@media(max-width:760px){
+ body.test-active .exam-side#questionGridPanel.open{height:43dvh!important;max-height:43dvh!important}
+ body.test-active.test-grid-open .question-display{max-height:43dvh!important;overflow:auto!important}
+ body.test-active .question-text{font-size:clamp(18px,5vw,22px)!important;line-height:1.5!important}
+}
+</style>
+<script id="pnk-consolidated-exam-mode-behavior">
+(function(){
+  function getHomePanel(){return document.getElementById('studentHomePanel');}
+  function setExamDashboard(exam){
+    const panel=getHomePanel(),grid=document.getElementById('studentTestCategoryGrid'),picker=document.getElementById('studentExamPicker');
+    if(!panel||!grid)return;
+    const selected=String(exam||'All Exams');
+    const all=selected==='All Exams';
+    panel.classList.toggle('pnk-exam-selected',!all);
+    grid.querySelectorAll('button[data-exam]').forEach(b=>{
+      const active=b.dataset.exam===selected;
+      b.classList.toggle('active',active);
+      b.hidden=!all&&!active;
+    });
+    if(picker)picker.value=selected;
+    const heading=panel.querySelector('.free-test-block .dashboard-block-head h3');
+    if(heading)heading.textContent=all?'📝 All Available Tests':'📝 '+selected+' — Test Dashboard';
+    const desc=panel.querySelector('.free-test-block .dashboard-block-head p');
+    if(desc)desc.textContent=all?'परीक्षा या विषय चुनें; उपलब्ध टेस्ट नीचे दिखाई देंगे।':selected+' के उपलब्ध Mock Tests यहाँ दिखाई देंगे।';
+    let back=panel.querySelector('.pnk-all-exams-back');
+    if(!back){back=document.createElement('button');back.type='button';back.className='pnk-all-exams-back';back.textContent='← सभी Exams';back.addEventListener('click',()=>setExamDashboard('All Exams'));const block=panel.querySelector('.free-test-block');block?.prepend(back);}
+    back.hidden=all;
+    document.getElementById('dashboardFreeTests')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  window.pnkChooseDashboardExam=function(exam){setExamDashboard(exam);};
+  document.getElementById('studentExamPicker')?.addEventListener('change',e=>setExamDashboard(e.target.value));
+  document.addEventListener('click',e=>{
+    const toggle=e.target.closest('.btn-grid-toggle');
+    if(toggle){setTimeout(()=>document.body.classList.toggle('test-grid-open',!!document.getElementById('questionGridPanel')?.classList.contains('open')),0);}
+    if(e.target.closest('.pnk-grid-close'))document.body.classList.remove('test-grid-open');
+    if(e.target.closest('.question-number'))document.body.classList.remove('test-grid-open');
+    if(e.target.closest('.result-back-top'))document.body.classList.remove('test-grid-open');
+  });
+  const panel=document.getElementById('questionGridPanel');
+  if(panel&&window.MutationObserver){new MutationObserver(()=>document.body.classList.toggle('test-grid-open',panel.classList.contains('open'))).observe(panel,{attributes:true,attributeFilter:['class']});}
+})();
+</script>
+
 </body>
 </html>
