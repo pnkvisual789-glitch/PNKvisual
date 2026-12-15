@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <!-- PNK Visual Academy | Final UI build v2 | UPSC first, Jharkhand second | Existing Firebase project configuration retained -->
 <html lang="hi">
@@ -707,22 +708,60 @@ const builtinFreeTests=[
   'Teaching':['Child Development','Pedagogy','Hindi','English','Mathematics','General Science','Social Studies'],
   'Other Exams':['General Knowledge','History','Geography','Polity','General Science','Mathematics','Reasoning','English','Current Affairs']
  };
+ function mountTestPanelsInHeader(){
+  const head=$('pnkExamHeader');if(!head||head.dataset.panelsMounted==='1')return;
+  ['testSubExamArea','testSubjectArea','testCatalogArea'].forEach(id=>{const panel=$(id);if(panel)head.appendChild(panel)});
+  head.dataset.panelsMounted='1';
+ }
+ function restoreTestPanelsToFlow(){
+  const grid=$('testCategoryGrid');if(!grid)return;
+  ['testSubExamArea','testSubjectArea','testCatalogArea'].forEach(id=>{const panel=$(id);if(panel)grid.insertAdjacentElement('afterend',panel)});
+  const head=$('pnkExamHeader');if(head){head.innerHTML='';head.dataset.panelsMounted='';head.classList.add('hidden')}
+ }
  function hideTestSteps(){['pnkExamHeader','testSubExamArea','testSubjectArea','testCatalogArea'].forEach(id=>$(id)?.classList.add('hidden'));}
- function resetTestCategories(){selectedTestCategory='';selectedTestExam='';selectedTestSubject='';activeMockMode='';$('testCategoryGrid')?.classList.remove('hidden');hideTestSteps();document.querySelectorAll('.test-category-card').forEach(b=>b.classList.remove('active'));$('mockModeGrid')?.classList.remove('hidden');}
- function selectTestCategory(category){selectedTestCategory=category;selectedTestExam='';selectedTestSubject='';activeMockMode='';$('testCategoryGrid')?.classList.add('hidden');hideTestSteps();document.querySelectorAll('#testCategoryGrid .test-category-card').forEach(b=>b.classList.toggle('active',b.dataset.category===category));
+ function resetTestCategories(){selectedTestCategory='';selectedTestExam='';selectedTestSubject='';activeMockMode='';restoreTestPanelsToFlow();$('testCategoryGrid')?.classList.remove('hidden');hideTestSteps();document.querySelectorAll('.test-category-card').forEach(b=>b.classList.remove('active'));$('mockModeGrid')?.classList.remove('hidden');}
+ function selectTestCategory(category){mountTestPanelsInHeader();selectedTestCategory=category;selectedTestExam='';selectedTestSubject='';activeMockMode='';$('testCategoryGrid')?.classList.add('hidden');hideTestSteps();document.querySelectorAll('#testCategoryGrid .test-category-card').forEach(b=>b.classList.toggle('active',b.dataset.category===category));
   if(category==='Jharkhand Exams'){
    $('testSubExamTitle').textContent='Jharkhand की परीक्षा चुनें';const root=$('testSubExamGrid');root.innerHTML='';[['JPSC','🏛️','Jharkhand Public Service Commission'],['JSSC','📋','Jharkhand Staff Selection Commission'],['All Jharkhand Exams','🌿','झारखंड की अन्य सभी परीक्षाएँ']].forEach(([name,ico,desc])=>addStepCard(root,name,ico,desc,()=>openSubjectChoices(name)));$('testSubExamArea').classList.remove('hidden');
   }else if(category==='Defence'){
    $('testSubExamTitle').textContent='Defense परीक्षा चुनें';const root=$('testSubExamGrid');root.innerHTML='';[['Agniveer','🛡️','अग्निवीर परीक्षा'],['Other Defence Exams','🎖️','अन्य रक्षा परीक्षाएँ']].forEach(([name,ico,desc])=>addStepCard(root,name,ico,desc,()=>openSubjectChoices(name)));$('testSubExamArea').classList.remove('hidden');
   }else openSubjectChoices(category);
-  $('tests').scrollIntoView({behavior:'smooth',block:'start'});
+  $('pnkExamHeader').classList.remove('hidden');
  }
  function addStepCard(root,name,ico,desc,action){const b=el('button','','test-category-card');b.type='button';b.innerHTML='<span></span><b></b><small></small>';b.querySelector('span').textContent=ico;b.querySelector('b').textContent=name;b.querySelector('small').textContent=desc;b.onclick=action;root.append(b);}
- function openSubjectChoices(exam){selectedTestExam=exam;selectedTestSubject='';$('testSubExamArea').classList.add('hidden');$('testCategoryGrid').classList.add('hidden');$('testSubjectArea').classList.add('hidden');$('testCatalogArea').classList.add('hidden');const head=$('pnkExamHeader');if(!head)return;head.innerHTML='';const top=document.createElement('div');top.className='pnk-exam-title-row';const back=document.createElement('button');back.type='button';back.className='test-back-link';back.textContent='← सभी Exams';back.onclick=()=>resetTestCategories();const title=document.createElement('div');title.className='pnk-exam-title';const h=document.createElement('h3');h.textContent=exam+' — Test Dashboard';const p=document.createElement('p');p.textContent='अपना टेस्ट प्रकार चुनें। नीचे केवल इसी परीक्षा की सामग्री दिखाई देगी।';title.append(h,p);top.append(back,title);head.append(top);const actions=document.createElement('div');actions.className='pnk-exam-actions';[['📝','Full Mock Test','पूरी परीक्षा का Mock Test',()=>{activeMockMode='full';$('testCatalogTitle').textContent=exam+' — Full Mock Tests';$('testCatalogArea').classList.remove('hidden');$('testSubjectArea').classList.add('hidden');renderMockTestCatalog(exam,'','full');head.classList.remove('hidden');$('testCatalogArea').scrollIntoView({behavior:'smooth',block:'nearest'});}],['📘','Subject-wise Mock Test','विषय चुनकर टेस्ट दें',()=>{activeMockMode='subject';$('testCatalogArea').classList.add('hidden');const root=$('testSubjectGrid');root.innerHTML='';(subjectMap[exam]||subjectMap['Other Exams']).forEach(subject=>addStepCard(root,subject,'📚','इस विषय के उपलब्ध टेस्ट देखें',()=>openSubjectTests(subject)));$('testSubjectTitle').textContent=exam+' — Subject-wise Mock Tests';$('testSubjectArea').classList.remove('hidden');$('testSubjectArea').scrollIntoView({behavior:'smooth',block:'nearest'});}],['📊','Test History / Result','अपना पिछला स्कोर और परिणाम देखें',()=>{if(!auth.currentUser){showPage('account');alert('Test History देखने के लिए Student Login करें।');return;}showPage('account');$('studentResults')?.scrollIntoView({behavior:'smooth',block:'start'});}]].forEach(([ico,label,desc,fn])=>{const b=document.createElement('button');b.type='button';b.className='pnk-exam-action';const i=document.createElement('span');i.textContent=ico;const box=document.createElement('span');const strong=document.createElement('b');strong.textContent=label;const small=document.createElement('small');small.textContent=desc;box.append(strong,small);const arrow=document.createElement('span');arrow.className='pnk-arrow';arrow.textContent='›';b.append(i,box,arrow);b.onclick=fn;actions.append(b);});head.append(actions);head.classList.remove('hidden');$('tests').scrollIntoView({behavior:'smooth',block:'start'});}
+ function openSubjectChoices(exam){
+  mountTestPanelsInHeader();selectedTestExam=exam;selectedTestSubject='';activeMockMode='';
+  const head=$('pnkExamHeader');if(!head)return;
+  ['testSubExamArea','testSubjectArea','testCatalogArea'].forEach(id=>$(id)?.classList.add('hidden'));
+  head.querySelectorAll('.pnk-exam-title-row,.pnk-exam-actions').forEach(node=>node.remove());
+  const top=document.createElement('div');top.className='pnk-exam-title-row';
+  const back=document.createElement('button');back.type='button';back.className='test-back-link';back.textContent='← सभी Exams';back.onclick=()=>resetTestCategories();
+  const title=document.createElement('div');title.className='pnk-exam-title';
+  const h=document.createElement('h3');h.textContent=exam+' — Test Dashboard';
+  const p=document.createElement('p');p.textContent='इस परीक्षा के सभी Mock Tests और Subjects यहीं खुलेंगे।';title.append(h,p);top.append(back,title);head.prepend(top);
+  const actions=document.createElement('div');actions.className='pnk-exam-actions';
+  const makeAction=(ico,label,desc,fn)=>{const b=document.createElement('button');b.type='button';b.className='pnk-exam-action';const i=document.createElement('span');i.textContent=ico;const box=document.createElement('span');const strong=document.createElement('b');strong.textContent=label;const small=document.createElement('small');small.textContent=desc;box.append(strong,small);const arrow=document.createElement('span');arrow.className='pnk-arrow';arrow.textContent='›';b.append(i,box,arrow);b.onclick=fn;actions.append(b)};
+  makeAction('📝','Full Mock Test','इस परीक्षा के सभी Full Mock Tests देखें',()=>{
+   activeMockMode='full';$('testSubjectArea').classList.add('hidden');$('testCatalogTitle').textContent=exam+' — Full Mock Tests';
+   $('testCatalogArea').classList.remove('hidden');renderMockTestCatalog(exam,'','full');
+  });
+  makeAction('📘','Subject-wise Mock Test','विषय चुनें और उसके उपलब्ध टेस्ट देखें',()=>{
+   activeMockMode='subject';$('testCatalogArea').classList.add('hidden');const root=$('testSubjectGrid');root.innerHTML='';
+   (subjectMap[exam]||subjectMap['Other Exams']).forEach(subject=>addStepCard(root,subject,'📚','इस विषय के उपलब्ध टेस्ट देखें',()=>openSubjectTests(subject)));
+   $('testSubjectTitle').textContent=exam+' — Subjects';$('testSubjectArea').classList.remove('hidden');
+  });
+  makeAction('📊','Test History / Result','अपने पिछले टेस्ट और परिणाम देखें',()=>{
+   if(!auth.currentUser){showPage('account');alert('Test History देखने के लिए Student Login करें।');return;}
+   showPage('account');$('studentResults')?.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  head.insertBefore(actions,head.querySelector('#testSubExamArea')||head.querySelector('#testSubjectArea')||head.querySelector('#testCatalogArea'));
+  head.classList.remove('hidden');$('testSubExamArea').classList.add('hidden');
+ }
+
  function backToExamChoices(){$('testSubjectArea').classList.add('hidden');$('testCatalogArea').classList.add('hidden');$('pnkExamHeader').classList.remove('hidden');}
  function backToSubjects(){$('testCatalogArea').classList.add('hidden');if(activeMockMode==='full'){$('testSubjectArea').classList.add('hidden');$('pnkExamHeader').classList.remove('hidden');}else{$('testSubjectArea').classList.remove('hidden');$('pnkExamHeader').classList.remove('hidden');}}
  function examAliases(exam){const groups={'Jharkhand Exams':['Jharkhand Exams','JPSC','JSSC','All Jharkhand Exams'],'SSC':['SSC','SSC CGL','SSC CHSL','SSC MTS','SSC GD'],'Railway':['Railway','Railway NTPC','Railway Group D','RRB NTPC','RRB Group D','ALP'],'Defence':['Defence','Defense','Agniveer','NDA','CDS','Other Defence Exams'],'Teaching':['Teaching','CTET','TET','B.Ed']};return groups[exam]||[exam];}
- function openSubjectTests(subject){selectedTestSubject=subject;$('testSubjectArea').classList.add('hidden');$('testCatalogTitle').textContent=selectedTestExam+' / '+subject+' — सभी उपलब्ध टेस्ट';$('testCatalogArea').classList.remove('hidden');$('pnkExamHeader').classList.remove('hidden');renderMockTestCatalog(selectedTestExam,subject,'subject');$('testCatalogArea').scrollIntoView({behavior:'smooth',block:'nearest'});}
+ function openSubjectTests(subject){selectedTestSubject=subject;$('testSubjectArea').classList.add('hidden');$('testCatalogTitle').textContent=selectedTestExam+' / '+subject+' — सभी उपलब्ध टेस्ट';$('testCatalogArea').classList.remove('hidden');$('pnkExamHeader').classList.remove('hidden');renderMockTestCatalog(selectedTestExam,subject,'subject');}
  function beginMockMode(mode){activeMockMode='';showPage('tests');resetTestCategories();$('mockModeGrid')?.classList.add('hidden');$('testCategoryGrid')?.classList.remove('hidden');$('testCategoryGrid')?.scrollIntoView({behavior:'smooth',block:'start'});}
  function showTestList(kind){showPage('tests');selectTestCategory(kind==='full'?'UPSC':kind==='premium'?'UPSC':kind==='login'?'SSC':'UPSC');}
  function pnkTestExamValue(t){return String(t.examCategory||t.exam||t.examName||t.targetExam||'').trim().toLowerCase();}
@@ -1820,5 +1859,8 @@ label[for="password"]{direction:ltr!important;text-align:left!important}
 .pnk-exam-header{margin:12px 0 15px;padding:15px;border:1px solid #d9b76f;border-radius:16px;background:linear-gradient(145deg,#fffaf0,#fff 65%);box-shadow:0 7px 22px #8d6a2012}.pnk-exam-title-row{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #eadbb9}.pnk-exam-title{min-width:0}.pnk-exam-title h3{margin:0;color:#173e68;font-size:19px}.pnk-exam-title p{margin:3px 0 0;color:#68778a;font-size:11px;line-height:1.5}.pnk-exam-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}.pnk-exam-action{display:flex;align-items:center;gap:9px;min-width:0;min-height:82px;padding:12px 10px;border:1px solid #e4d1a6;border-radius:12px;background:#fff;text-align:left;color:#173e68;cursor:pointer}.pnk-exam-action>span:first-child{font-size:23px;flex:0 0 auto}.pnk-exam-action b,.pnk-exam-action small{display:block}.pnk-exam-action b{font-size:12px;line-height:1.35}.pnk-exam-action small{font-size:10px;line-height:1.4;color:#68778a;margin-top:3px}.pnk-exam-action .pnk-arrow{margin-left:auto;font-size:22px;color:#b98227}.pnk-exam-action:hover{border-color:#c38e32;background:#fffaf0}.pnk-exam-header~#testSubjectArea,.pnk-exam-header~#testCatalogArea{margin-top:10px}.pnk-exam-header.hidden{display:none!important}@media(max-width:760px){.pnk-exam-header{padding:12px;margin:9px 0 12px}.pnk-exam-title-row{align-items:flex-start}.pnk-exam-title h3{font-size:16px}.pnk-exam-actions{grid-template-columns:1fr;gap:8px}.pnk-exam-action{min-height:65px;padding:10px 12px}.pnk-exam-action b{font-size:13px}.pnk-exam-action small{font-size:11px}}
 </style>
 
+<style id="pnk-single-exam-header-layout">
+#pnkExamHeader{display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}#pnkExamHeader #testSubExamArea,#pnkExamHeader #testSubjectArea,#pnkExamHeader #testCatalogArea{width:100%;margin:0!important;padding-top:10px;border-top:1px solid #eadbb9}#pnkExamHeader .test-category-grid,#pnkExamHeader .subject-grid,#pnkExamHeader .test-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pnkExamHeader .test-step-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#pnkExamHeader .test-step-heading h3{margin:0;font-size:16px;color:#173e68}@media(max-width:520px){#pnkExamHeader .pnk-exam-actions{grid-template-columns:1fr!important}#pnkExamHeader .test-category-grid,#pnkExamHeader .subject-grid,#pnkExamHeader .test-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </body>
 </html>
