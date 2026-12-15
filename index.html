@@ -690,13 +690,23 @@ const builtinFreeTests=[
   const freeSnap=await getDocs(query(collection(db,'freeTests'),where('active','==',true)));
   const freeOnline=freeSnap.docs.map(d=>({id:d.id,...d.data(),access:'free'}));
   let loginOnline=[];
-  if(auth.currentUser){const loginSnap=await getDocs(query(collection(db,'loginTests'),where('active','==',true)));loginOnline=loginSnap.docs.map(d=>({id:d.id,...d.data(),access:'login'}));}
-  const catalogSnap=await getDocs(query(collection(db,'premiumTestCatalog'),where('active','==',true)));
-  const premiumCards=catalogSnap.docs.map(d=>({id:d.id,...d.data(),access:'premium',questions:[]}));
+  // Login-only test documents are readable only after email verification.
+  // Do not let a denied loginTests query hide public Free/Premium catalog cards.
+  if(auth.currentUser?.emailVerified===true){
+   try{
+    const loginSnap=await getDocs(query(collection(db,'loginTests'),where('active','==',true)));
+    loginOnline=loginSnap.docs.map(d=>({id:d.id,...d.data(),access:'login'}));
+   }catch(loginError){console.warn('Login-only tests unavailable; public tests remain visible',loginError);}
+  }
+  let premiumCards=[];
+  try{
+   const catalogSnap=await getDocs(query(collection(db,'premiumTestCatalog'),where('active','==',true)));
+   premiumCards=catalogSnap.docs.map(d=>({id:d.id,...d.data(),access:'premium',questions:[]}));
+  }catch(catalogError){console.warn('Premium test catalog unavailable',catalogError);}
   const ids=new Set([...freeOnline,...loginOnline].map(t=>t.id));
   cachedTests=[...builtinFreeTests.filter(t=>!ids.has(t.id)),...freeOnline,...loginOnline,...premiumCards];
   resetTestCategories();renderDashboardFreeTests();pnkTryResumeSavedTest();
- }catch(e){console.warn('Tests unavailable; showing built-in free tests',e);cachedTests=[...builtinFreeTests];resetTestCategories();renderDashboardFreeTests();pnkTryResumeSavedTest();}
+ }catch(e){console.warn('Public tests unavailable; showing built-in free tests',e);cachedTests=[...builtinFreeTests];resetTestCategories();renderDashboardFreeTests();pnkTryResumeSavedTest();}
 }
  let pnkResumeStarted=false;
  function pnkTryResumeSavedTest(){if(pnkResumeStarted)return;let id='',owner='';try{id=localStorage.getItem('pnk_resume_test_id')||'';owner=localStorage.getItem('pnk_resume_owner_uid')||'';}catch(e){}const currentOwner=auth.currentUser?auth.currentUser.uid:'guest';if(owner&&owner!==currentOwner)return;if(!id)return;const saved=(cachedTests||[]).find(t=>String(t.id)===String(id)&&Array.isArray(t.questions)&&t.questions.length&&(t.access||'free')!=='premium');if(!saved)return;pnkResumeStarted=true;showPage('tests');startTest(saved);}
@@ -790,6 +800,7 @@ const builtinFreeTests=[
   const actions=$('questionActions');actions.innerHTML='';const reviewRow=el('div','','question-review-row');const review=el('button',markedForReview.has(activeQuestionIndex)?'★ Review हटाएँ':'☆ Mark for Review','btn btn-review');review.type='button';review.onclick=()=>{if(markedForReview.has(activeQuestionIndex))markedForReview.delete(activeQuestionIndex);else markedForReview.add(activeQuestionIndex);saveLocalAttempt();renderCurrentQuestion();renderQuestionPalette();};reviewRow.append(review);const navRow=el('div','','question-nav-row');const prev=el('button','← Previous','btn btn-soft');prev.type='button';prev.disabled=activeQuestionIndex===0;prev.onclick=()=>navigateQuestion(activeQuestionIndex-1);const next=el('button',activeQuestionIndex===qs.length-1?'अंतिम प्रश्न':'Next →','btn btn-blue');next.type='button';next.disabled=activeQuestionIndex===qs.length-1;next.onclick=()=>navigateQuestion(activeQuestionIndex+1);navRow.append(prev,review,next);actions.append(navRow);const progress=$('testProgress');if(progress)progress.textContent=Object.keys(activeAnswers).length+' / '+qs.length+' उत्तर दिए';renderQuestionPalette();}
  async function startTest(t){
   if((t.access||'free')==='login'&&!auth.currentUser){setMode('student');showPage('account');return;}
+  if((t.access||'free')==='login'&&auth.currentUser?.emailVerified!==true){alert('इस टेस्ट को शुरू करने से पहले अपना Email Verify करें।');return;}
   if((t.access||'free')==='premium'){alert('Premium Access Verification आवश्यक है।');return;}
   if(!Array.isArray(t.questions)||!t.questions.length){alert('इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।');return;}
   stopTestTimer();examDisplayLanguage='hi';const oldTimer=$('globalTestTimer');if(oldTimer)document.body.append(oldTimer);submittingTest=false;activeTest=t;try{localStorage.setItem('pnk_resume_test_id',String(t.id));localStorage.setItem('pnk_resume_owner_uid',auth.currentUser?auth.currentUser.uid:'guest');}catch(e){}const minutes=Math.max(0,Math.min(600,Number(t.durationMinutes??30)));const ownerKey=auth.currentUser?auth.currentUser.uid:'guest';const deadlineKey='pnk_deadline_'+ownerKey+'_'+t.id;const activeKey='pnk_active_attempt_'+ownerKey+'_'+t.id;const previousAttemptId=localStorage.getItem(activeKey);activeAttemptId=previousAttemptId||(globalThis.crypto?.randomUUID?.()||('a'+Date.now()+Math.random().toString(16).slice(2)));let restoredState=null;try{restoredState=previousAttemptId?JSON.parse(localStorage.getItem('pnk_attempt_'+t.id+'_'+activeAttemptId)||'null'):null;}catch(e){}activeAnswers=restoredState?.answers||{};activeQuestionIndex=Math.min(Math.max(0,Number(restoredState?.current||0)),t.questions.length-1);questionTimes=Array.isArray(restoredState?.times)&&restoredState.times.length===t.questions.length?restoredState.times:Array(t.questions.length).fill(0);markedForReview=new Set(restoredState?.marked||[]);let savedDeadline=minutes>0?(Number(localStorage.getItem(deadlineKey))||Date.now()+minutes*60000):0;localStorage.setItem(activeKey,activeAttemptId);
