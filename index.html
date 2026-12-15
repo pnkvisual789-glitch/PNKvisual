@@ -228,7 +228,7 @@ body.study-focus .wrap{max-width:1500px;padding-top:10px}
 <div id="pdfModal" style="display:none;position:fixed;inset:0;background:#07182ddd;z-index:2000;padding:14px;overflow:auto"><div class="panel" style="max-width:850px;margin:20px auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="pdfModalTitle">PDF Preview</h2><button class="btn btn-soft" onclick="closePdfPreview()">Close ✕</button></div><div id="pdfPages" class="pdf-preview">PDF लोड हो रहा है...</div></div></div>
 <main class="wrap">
 <section id="home" class="page active">
- <div class="hero premium-hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> PNK VISUAL ACADEMY</div><h1>Learn. <span>Practice.</span><br>Succeed.</h1><p>आपकी प्रतियोगी परीक्षा की तैयारी — एक ही जगह।</p><div class="test-actions hero-primary-action"><button class="btn btn-gold" onclick="showPage('tests')">✦ START YOUR EXAM</button><div id="homeFreeTestLinks" class="home-free-test-links" aria-label="Direct Free Tests"></div></div><div id="homeOfferBanner" class="home-offer-banner hidden" aria-live="polite"></div></div><div class="hero-visual"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-main-icon">🎓</div></div></div>
+ <div class="hero premium-hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> PNK VISUAL ACADEMY</div><h1>Learn. <span>Practice.</span><br>Succeed.</h1><p>आपकी प्रतियोगी परीक्षा की तैयारी — एक ही जगह।</p><div class="test-actions hero-primary-action"><button class="btn btn-gold" onclick="showPage('tests')">✦ START YOUR EXAM</button><div id="homeFreeTestLinks" class="home-free-test-links" aria-label="Direct Free Tests"></div></div><div id="homeOfferBanner" class="home-offer-banner hidden" aria-live="polite"></div></div><div class="hero-visual" aria-label="PNK Visual Academy logo"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="pnk-hero-logo"><span class="pnk-logo-symbol">◇</span><strong>PNK</strong><small>VISUAL ACADEMY</small><i>LEARN • PRACTICE • SUCCEED</i></div></div></div>
  <div class="home-mock-hub" aria-label="Mock Test options">
   <button class="home-hub-card" type="button" id="homeSubjectMock"><span class="hub-icon">📘</span><b>Subject-wise Mock Test</b><small>Free और Paid Subject Tests</small></button>
   <button class="home-hub-card" type="button" id="homeFullMock"><span class="hub-icon">📝</span><b>Full Mock Test</b><small>Exam-wise Full Mock Tests</small></button>
@@ -242,9 +242,19 @@ body.study-focus .wrap{max-width:1500px;padding-top:10px}
   <div class="student-welcome-line"><h3 id="homeStudentName">नमस्ते, Student</h3><span>आपका अध्ययन डैशबोर्ड</span></div>
 
   <section class="dashboard-block free-test-block">
-    <div class="dashboard-block-head"><div><span class="dashboard-kicker">START PRACTISING</span><h3>📝 Free Tests</h3><p>अपनी परीक्षा चुनें; उसी के उपलब्ध टेस्ट नीचे दिखाई देंगे।</p></div><button class="dashboard-text-link" onclick="showPage('tests')">सभी टेस्ट देखें →</button></div>
+    <div class="dashboard-block-head"><div><span class="dashboard-kicker">START PRACTISING</span><h3>📝 All Available Tests</h3><p>परीक्षा या विषय चुनें; उपलब्ध टेस्ट नीचे Grid में दिखाई देंगे।</p></div><button class="dashboard-text-link" onclick="showPage('tests')">सभी टेस्ट देखें →</button></div>
     <label class="student-exam-picker-label" for="studentExamPicker">अपनी परीक्षा चुनें / Select Exam</label>
     <select id="studentExamPicker" class="student-exam-picker"><option value="All Exams">All Exams / सभी परीक्षाएँ</option><option value="UPSC">UPSC</option><option value="Jharkhand Exams">Jharkhand Exams</option><option value="SSC">SSC</option><option value="Railway">Railway</option><option value="Defence">Defence</option><option value="Teaching">Teaching</option><option value="Other Exams">Other Exams</option></select>
+    <div class="student-test-category-grid" id="studentTestCategoryGrid" aria-label="Test categories">
+      <button type="button" data-exam="UPSC" onclick="window.pnkChooseDashboardExam('UPSC')"><span>🏛️</span><b>UPSC</b><small>Full & Subject Tests</small></button>
+      <button type="button" data-exam="Jharkhand Exams" onclick="window.pnkChooseDashboardExam('Jharkhand Exams')"><span>🌿</span><b>Jharkhand</b><small>JPSC • JSSC • GK</small></button>
+      <button type="button" data-exam="SSC" onclick="window.pnkChooseDashboardExam('SSC')"><span>📘</span><b>SSC</b><small>CGL • CHSL • MTS</small></button>
+      <button type="button" data-exam="Railway" onclick="window.pnkChooseDashboardExam('Railway')"><span>🚆</span><b>Railway</b><small>NTPC • Group D</small></button>
+      <button type="button" data-exam="Defence" onclick="window.pnkChooseDashboardExam('Defence')"><span>🛡️</span><b>Defence</b><small>Defence Exams</small></button>
+      <button type="button" data-exam="Teaching" onclick="window.pnkChooseDashboardExam('Teaching')"><span>🎓</span><b>Teaching</b><small>TET • CTET</small></button>
+      <button type="button" data-exam="Other Exams" onclick="window.pnkChooseDashboardExam('Other Exams')"><span>📚</span><b>Other Exams</b><small>More Categories</small></button>
+      <button type="button" data-exam="All Exams" onclick="window.pnkChooseDashboardExam('All Exams')"><span>▦</span><b>All Tests</b><small>Show everything</small></button>
+    </div>
     <div id="dashboardFreeTests" class="dashboard-test-grid"><div class="dashboard-empty">Free Tests लोड हो रहे हैं...</div></div>
   </section>
 
@@ -737,9 +747,9 @@ const builtinFreeTests=[
   }catch(e){console.error('Paid access verification failed',e);alert(e.message||'Paid Access verify नहीं हो पाया।');}
  }
  function renderDashboardFreeTests(){
-  const freeTests=(cachedTests||[]).filter(t=>t.active!==false&&(t.access||'free')==='free'&&Array.isArray(t.questions)&&t.questions.length);
-  const root=$('dashboardFreeTests');if(root){root.innerHTML='';if(!freeTests.length){root.append(el('div','अभी Free Test उपलब्ध नहीं है। नए टेस्ट Admin द्वारा प्रकाशित होने पर यहाँ दिखेंगे।','dashboard-empty'));}else freeTests.slice(0,4).forEach(t=>{const card=el('div','','dashboard-test-card');card.dataset.exam=[t.examCategory,t.exam,t.examName,t.targetExam,t.subject].filter(Boolean).join(' ');card.append(el('span','FREE TEST','dashboard-free-badge'),el('h4',t.title||'Practice Test'),el('p',(t.questions||[]).length+' प्रश्न • '+(Number(t.durationMinutes??30)>0?Number(t.durationMinutes??30)+' मिनट':'बिना टाइमर')));const b=el('button','टेस्ट शुरू करें →','btn btn-blue');b.type='button';b.onclick=()=>startTest(t);card.append(b);root.append(card);});}
-  const quick=$('homeFreeTestLinks');if(quick){quick.innerHTML='';freeTests.slice(0,2).forEach((t,i)=>{const b=el('button',(i===0?'🟢 ':'⚡ ')+(t.title||'Free Test'),'home-free-test-link');b.type='button';b.title='बिना Login Free Test शुरू करें';b.onclick=()=>startTest(t);quick.append(b);});if(!freeTests.length)quick.append(el('span','Free Tests जल्द उपलब्ध होंगे','home-free-test-empty'));}
+  const published=(cachedTests||[]).filter(t=>t.active!==false&&Array.isArray(t.questions)&&t.questions.length);
+  const root=$('dashboardFreeTests');if(root){root.innerHTML='';if(!published.length){root.append(el('div','अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है। Admin द्वारा टेस्ट प्रकाशित होने पर यहाँ दिखाई देगा।','dashboard-empty'));}else published.forEach(t=>{const access=t.access||'free',card=el('div','','dashboard-test-card');card.dataset.exam=[t.examCategory,t.exam,t.examName,t.targetExam,t.subject].filter(Boolean).join(' ');const badge=access==='premium'?'PREMIUM':access==='login'?'LOGIN REQUIRED':'FREE TEST';card.append(el('span',badge,access==='free'?'dashboard-free-badge':'dashboard-access-badge'),el('h4',t.title||'Practice Test'),el('p',(t.questions||[]).length+' प्रश्न • '+(Number(t.durationMinutes??30)>0?Number(t.durationMinutes??30)+' मिनट':'बिना टाइमर')));const b=el('button',access==='premium'?'🔒 Premium Access':access==='login'?'Login करके शुरू करें →':'टेस्ट शुरू करें →','btn '+(access==='free'?'btn-blue':'btn-soft'));b.type='button';b.onclick=()=>startTest(t);card.append(b);root.append(card);});}
+  const quick=$('homeFreeTestLinks');if(quick){quick.innerHTML='';const free=published.filter(t=>(t.access||'free')==='free');free.slice(0,2).forEach((t,i)=>{const b=el('button',(i===0?'🟢 ':'⚡ ')+(t.title||'Free Test'),'home-free-test-link');b.type='button';b.title='Free Test शुरू करें';b.onclick=()=>startTest(t);quick.append(b);});if(!free.length)quick.append(el('span','Free Tests जल्द उपलब्ध होंगे','home-free-test-empty'));}
  }
 
  function testSectionNames(){const names=[];(activeTest?.questions||[]).forEach(q=>{const n=String(q.section||q.subject||'सामान्य').trim();if(n&&!names.includes(n))names.push(n);});return names;}
@@ -1599,6 +1609,51 @@ document.addEventListener('DOMContentLoaded',()=>{
   const id=(location.hash||'').replace(/^#/,'');
   if(!id||!allowed.includes(id)){history.replaceState(null,'',location.pathname+location.search+'#home');showPage('home');}
 });
+</script>
+
+
+<style id="pnk-final-polish">
+/* Premium hero logo and compact right-side brand mark */
+.hero{position:relative}.hero-content{position:relative;z-index:2}.hero-visual{position:relative;z-index:1;display:grid;place-items:center;min-height:210px}.pnk-hero-logo{width:min(220px,100%);aspect-ratio:1/1;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(145deg,#fff8e7,#f5c45d 55%,#e8a936);border:5px solid #fff7df;box-shadow:0 18px 45px #061b3b55,inset 0 0 0 2px #9d6b1d;color:#12365f;transform:rotate(2deg)}.pnk-logo-symbol{font-size:38px;line-height:1;font-weight:900}.pnk-hero-logo strong{font-size:38px;line-height:1;letter-spacing:2px}.pnk-hero-logo small{font-size:10px;font-weight:900;letter-spacing:2px}.pnk-hero-logo i{font-size:7px;font-style:normal;font-weight:900;letter-spacing:1px;margin-top:7px}
+/* Clear selected and unselected bottom navigation states */
+.bottom-nav{background:#f1f5fb!important;border-top:1px solid #cbd7e7!important;gap:5px!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important}.bottom-nav a{background:#e3eaf4!important;border:1px solid #d0dbea!important;border-radius:12px!important;color:#52647b!important;opacity:1!important;min-height:58px;justify-content:center;transition:background .18s,color .18s,transform .18s}.bottom-nav a span{opacity:1!important;color:inherit!important}.bottom-nav a.active{background:#123d70!important;border:1px solid #0b2d55!important;color:#fff!important;box-shadow:0 5px 13px #123d7040!important;transform:translateY(-2px)}.bottom-nav a.active span{color:#fff!important}.bottom-nav a:focus-visible{outline:3px solid #f4bd55;outline-offset:2px}
+/* Student dashboard test category grid */
+.student-test-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.student-test-category-grid button{min-width:0;min-height:94px;border:1px solid #dce6f2;border-radius:13px;background:linear-gradient(145deg,#fff,#f4f8ff);padding:10px 7px;text-align:center;color:#173e68;cursor:pointer}.student-test-category-grid button span{display:block;font-size:22px}.student-test-category-grid button b{display:block;font-size:12px;margin:3px 0}.student-test-category-grid button small{display:block;color:#6b7c91;font-size:9px;line-height:1.3}.student-test-category-grid button:active,.student-test-category-grid button.active{background:#123d70;color:#fff}.student-test-category-grid button.active small{color:#e4efff}.dashboard-access-badge{display:inline-block;background:#fff2d7;color:#865700;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:900}
+/* Exam runner: single top row, clean question controls and full-screen grid */
+body.test-active{overflow-x:hidden}body.test-active .test-zone-heading,body.test-active .mock-mode-grid,body.test-active #testCategoryGrid,body.test-active #testSubExamArea,body.test-active #testSubjectArea,body.test-active #testCatalogArea,body.test-active .lock-panel,body.test-active #testSections{display:none!important}.exam-topbar{display:grid!important;grid-template-columns:minmax(86px,1fr) minmax(112px,1.25fr) minmax(58px,.7fr) minmax(72px,.8fr)!important;align-items:center;gap:8px!important;padding:9px!important;position:sticky;top:0;z-index:1200;background:#fff;border:1px solid #dce5f0;border-radius:14px;box-shadow:0 5px 18px #102f5512}.exam-timer-slot{min-width:0}.exam-timer-slot #globalTestTimer{display:block!important;position:static!important;min-width:0!important;width:100%;text-align:center;border-radius:10px!important;padding:10px 5px!important;font-size:14px!important;white-space:nowrap}.exam-language-row{display:flex!important;gap:4px!important;width:100%}.exam-language-btn{flex:1;min-width:0;padding:9px 3px!important;font-size:12px!important;border-radius:9px!important}.exam-topbar .btn{min-width:0;padding:10px 5px!important;font-size:12px!important;white-space:nowrap;border-radius:9px!important}.exam-topbar .exam-grid-toggle{background:#e9f2ff;color:#174f91;border:1px solid #c9dcf5}.exam-topbar .exam-submit-top{background:#b83232;color:#fff}.exam-layout{display:block!important}.exam-main{width:100%;min-width:0}.question-actions{margin-top:16px}.question-nav-row{display:grid!important;grid-template-columns:1fr 1.35fr 1fr!important;align-items:stretch;gap:9px!important}.question-nav-row .btn{min-height:48px;padding:10px 7px!important;font-size:clamp(11px,2.7vw,14px)!important;white-space:normal!important}.question-nav-row .btn-review{background:#fff2d6!important;color:#78500b!important;border:1px solid #e9c56f!important}.question-nav-row .btn-soft{background:#e9f1fb!important;color:#1d4f85!important}.question-nav-row .btn-blue{background:#1768b2!important;color:#fff!important}.question-nav-row button:disabled{opacity:.42}.exam-side#questionGridPanel{display:none}.exam-side#questionGridPanel.open{display:block!important;position:fixed!important;inset:0!important;z-index:4000!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;background:#f6f9fd!important;padding:22px 16px calc(24px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;box-shadow:none!important}.exam-side#questionGridPanel.open .question-palette{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}.exam-side#questionGridPanel.open .question-number{min-height:48px!important;font-size:15px!important;border-radius:11px!important}.exam-progress{margin:12px 0!important}.exam-result{padding-top:10px}.exam-report-card{position:relative}.solution-mode .exam-report-card{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr) 112px!important;gap:8px!important;padding:24px 18px!important}.hero-visual{min-height:125px}.pnk-hero-logo{width:106px;border-radius:19px;border-width:3px}.pnk-logo-symbol{font-size:23px}.pnk-hero-logo strong{font-size:25px}.pnk-hero-logo small{font-size:7px;letter-spacing:1px}.pnk-hero-logo i{font-size:5px;letter-spacing:.4px;margin-top:4px}.student-test-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-topbar{grid-template-columns:minmax(70px,1fr) minmax(104px,1.2fr) minmax(50px,.68fr) minmax(62px,.78fr)!important;gap:5px!important;padding:7px!important}.exam-timer-slot #globalTestTimer{font-size:12px!important;padding:10px 2px!important}.exam-topbar .btn{font-size:11px!important;padding:10px 3px!important}.exam-language-btn{font-size:11px!important;padding:9px 2px!important}.exam-side#questionGridPanel.open .question-palette{grid-template-columns:repeat(5,minmax(0,1fr))!important}.question-nav-row{gap:6px!important}.question-nav-row .btn{min-height:46px}}
+@media(max-width:370px){.hero{grid-template-columns:minmax(0,1fr) 88px!important;padding:20px 14px!important}.pnk-hero-logo{width:84px}.exam-topbar{grid-template-columns:minmax(62px,1fr) minmax(90px,1.2fr) minmax(44px,.65fr) minmax(56px,.75fr)!important}.exam-topbar .btn{font-size:10px!important}}
+</style>
+<script id="pnk-final-behavior">
+(function(){
+  // Dashboard category cards filter the dashboard list without changing the site's GitHub URL/path.
+  window.pnkChooseDashboardExam=function(exam){
+    const picker=document.getElementById('studentExamPicker');
+    if(picker){picker.value=exam;picker.dispatchEvent(new Event('change',{bubbles:true}));}
+    document.querySelectorAll('#studentTestCategoryGrid button').forEach(b=>b.classList.toggle('active',b.dataset.exam===exam));
+    document.getElementById('dashboardFreeTests')?.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  // Full-screen grid close control; the palette remains usable on every screen size.
+  document.addEventListener('click',function(e){
+    const panel=document.getElementById('questionGridPanel');
+    if(!panel||!panel.classList.contains('open'))return;
+    const r=panel.getBoundingClientRect();
+    if(e.target===panel || (e.clientY<70 && e.clientX>Math.max(0,innerWidth-180))){
+      panel.classList.remove('open');document.querySelector('.btn-grid-toggle')?.setAttribute('aria-expanded','false');
+    }
+  });
+  // Add an explicit close control to the full-screen question grid.
+  const observer=new MutationObserver(()=>{
+    const panel=document.getElementById('questionGridPanel');
+    if(!panel||!panel.classList.contains('open')||panel.querySelector('.pnk-grid-close'))return;
+    const close=document.createElement('button');close.type='button';close.className='pnk-grid-close';close.textContent='✕ Close Grid';
+    close.style.cssText='position:sticky;top:0;z-index:5;display:block;margin:0 0 14px auto;padding:11px 16px;border:0;border-radius:10px;background:#123d70;color:#fff;font-weight:800';
+    close.addEventListener('click',()=>{panel.classList.remove('open');document.querySelector('.btn-grid-toggle')?.setAttribute('aria-expanded','false');});panel.prepend(close);
+  });
+  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  // Use the selected page's state for accessible navigation styling.
+  document.addEventListener('click',e=>{const a=e.target.closest('.bottom-nav a[data-page]');if(!a)return;document.querySelectorAll('.bottom-nav a[data-page]').forEach(x=>x.classList.toggle('active',x===a));});
+})();
 </script>
 
 </body>
