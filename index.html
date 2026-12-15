@@ -199,6 +199,19 @@ body.study-focus .wrap{max-width:1500px;padding-top:10px}
 .exam-top-controls .exam-submit-top,.exam-top-controls .btn-grid-toggle{min-width:82px}
 @media(max-width:760px){.exam-top-controls{flex-direction:column!important;min-width:78px;width:82px!important}.exam-student-id{font-size:9px}}
 </style>
+
+<style id="pnk-exam-category-visibility-fix">
+/* Selected exam view: hide all category choices and generic intro/mode cards. */
+#testCategoryGrid.hidden,
+#mockModeGrid.hidden,
+.test-zone-heading.hidden,
+#pnkExamHeader.hidden,
+#testSubExamArea.hidden,
+#testSubjectArea.hidden,
+#testCatalogArea.hidden { display: none !important; }
+#testCategoryGrid:not(.hidden) { display: grid !important; }
+</style>
+
 </head>
 <body>
 <header>
@@ -718,8 +731,8 @@ const builtinFreeTests=[
   const head=$('pnkExamHeader');if(head){head.innerHTML='';head.dataset.panelsMounted='';head.classList.add('hidden')}
  }
  function hideTestSteps(){['pnkExamHeader','testSubExamArea','testSubjectArea','testCatalogArea'].forEach(id=>$(id)?.classList.add('hidden'));}
- function resetTestCategories(){selectedTestCategory='';selectedTestExam='';selectedTestSubject='';activeMockMode='';restoreTestPanelsToFlow();$('testCategoryGrid')?.classList.remove('hidden');hideTestSteps();document.querySelectorAll('.test-category-card').forEach(b=>b.classList.remove('active'));$('mockModeGrid')?.classList.remove('hidden');}
- function selectTestCategory(category){mountTestPanelsInHeader();selectedTestCategory=category;selectedTestExam='';selectedTestSubject='';activeMockMode='';$('testCategoryGrid')?.classList.add('hidden');hideTestSteps();document.querySelectorAll('#testCategoryGrid .test-category-card').forEach(b=>b.classList.toggle('active',b.dataset.category===category));
+ function resetTestCategories(){selectedTestCategory='';selectedTestExam='';selectedTestSubject='';activeMockMode='';restoreTestPanelsToFlow();$('testCategoryGrid')?.classList.remove('hidden');$('mockModeGrid')?.classList.remove('hidden');document.querySelector('.test-zone-heading')?.classList.remove('hidden');hideTestSteps();document.querySelectorAll('.test-category-card').forEach(b=>b.classList.remove('active'));}
+ function selectTestCategory(category){mountTestPanelsInHeader();selectedTestCategory=category;selectedTestExam='';selectedTestSubject='';activeMockMode='';$('testCategoryGrid')?.classList.add('hidden');$('mockModeGrid')?.classList.add('hidden');document.querySelector('.test-zone-heading')?.classList.add('hidden');hideTestSteps();document.querySelectorAll('#testCategoryGrid .test-category-card').forEach(b=>b.classList.toggle('active',b.dataset.category===category));
   if(category==='Jharkhand Exams'){
    $('testSubExamTitle').textContent='Jharkhand की परीक्षा चुनें';const root=$('testSubExamGrid');root.innerHTML='';[['JPSC','🏛️','Jharkhand Public Service Commission'],['JSSC','📋','Jharkhand Staff Selection Commission'],['All Jharkhand Exams','🌿','झारखंड की अन्य सभी परीक्षाएँ']].forEach(([name,ico,desc])=>addStepCard(root,name,ico,desc,()=>openSubjectChoices(name)));$('testSubExamArea').classList.remove('hidden');
   }else if(category==='Defence'){
