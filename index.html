@@ -864,12 +864,58 @@ const builtinFreeTests=[
   const marking=el('p','','muted');
   const solutionToggle=el('button','','btn btn-blue');solutionToggle.type='button';solutionToggle.classList.add('solution-toggle');
   const solutions=el('section','','solution-review hidden solution-only');const solutionBack=el('button','← Back to Result','btn btn-soft solution-back-top');solutionBack.type='button';solutionBack.onclick=()=>{solutions.classList.add('hidden');report.classList.remove('hidden');result.classList.remove('solution-mode');applyPostTestLanguage();report.scrollIntoView({behavior:'smooth',block:'start'});};const solutionsHeading=el('h3','');
-  qs.forEach((q,i)=>{const chosen=activeAnswers[i],ok=chosen!==undefined&&Number(chosen)===Number(q.correctIndex),correctIndex=Number(q.correctIndex),pair=optionTextPair(q,correctIndex);const correctTextHi=pair.hi||pair.en,correctTextEn=pair.en||pair.hi;const expHi=q.explanationHi||q.explanation_hi||q.explanation||q.explanationEn||q.explanation_en||'';const expEn=q.explanationEn||q.explanation_en||q.explanation||q.explanationHi||q.explanation_hi||'';const row=el('article','','solution-item');const question=el('div','','solution-question');const qHi=q.questionHi||q.question_hi||q.question||q.questionEn||q.question_en||'';const qEn=q.questionEn||q.question_en||q.question||q.questionHi||q.question_hi||'';question.dataset.hi='प्रश्न '+(i+1)+': '+qHi;question.dataset.en='Question '+(i+1)+': '+qEn;question.textContent=examDisplayLanguage==='en'?question.dataset.en:question.dataset.hi;const status=el('div','','solution-status '+(ok?'is-correct':chosen===undefined?'is-blank':'is-wrong'));status.dataset.en='Question '+(i+1)+' • '+(chosen===undefined?'Not Attempted':ok?'Correct':'Incorrect');status.dataset.hi='प्रश्न '+(i+1)+' • '+(chosen===undefined?'प्रयास नहीं किया':ok?'सही':'गलत');const answer=el('p','','solution-answer');answer.dataset.en='Correct Answer: '+String.fromCharCode(65+correctIndex)+'. '+correctTextEn;answer.dataset.hi='सही उत्तर: '+String.fromCharCode(65+correctIndex)+'. '+correctTextHi;const exp=el('p','','solution-explanation');exp.dataset.en=expEn;exp.dataset.hi=expHi;const optionsHi=q.optionsHi||q.options_hi||q.options||[];const optionsEn=q.optionsEn||q.options_en||q.options||[];const optionList=el('div','','solution-options');const chosenText=chosen===undefined?'—':String.fromCharCode(65+Number(chosen))+'. '+((examDisplayLanguage==='en'?(optionsEn[Number(chosen)]||optionsHi[Number(chosen)]):(optionsHi[Number(chosen)]||optionsEn[Number(chosen)]))||'');optionList.textContent=(examDisplayLanguage==='en'?'Your Answer: ':'आपका उत्तर: ')+chosenText;row.append(question,status,optionList,answer);if(expHi||expEn)row.append(exp);solutions.append(row);});
+  qs.forEach((q,i)=>{
+    const chosen=activeAnswers[i],correctIndex=Number(q.correctIndex),ok=chosen!==undefined&&Number(chosen)===correctIndex;
+    const correctPair=optionTextPair(q,correctIndex);
+    const expHi=q.explanationHi||q.explanation_hi||q.explanation||q.explanationEn||q.explanation_en||'';
+    const expEn=q.explanationEn||q.explanation_en||q.explanation||q.explanationHi||q.explanation_hi||'';
+    const row=el('article','','solution-item');
+    row.id='solution-question-'+i;
+    const question=el('div','','solution-question');
+    const qHi=q.questionHi||q.question_hi||q.question||q.questionEn||q.question_en||'';
+    const qEn=q.questionEn||q.question_en||q.question||q.questionHi||q.question_hi||'';
+    question.dataset.hi='प्रश्न '+(i+1)+': '+qHi;
+    question.dataset.en='Question '+(i+1)+': '+qEn;
+    question.textContent=examDisplayLanguage==='en'?question.dataset.en:question.dataset.hi;
+    const status=el('div','','solution-status '+(ok?'is-correct':chosen===undefined?'is-blank':'is-wrong'));
+    status.dataset.en='Question '+(i+1)+' • '+(chosen===undefined?'Not Attempted':ok?'Correct':'Incorrect');
+    status.dataset.hi='प्रश्न '+(i+1)+' • '+(chosen===undefined?'प्रयास नहीं किया':ok?'सही':'गलत');
+    const optionList=el('div','','solution-options-list');
+    for(let j=0;j<4;j++){
+      const op=optionTextPair(q,j),line=el('div','','solution-option-line');
+      const marker=String.fromCharCode(65+j)+'. ';
+      const chosenThis=chosen!==undefined&&Number(chosen)===j,correctThis=j===correctIndex;
+      line.classList.toggle('is-selected',chosenThis);
+      line.classList.toggle('is-correct-option',correctThis);
+      const label=el('span','','solution-option-label');
+      label.dataset.hi=marker+(op.hi||op.en||'');
+      label.dataset.en=marker+(op.en||op.hi||'');
+      label.textContent=examDisplayLanguage==='en'?label.dataset.en:label.dataset.hi;
+      const tag=el('small','','solution-option-tag');
+      tag.dataset.hi=correctThis?'✓ सही उत्तर':chosenThis?'← आपका चुना हुआ':'';
+      tag.dataset.en=correctThis?'✓ Correct Answer':chosenThis?'← Your Answer':'';
+      tag.textContent=examDisplayLanguage==='en'?tag.dataset.en:tag.dataset.hi;
+      line.append(label,tag);optionList.append(line);
+    }
+    const answer=el('p','','solution-answer');
+    answer.dataset.en='Correct Answer: '+String.fromCharCode(65+correctIndex)+'. '+(correctPair.en||correctPair.hi);
+    answer.dataset.hi='सही उत्तर: '+String.fromCharCode(65+correctIndex)+'. '+(correctPair.hi||correctPair.en);
+    const yourAnswer=el('p','','solution-your-answer');
+    const chosenPair=chosen===undefined?null:optionTextPair(q,Number(chosen));
+    yourAnswer.dataset.en='Your Answer: '+(chosen===undefined?'Not attempted':String.fromCharCode(65+Number(chosen))+'. '+(chosenPair.en||chosenPair.hi));
+    yourAnswer.dataset.hi='आपका उत्तर: '+(chosen===undefined?'प्रयास नहीं किया':String.fromCharCode(65+Number(chosen))+'. '+(chosenPair.hi||chosenPair.en));
+    const exp=el('p','','solution-explanation');
+    exp.dataset.en=expEn;exp.dataset.hi=expHi;
+    row.append(question,status,optionList,yourAnswer,answer);
+    if(expHi||expEn)row.append(exp);
+    else {const missing=el('p','इस प्रश्न की व्याख्या अभी एडमिन ने नहीं जोड़ी है।','solution-explanation-missing');row.append(missing);}
+    solutions.append(row);
+  });
   const postTitle=el('h2','','post-test-title');
-  function applyPostTestLanguage(){const en=examDisplayLanguage==='en';postTitle.textContent=en?(auto?'⏰ Time Over — Test Submitted':'✓ Test Submitted'):(auto?'⏰ समय समाप्त — टेस्ट जमा हो गया':'✓ टेस्ट जमा हो गया');reportHeading.textContent=en?'Your Report Card':'आपका रिपोर्ट कार्ड';scoreLabel.textContent=en?'Your Score':'आपका स्कोर';statNodes.forEach(x=>x.lab.textContent=en?x.en:x.hi);marking.textContent=en?'Marking: +'+positive+' per correct answer • Negative marking: '+(negativeOn?'−'+negative:'Off'):'अंक: हर सही उत्तर पर +'+positive+' • नेगेटिव मार्किंग: '+(negativeOn?'−'+negative:'बंद');solutionToggle.textContent=solutions.classList.contains('hidden')?(en?'View Solutions':'सॉल्यूशन देखें'):(en?'Back to Report Card':'रिपोर्ट कार्ड पर वापस जाएँ');solutionsHeading.textContent=en?'Solution':'Solution / समाधान';solutions.querySelectorAll('.solution-question,.solution-status,.solution-answer,.solution-explanation').forEach(n=>{n.textContent=en?(n.dataset.en||''):(n.dataset.hi||'');});langPicker.querySelectorAll('button').forEach(b=>{const active=b.dataset.lang===examDisplayLanguage;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});}
+  function applyPostTestLanguage(){const en=examDisplayLanguage==='en';postTitle.textContent=en?(auto?'⏰ Time Over — Test Submitted':'✓ Test Submitted'):(auto?'⏰ समय समाप्त — टेस्ट जमा हो गया':'✓ टेस्ट जमा हो गया');reportHeading.textContent=en?'Your Report Card':'आपका रिपोर्ट कार्ड';scoreLabel.textContent=en?'Your Score':'आपका स्कोर';statNodes.forEach(x=>x.lab.textContent=en?x.en:x.hi);marking.textContent=en?'Marking: +'+positive+' per correct answer • Negative marking: '+(negativeOn?'−'+negative:'Off'):'अंक: हर सही उत्तर पर +'+positive+' • नेगेटिव मार्किंग: '+(negativeOn?'−'+negative:'बंद');solutionToggle.textContent=solutions.classList.contains('hidden')?(en?'View Solutions':'सॉल्यूशन देखें'):(en?'Back to Report Card':'रिपोर्ट कार्ड पर वापस जाएँ');solutionsHeading.textContent=en?'Solution':'Solution / समाधान';solutions.querySelectorAll('.solution-question,.solution-status,.solution-option-label,.solution-option-tag,.solution-answer,.solution-your-answer,.solution-explanation').forEach(n=>{n.textContent=en?(n.dataset.en||''):(n.dataset.hi||'');});langPicker.querySelectorAll('button').forEach(b=>{const active=b.dataset.lang===examDisplayLanguage;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});}
   langPicker.className='post-test-language';[['hi','हिंदी'],['en','English']].forEach(([v,label])=>{const b=el('button',label,'exam-language-btn');b.type='button';b.dataset.lang=v;b.onclick=()=>{examDisplayLanguage=v;applyPostTestLanguage();};langPicker.append(b);});
-  solutionBack.onclick=()=>{solutions.classList.add('hidden');report.classList.remove('hidden');result.classList.remove('solution-mode');applyPostTestLanguage();report.scrollIntoView({behavior:'smooth',block:'start'});};solutions.append(solutionBack,solutionsHeading);solutionToggle.onclick=()=>{const opening=solutions.classList.contains('hidden');solutions.classList.toggle('hidden',!opening);report.classList.toggle('hidden',opening);result.classList.toggle('solution-mode',opening);if(opening)solutions.classList.remove('hidden');applyPostTestLanguage();if(opening)solutions.scrollIntoView({behavior:'smooth',block:'start'});else report.scrollIntoView({behavior:'smooth',block:'start'});};
-  const reportTitleRow=el('div','','report-title-row');reportTitleRow.append(reportHeading,solutionToggle);report.append(langPicker,reportTitleRow,scoreLine,stats,marking);result.append(postTitle,report,solutions);applyPostTestLanguage();
+  solutionBack.onclick=()=>{solutions.classList.add('hidden');report.classList.remove('hidden');result.classList.remove('solution-mode');applyPostTestLanguage();report.scrollIntoView({behavior:'smooth',block:'start'});};solutions.append(solutionBack,solutionsHeading);solutionToggle.onclick=()=>{const opening=solutions.classList.contains('hidden');solutions.classList.toggle('hidden',!opening);report.classList.toggle('hidden',opening);result.classList.toggle('solution-mode',opening);if(opening)solutions.classList.remove('hidden');applyPostTestLanguage();if(opening){solutions.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.getElementById('solution-question-0')?.scrollIntoView({behavior:'smooth',block:'start'}),180);}else report.scrollIntoView({behavior:'smooth',block:'start'});};
+  const reportTitleRow=el('div','','report-title-row');reportTitleRow.append(reportHeading);report.append(langPicker,reportTitleRow,scoreLine,stats,marking);result.append(postTitle,solutionToggle,report,solutions);applyPostTestLanguage();
   const back=el('button','← Back to Tests','btn btn-soft result-back-top');back.type='button';back.onclick=()=>{document.body.classList.remove('test-active');$('testRunner').style.display='none';$('globalTestTimer').style.display='none';resetTestCategories();};result.append(back);r.append(result);
   const ownerKey=auth.currentUser?auth.currentUser.uid:'guest';localStorage.removeItem('pnk_deadline_'+ownerKey+'_'+activeTest.id);saveLocalAttempt();localStorage.removeItem('pnk_active_attempt_'+ownerKey+'_'+activeTest.id);localStorage.removeItem('pnk_resume_test_id');localStorage.removeItem('pnk_resume_owner_uid');
   if(auth.currentUser){try{await addDoc(collection(db,'users',auth.currentUser.uid,'testResults'),{testId:activeTest.id,title:activeTest.title||'Test',score,total:qs.length,attempted,correct,wrong,unanswered,accuracy,totalTimeSeconds:Math.round(totalTime),averageTimeSeconds:Number(averageTime.toFixed(1)),questionTimes:questionTimes.map(x=>Math.round(x)),answers:activeAnswers,completed:true,submittedAt:serverTimestamp()});const attemptRef=doc(db,'users',auth.currentUser.uid,'testAttempts',activeAttemptId);await setDoc(attemptRef,{status:'submitted',score,total:qs.length,attempted,correct,wrong,unanswered,accuracy,totalTimeSeconds:Math.round(totalTime),averageTimeSeconds:Number(averageTime.toFixed(1)),questionTimes:questionTimes.map(x=>Math.round(x)),answers:activeAnswers,submittedAt:serverTimestamp()},{merge:true});}catch(e){console.warn('Could not save result',e);result.append(el('p','Your result is visible on this device, but could not be saved to the server. Check internet / Firebase Rules.','answer-wrong'));}}
@@ -1847,9 +1893,6 @@ body.test-active .exam-side#questionGridPanel.open{display:block!important;posit
 body.test-active .exam-side#questionGridPanel.open .question-palette{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important;width:100%!important;max-height:none!important;overflow:visible!important}
 body.test-active .exam-side#questionGridPanel.open .question-number{display:grid!important;place-items:center!important;min-width:0!important;min-height:48px!important;font-size:15px!important}
 body.test-active.test-grid-open{overflow:hidden!important}
-body.admin-authenticated .bottom-nav a[data-page="home"],body.admin-authenticated .bottom-nav a[data-page="smart-study"],body.admin-authenticated .bottom-nav a[data-page="tests"],body.admin-authenticated .bottom-nav a[data-page="current-affairs"]{display:none!important}
-body.admin-authenticated .bottom-nav{grid-template-columns:1fr!important}
-body.admin-authenticated .bottom-nav a[data-page="account"]{display:flex!important}
 /* Password stays legible and left-to-right regardless of Hindi site language. */
 #password,#accountEmailPassword{direction:ltr!important;text-align:left!important;letter-spacing:.03em}
 label[for="password"]{direction:ltr!important;text-align:left!important}
@@ -2042,6 +2085,156 @@ body.test-active.test-grid-open .exam-topbar{visibility:visible!important;pointe
   });
 })();
 </script>
+
+
+<style id="pnk-final-mobile-grid-admin-nav">
+/* Admin keeps the regular five-item bottom navigation on mobile. */
+@media(max-width:760px){
+  body.admin-authenticated .bottom-nav{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  }
+  body.admin-authenticated .bottom-nav a[data-page]{
+    display:flex!important;
+    min-width:0!important;
+  }
+}
+/* Reliable touch targets and scrolling for the full-screen mobile question grid. */
+body.test-active .exam-side#questionGridPanel.open{
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:99999!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  pointer-events:auto!important;
+}
+body.test-active .exam-side#questionGridPanel.open .question-palette{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:100%!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.test-active .exam-side#questionGridPanel.open .question-number{
+  display:grid!important;
+  place-items:center!important;
+  min-width:0!important;
+  min-height:48px!important;
+  padding:8px 3px!important;
+  touch-action:manipulation!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+}
+body.test-active.test-grid-open{overflow:hidden!important}
+@media(max-width:760px){
+  body.test-active .exam-side#questionGridPanel.open{padding: max(14px,env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))!important}
+  body.test-active .exam-side#questionGridPanel.open .question-palette{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important}
+  body.test-active .exam-side#questionGridPanel.open .question-number{min-height:48px!important;font-size:15px!important}
+}
+</style>
+
+
+<script id="pnk-final-grid-interaction-guard">
+(function(){
+  function closeQuestionGrid(){
+    const panel=document.getElementById('questionGridPanel');
+    if(panel) panel.classList.remove('open');
+    document.body.classList.remove('test-grid-open');
+    const toggle=document.querySelector('.btn-grid-toggle');
+    if(toggle){toggle.setAttribute('aria-expanded','false');toggle.textContent='▦ Grid';}
+  }
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape' && document.getElementById('questionGridPanel')?.classList.contains('open')){
+      closeQuestionGrid();
+    }
+  });
+  document.addEventListener('click',function(event){
+    if(event.target.closest('.pnk-grid-close')) closeQuestionGrid();
+    if(event.target.closest('#questionPalette .question-number')){
+      // The question button's own handler changes the question; close the overlay afterwards.
+      setTimeout(closeQuestionGrid,0);
+    }
+  });
+  // Keep the page scroll locked only while the full-screen grid is actually open.
+  const panel=document.getElementById('questionGridPanel');
+  if(panel){
+    const observer=new MutationObserver(function(){
+      const open=panel.classList.contains('open') && document.body.classList.contains('test-active');
+      document.body.classList.toggle('test-grid-open',open);
+    });
+    observer.observe(panel,{attributes:true,attributeFilter:['class']});
+  }
+})();
+</script>
+
+
+<style id="pnk-final-solution-review-v5">
+/* Prominent Solution button at the upper-left of the result page. */
+.exam-result>.solution-toggle{
+  display:block!important;
+  width:min(100%,260px)!important;
+  min-height:58px!important;
+  margin:10px 0 16px!important;
+  padding:14px 20px!important;
+  text-align:left!important;
+  font-size:21px!important;
+  font-weight:950!important;
+  letter-spacing:.5px!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#12365f,#1768b2)!important;
+  color:#fff!important;
+  box-shadow:0 6px 18px #12365f2b!important;
+}
+.exam-result.solution-mode>.solution-toggle{
+  position:sticky!important;
+  top:8px!important;
+  z-index:6500!important;
+  width:min(100%,260px)!important;
+  margin:0 0 14px!important;
+}
+.solution-item{
+  background:#fff!important;
+  border:1px solid #dce6f2!important;
+  border-radius:15px!important;
+  padding:17px!important;
+  margin:14px 0!important;
+  box-shadow:0 5px 16px #173e680c!important;
+  scroll-margin-top:76px!important;
+}
+.solution-options-list{display:grid!important;gap:8px!important;margin:12px 0 14px!important}
+.solution-option-line{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:10px!important;padding:11px 12px!important;border:1px solid #dce5ef!important;
+  border-radius:10px!important;background:#f8fbff!important;
+}
+.solution-option-line.is-selected{border:2px solid #d39a35!important;background:#fff8e8!important}
+.solution-option-line.is-correct-option{border:2px solid #26945a!important;background:#effaf3!important}
+.solution-option-line.is-selected.is-correct-option{background:#e8f8ee!important}
+.solution-option-label{font-size:14px!important;line-height:1.6!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+.solution-option-tag{flex:0 0 auto;color:#236b48!important;font-size:11px!important;font-weight:850!important;text-align:right!important}
+.solution-option-line.is-selected .solution-option-tag{color:#8a5b0b!important}
+.solution-your-answer{padding:9px 11px!important;border-radius:9px!important;background:#fff8e8!important;color:#79540e!important;font-weight:750!important}
+.solution-answer{padding:10px 11px!important;border-radius:9px!important;background:#eaf8ef!important;color:#17633c!important;font-weight:850!important}
+.solution-explanation{padding:13px!important;border-left:4px solid #1768b2!important;background:#f0f6ff!important;border-radius:8px!important;white-space:pre-wrap!important;line-height:1.8!important}
+.solution-explanation-missing{padding:10px!important;background:#f7f8fa!important;color:#6b7280!important;border-radius:8px!important;font-size:13px!important}
+@media(max-width:760px){
+  .exam-result>.solution-toggle{width:100%!important;min-height:54px!important;font-size:19px!important}
+  .solution-item{padding:13px!important}
+  .solution-option-line{padding:10px!important;gap:7px!important}
+  .solution-option-label{font-size:13px!important}
+  .solution-option-tag{font-size:10px!important;max-width:105px}
+}
+</style>
 
 </body>
 </html>
