@@ -720,6 +720,7 @@ const builtinFreeTests=[
   'Teaching':['Child Development','Pedagogy','Hindi','English','Mathematics','General Science','Social Studies'],
   'Other Exams':['General Knowledge','History','Geography','Polity','General Science','Mathematics','Reasoning','English','Current Affairs']
  };
+ function focusTestStepTop(target){const node=typeof target==='string'?$(target):target;if(!node)return;requestAnimationFrame(()=>{node.scrollIntoView({behavior:'smooth',block:'start'});});}
  function mountTestPanelsInHeader(){
   const head=$('pnkExamHeader');if(!head||head.dataset.panelsMounted==='1')return;
   ['testSubExamArea','testSubjectArea','testCatalogArea'].forEach(id=>{const panel=$(id);if(panel)head.appendChild(panel)});
@@ -734,9 +735,9 @@ const builtinFreeTests=[
  function resetTestCategories(){selectedTestCategory='';selectedTestExam='';selectedTestSubject='';activeMockMode='';restoreTestPanelsToFlow();$('testCategoryGrid')?.classList.remove('hidden');$('mockModeGrid')?.classList.remove('hidden');document.querySelector('.test-zone-heading')?.classList.remove('hidden');hideTestSteps();document.querySelectorAll('.test-category-card').forEach(b=>b.classList.remove('active'));}
  function selectTestCategory(category){mountTestPanelsInHeader();selectedTestCategory=category;selectedTestExam='';selectedTestSubject='';activeMockMode='';$('testCategoryGrid')?.classList.add('hidden');$('mockModeGrid')?.classList.add('hidden');document.querySelector('.test-zone-heading')?.classList.add('hidden');hideTestSteps();document.querySelectorAll('#testCategoryGrid .test-category-card').forEach(b=>b.classList.toggle('active',b.dataset.category===category));
   if(category==='Jharkhand Exams'){
-   $('testSubExamTitle').textContent='Jharkhand की परीक्षा चुनें';const root=$('testSubExamGrid');root.innerHTML='';[['JPSC','🏛️','Jharkhand Public Service Commission'],['JSSC','📋','Jharkhand Staff Selection Commission'],['All Jharkhand Exams','🌿','झारखंड की अन्य सभी परीक्षाएँ']].forEach(([name,ico,desc])=>addStepCard(root,name,ico,desc,()=>openSubjectChoices(name)));$('testSubExamArea').classList.remove('hidden');
+   $('testSubExamTitle').textContent='Jharkhand की परीक्षा चुनें';const root=$('testSubExamGrid');root.innerHTML='';[['JPSC','🏛️','Jharkhand Public Service Commission'],['JSSC','📋','Jharkhand Staff Selection Commission'],['All Jharkhand Exams','🌿','झारखंड की अन्य सभी परीक्षाएँ']].forEach(([name,ico,desc])=>addStepCard(root,name,ico,desc,()=>openSubjectChoices(name)));$('testSubExamArea').classList.remove('hidden');focusTestStepTop('pnkExamHeader');
   }else if(category==='Defence'){
-   $('testSubExamTitle').textContent='Defense परीक्षा चुनें';const root=$('testSubExamGrid');root.innerHTML='';[['Agniveer','🛡️','अग्निवीर परीक्षा'],['Other Defence Exams','🎖️','अन्य रक्षा परीक्षाएँ']].forEach(([name,ico,desc])=>addStepCard(root,name,ico,desc,()=>openSubjectChoices(name)));$('testSubExamArea').classList.remove('hidden');
+   $('testSubExamTitle').textContent='Defense परीक्षा चुनें';const root=$('testSubExamGrid');root.innerHTML='';[['Agniveer','🛡️','अग्निवीर परीक्षा'],['Other Defence Exams','🎖️','अन्य रक्षा परीक्षाएँ']].forEach(([name,ico,desc])=>addStepCard(root,name,ico,desc,()=>openSubjectChoices(name)));$('testSubExamArea').classList.remove('hidden');focusTestStepTop('pnkExamHeader');
   }else openSubjectChoices(category);
   $('pnkExamHeader').classList.remove('hidden');
  }
@@ -755,25 +756,25 @@ const builtinFreeTests=[
   const makeAction=(ico,label,desc,fn)=>{const b=document.createElement('button');b.type='button';b.className='pnk-exam-action';const i=document.createElement('span');i.textContent=ico;const box=document.createElement('span');const strong=document.createElement('b');strong.textContent=label;const small=document.createElement('small');small.textContent=desc;box.append(strong,small);const arrow=document.createElement('span');arrow.className='pnk-arrow';arrow.textContent='›';b.append(i,box,arrow);b.onclick=fn;actions.append(b)};
   makeAction('📝','Full Mock Test','इस परीक्षा के सभी Full Mock Tests देखें',()=>{
    activeMockMode='full';$('testSubjectArea').classList.add('hidden');$('testCatalogTitle').textContent=exam+' — Full Mock Tests';
-   $('testCatalogArea').classList.remove('hidden');renderMockTestCatalog(exam,'','full');
+   $('testCatalogArea').classList.remove('hidden');renderMockTestCatalog(exam,'','full');focusTestStepTop('pnkExamHeader');
   });
   makeAction('📘','Subject-wise Mock Test','विषय चुनें और उसके उपलब्ध टेस्ट देखें',()=>{
    activeMockMode='subject';$('testCatalogArea').classList.add('hidden');const root=$('testSubjectGrid');root.innerHTML='';
    (subjectMap[exam]||subjectMap['Other Exams']).forEach(subject=>addStepCard(root,subject,'📚','इस विषय के उपलब्ध टेस्ट देखें',()=>openSubjectTests(subject)));
-   $('testSubjectTitle').textContent=exam+' — Subjects';$('testSubjectArea').classList.remove('hidden');
+   $('testSubjectTitle').textContent=exam+' — Subjects';$('testSubjectArea').classList.remove('hidden');focusTestStepTop('pnkExamHeader');
   });
   makeAction('📊','Test History / Result','अपने पिछले टेस्ट और परिणाम देखें',()=>{
    if(!auth.currentUser){showPage('account');alert('Test History देखने के लिए Student Login करें।');return;}
    showPage('account');$('studentResults')?.scrollIntoView({behavior:'smooth',block:'start'});
   });
   head.insertBefore(actions,head.querySelector('#testSubExamArea')||head.querySelector('#testSubjectArea')||head.querySelector('#testCatalogArea'));
-  head.classList.remove('hidden');$('testSubExamArea').classList.add('hidden');
+  head.classList.remove('hidden');$('testSubExamArea').classList.add('hidden');focusTestStepTop('pnkExamHeader');
  }
 
  function backToExamChoices(){$('testSubjectArea').classList.add('hidden');$('testCatalogArea').classList.add('hidden');$('pnkExamHeader').classList.remove('hidden');}
  function backToSubjects(){$('testCatalogArea').classList.add('hidden');if(activeMockMode==='full'){$('testSubjectArea').classList.add('hidden');$('pnkExamHeader').classList.remove('hidden');}else{$('testSubjectArea').classList.remove('hidden');$('pnkExamHeader').classList.remove('hidden');}}
  function examAliases(exam){const groups={'Jharkhand Exams':['Jharkhand Exams','JPSC','JSSC','All Jharkhand Exams'],'SSC':['SSC','SSC CGL','SSC CHSL','SSC MTS','SSC GD'],'Railway':['Railway','Railway NTPC','Railway Group D','RRB NTPC','RRB Group D','ALP'],'Defence':['Defence','Defense','Agniveer','NDA','CDS','Other Defence Exams'],'Teaching':['Teaching','CTET','TET','B.Ed']};return groups[exam]||[exam];}
- function openSubjectTests(subject){selectedTestSubject=subject;$('testSubjectArea').classList.add('hidden');$('testCatalogTitle').textContent=selectedTestExam+' / '+subject+' — सभी उपलब्ध टेस्ट';$('testCatalogArea').classList.remove('hidden');$('pnkExamHeader').classList.remove('hidden');renderMockTestCatalog(selectedTestExam,subject,'subject');}
+ function openSubjectTests(subject){selectedTestSubject=subject;$('testSubjectArea').classList.add('hidden');$('testCatalogTitle').textContent=selectedTestExam+' / '+subject+' — सभी उपलब्ध टेस्ट';$('testCatalogArea').classList.remove('hidden');$('pnkExamHeader').classList.remove('hidden');renderMockTestCatalog(selectedTestExam,subject,'subject');focusTestStepTop('pnkExamHeader');}
  function beginMockMode(mode){activeMockMode='';showPage('tests');resetTestCategories();$('mockModeGrid')?.classList.add('hidden');$('testCategoryGrid')?.classList.remove('hidden');$('testCategoryGrid')?.scrollIntoView({behavior:'smooth',block:'start'});}
  function showTestList(kind){showPage('tests');selectTestCategory(kind==='full'?'UPSC':kind==='premium'?'UPSC':kind==='login'?'SSC':'UPSC');}
  function pnkTestExamValue(t){return String(t.examCategory||t.exam||t.examName||t.targetExam||'').trim().toLowerCase();}
@@ -1959,6 +1960,86 @@ body.test-active.test-grid-open .exam-topbar{visibility:visible!important;pointe
   });
   const panel=document.getElementById('questionGridPanel');
   if(panel&&window.MutationObserver){new MutationObserver(()=>document.body.classList.toggle('test-grid-open',panel.classList.contains('open'))).observe(panel,{attributes:true,attributeFilter:['class']});}
+})();
+</script>
+
+
+
+<!-- PNK Visual Academy: requested top-scroll + distraction-free live test update -->
+<style id="pnk-live-test-focus-final">
+  /* While a test is running, show only the live test runner inside the Tests page. */
+  body.test-active header,
+  body.test-active footer,
+  body.test-active .bottom-nav,
+  body.test-active .desktop-nav,
+  body.test-active .home-mock-hub,
+  body.test-active .home-offer-banner,
+  body.test-active .test-mode-banner,
+  body.test-active .test-zone-heading,
+  body.test-active #mockModeGrid,
+  body.test-active #testCategoryGrid,
+  body.test-active #pnkExamHeader,
+  body.test-active #testSubExamArea,
+  body.test-active #testSubjectArea,
+  body.test-active #testCatalogArea,
+  body.test-active .lock-panel,
+  body.test-active #pnkPublicBanner,
+  body.test-active .hero,
+  body.test-active .admin-public-banner { display:none!important; }
+  body.test-active #tests>.test-zone-panel>*:not(#testRunner){display:none!important;}
+  body.test-active #tests>.test-zone-panel{padding:4px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;}
+  body.test-active #testRunner{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;}
+  body.test-active .exam-topbar{position:sticky!important;top:0!important;z-index:1200!important;}
+  body.test-active .exam-layout{display:flex!important;flex-direction:column!important;gap:10px!important;}
+  body.test-active .exam-main{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;}
+  /* Grid opens at the TOP of the test content, not as a bottom-half drawer. */
+  body.test-active .exam-side#questionGridPanel,
+  body.test-active .exam-side#questionGridPanel.open{
+    display:none!important;position:static!important;order:-1!important;inset:auto!important;
+    width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;
+    margin:0 0 8px!important;padding:12px!important;background:#f6f9fd!important;
+    border:1px solid #cbd9e9!important;border-radius:12px!important;box-shadow:none!important;
+  }
+  body.test-active .exam-side#questionGridPanel.open{display:block!important;}
+  body.test-active .exam-side#questionGridPanel.open .question-palette{
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:7px!important;max-height:34vh!important;overflow-y:auto!important;
+  }
+  body.test-active .exam-side#questionGridPanel.open .question-number{min-height:40px!important;font-size:14px!important;}
+  body.test-active.test-grid-open{overflow-x:hidden!important;overflow-y:auto!important;}
+  body.test-active.test-grid-open .question-display{max-height:none!important;overflow:visible!important;}
+  body.test-active .question-display{scroll-margin-top:8px!important;}
+  body.test-active .exam-timer-slot #globalTestTimer{display:block!important;position:static!important;}
+</style>
+<script id="pnk-live-test-focus-final-behavior">
+(function(){
+  // Keep the question at the start of the page when a live test begins.
+  const runner=document.getElementById('testRunner');
+  if(runner&&window.MutationObserver){
+    let wasActive=false;
+    const observer=new MutationObserver(()=>{
+      const active=document.body.classList.contains('test-active');
+      if(active&&!wasActive){
+        wasActive=true;
+        requestAnimationFrame(()=>{
+          window.scrollTo({top:0,behavior:'instant'});
+          const q=document.getElementById('questionDisplay');
+          if(q)q.scrollIntoView({block:'start',behavior:'instant'});
+        });
+      }else if(!active){wasActive=false;}
+    });
+    observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+  }
+  // Grid stays above Question 1; selecting a number closes the grid as before.
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.btn-grid-toggle')){
+      setTimeout(()=>{
+        const panel=document.getElementById('questionGridPanel');
+        document.body.classList.toggle('test-grid-open',!!panel?.classList.contains('open'));
+        if(panel?.classList.contains('open'))panel.scrollIntoView({block:'start',behavior:'smooth'});
+      },0);
+    }
+  });
 })();
 </script>
 
