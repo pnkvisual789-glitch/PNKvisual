@@ -764,7 +764,7 @@ const builtinFreeTests=[
   if(auth.currentUser){const attemptRef=doc(db,'users',auth.currentUser.uid,'testAttempts',activeAttemptId);setDoc(attemptRef,{testId:t.id,title:t.title||'Test',status:'in_progress',attemptId:activeAttemptId,startedAt:serverTimestamp(),startedAtMs:Date.now(),deadlineMs:savedDeadline||null},{merge:true}).catch(e=>console.warn('Attempt record will remain on this device',e));}
   if(savedDeadline)localStorage.setItem(deadlineKey,String(savedDeadline));
   document.body.classList.add('test-active');showPage('tests');$('testCatalog').style.display='none';const runner=$('testRunner');runner.style.display='block';runner.className='exam-shell';runner.innerHTML='';
-  const head=el('div','','exam-topbar');const timerSlot=el('div','','exam-timer-slot');const timerBadge=$('globalTestTimer');if(timerBadge){timerBadge.style.display='none';timerBadge.classList.remove('urgent');timerSlot.append(timerBadge);}const langRow=el('div','','exam-language-row');[['hi','हिंदी'],['en','English']].forEach(([value,label])=>{const b=el('button',label,'exam-language-btn'+(examDisplayLanguage===value?' active':''));b.type='button';b.setAttribute('aria-pressed',examDisplayLanguage===value?'true':'false');b.onclick=()=>{if(examDisplayLanguage===value)return;examDisplayLanguage=value;langRow.querySelectorAll('button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false');});renderCurrentQuestion();};langRow.append(b);});const languageSlot=el('div','','exam-language-slot');languageSlot.append(langRow);const submitTop=el('button','Submit','btn btn-submit exam-submit-top');submitTop.type='button';submitTop.onclick=()=>{if(confirm('क्या आप टेस्ट सबमिट करना चाहते हैं?'))submitActiveTest(false);};const gridToggle=el('button','▦ Grid','btn btn-grid-toggle');gridToggle.type='button';gridToggle.setAttribute('aria-controls','questionGridPanel');gridToggle.setAttribute('aria-expanded','false');gridToggle.onclick=()=>{const panel=$('questionGridPanel');if(!panel)return;const open=panel.classList.toggle('open');gridToggle.setAttribute('aria-expanded',open?'true':'false');if(open)panel.focus?.();};const exitBtn=el('button','×','btn btn-soft exam-exit-btn');exitBtn.type='button';exitBtn.title='परीक्षा से बाहर जाएँ';exitBtn.onclick=()=>{if(confirm('टेस्ट से बाहर जाएँ? आपका मौजूदा टेस्ट Submit नहीं होगा।')){saveLocalAttempt();stopQuestionClock();stopTestTimer();document.body.classList.remove('test-active');$('testRunner').style.display='none';$('globalTestTimer').style.display='none';$('testCatalog').style.display='grid';resetTestCategories();showPage('tests');}};const controls=el('div','','exam-top-controls');controls.append(gridToggle,submitTop);head.append(timerSlot,languageSlot,gridToggle,submitTop);runner.append(head);runner.append(exitBtn);
+  const head=el('div','','exam-topbar');const timerSlot=el('div','','exam-timer-slot');const timerBadge=$('globalTestTimer');if(timerBadge){timerBadge.style.display='none';timerBadge.classList.remove('urgent');timerSlot.append(timerBadge);}const langRow=el('div','','exam-language-row');[['hi','हिंदी'],['en','English']].forEach(([value,label])=>{const b=el('button',label,'exam-language-btn'+(examDisplayLanguage===value?' active':''));b.type='button';b.setAttribute('aria-pressed',examDisplayLanguage===value?'true':'false');b.onclick=()=>{if(examDisplayLanguage===value)return;examDisplayLanguage=value;langRow.querySelectorAll('button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false');});renderCurrentQuestion();};langRow.append(b);});const languageSlot=el('div','','exam-language-slot');languageSlot.append(langRow);const submitTop=el('button','Submit','btn btn-submit exam-submit-top');submitTop.type='button';submitTop.onclick=()=>{if(confirm('क्या आप टेस्ट सबमिट करना चाहते हैं?'))submitActiveTest(false);};const gridToggle=el('button','▦ Grid','btn btn-grid-toggle');gridToggle.type='button';gridToggle.setAttribute('aria-controls','questionGridPanel');gridToggle.setAttribute('aria-expanded','false');gridToggle.onclick=()=>{const panel=$('questionGridPanel');if(!panel)return;const open=panel.classList.toggle('open');gridToggle.setAttribute('aria-expanded',open?'true':'false');if(open)panel.focus?.();};head.append(timerSlot,languageSlot,gridToggle,submitTop);runner.append(head);
   const sections=el('div','','exam-sections');sections.id='testSections';runner.append(sections);
   const layout=el('div','','exam-layout');const main=el('div','','exam-main');const palette=el('aside','','exam-side');palette.id='questionGridPanel';palette.classList.remove('open');palette.append(el('h3','प्रश्न सूची','palette-title'));const legend=el('div','','palette-legend');legend.innerHTML='<span>🟦 वर्तमान</span><span>🟩 उत्तर दिया</span><span>⬜ बाकी</span><span>🟧 Review</span>';palette.append(legend);const numbers=el('div','','question-palette');numbers.id='questionPalette';palette.append(numbers);layout.append(main,palette);runner.append(layout);const progress=el('p','0 / '+t.questions.length+' उत्तर दिए','exam-progress');progress.id='testProgress';runner.append(progress);
   const display=el('section','','question-display');display.id='questionDisplay';main.append(display);const actions=el('div','','question-actions');actions.id='questionActions';main.append(actions);renderSectionTabs();renderCurrentQuestion();startQuestionClock();
@@ -1545,6 +1545,60 @@ body.test-active .exam-exit-btn{display:none!important}
   // Remove the top-right student profile control without affecting the Account page.
   document.addEventListener('DOMContentLoaded',()=>{document.getElementById('headerProfileButton')?.classList.add('hidden');});
 })();
+</script>
+
+
+<style id="pnk-final-test-layout-v2">
+/* PNK Visual Academy: compact, single-row exam controls */
+.brand{position:relative;isolation:isolate;min-width:0;}
+.brand-main{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;}
+.brand-main::before{content:"";position:absolute;z-index:-1;inset:-7px -10px;border-radius:12px;background:radial-gradient(ellipse at 42% 50%,rgba(255,255,255,.18),rgba(255,255,255,.035) 68%,transparent 100%);border:1px solid rgba(255,255,255,.13);}
+.brand-watermark{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin:0 1px;border-radius:8px;background:linear-gradient(145deg,#ffe6a4,#d5a33c);color:#102b50;font-size:17px;font-weight:1000;box-shadow:0 2px 8px #06182d40;opacity:1;}
+.brand-academy{font-weight:900!important;text-shadow:0 1px 5px #06182d55;}
+/* The four controls occupy one single row on desktop and mobile. */
+body.test-active .exam-topbar{display:grid!important;grid-template-columns:minmax(68px,1fr) minmax(96px,1.35fr) minmax(60px,.8fr) minmax(64px,.85fr)!important;gap:6px!important;align-items:center!important;width:100%!important;padding:7px!important;background:#fff;border:1px solid #d9e4f1;border-radius:12px;position:sticky;top:0;z-index:1200;box-shadow:0 3px 12px #173e6818;}
+body.test-active .exam-timer-slot{min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+body.test-active .exam-timer-slot #globalTestTimer{position:static!important;display:block!important;width:100%;box-sizing:border-box;text-align:center;margin:0!important;padding:8px 4px!important;border:0!important;border-radius:8px!important;background:#12365f!important;color:#fff!important;font-size:clamp(12px,3vw,16px)!important;white-space:nowrap;}
+body.test-active .exam-language-slot{min-width:0!important;display:flex!important;justify-content:center!important;}
+body.test-active .exam-language-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px!important;margin:0!important;width:100%!important;}
+body.test-active .exam-language-btn{min-width:0!important;width:100%!important;padding:7px 2px!important;min-height:36px!important;font-size:clamp(10px,2.7vw,13px)!important;white-space:nowrap;}
+body.test-active .btn-grid-toggle,body.test-active .exam-submit-top{width:100%!important;min-width:0!important;min-height:36px!important;padding:6px 3px!important;font-size:clamp(10px,2.8vw,13px)!important;white-space:nowrap;}
+body.test-active .btn-grid-toggle{background:#eaf2fc!important;color:#174f91!important;border:1px solid #c9d9ee!important;}
+body.test-active .exam-submit-top{background:#174f91!important;color:#fff!important;}
+body.test-active .exam-sections{display:none!important;}
+body.test-active .exam-layout{display:flex!important;flex-direction:column!important;gap:8px!important;}
+body.test-active .exam-main{width:100%!important;min-width:0!important;}
+body.test-active .exam-side{order:2!important;width:100%!important;max-height:42vh!important;overflow:auto!important;}
+body.test-active .question-display{width:100%!important;min-height:clamp(390px,calc(100dvh - 190px),760px)!important;}
+body.test-active .question-actions{position:sticky;bottom:0;z-index:1100;background:#f7f9fc;padding:8px 0 max(8px,env(safe-area-inset-bottom))!important;margin-top:8px!important;}
+body.test-active .question-nav-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)!important;gap:7px!important;width:100%!important;}
+body.test-active .question-nav-row button{width:100%!important;min-width:0!important;min-height:44px!important;padding:7px 4px!important;font-size:clamp(10px,2.8vw,13px)!important;white-space:normal!important;}
+body.test-active .question-nav-row .btn-review{background:#fff2d8!important;color:#76500b!important;border:1px solid #e8c878!important;}
+body.test-active header,body.test-active .bottom-nav,body.test-active footer,body.test-active .test-mode-banner,body.test-active .home-offer-banner,body.test-active .home-mock-hub{display:none!important;}
+body.test-active .wrap{padding:5px 8px 8px!important;max-width:100%!important;}
+body.test-active #tests>.panel{padding:5px!important;margin:0!important;}
+/* Solid, readable mobile navigation outside the exam. */
+.bottom-nav{background:#123f78!important;border-top:1px solid #0b2c55!important;box-shadow:0 -4px 15px #06182d26!important;}
+.bottom-nav a{color:#dceaff!important;opacity:1!important;text-shadow:none!important;}
+.bottom-nav a.active{color:#fff!important;background:#245f9e!important;border-radius:9px;font-weight:900!important;}
+.bottom-nav a span{opacity:1!important;}
+/* Remove the old yellow priority ring from Jharkhand and keep exam tiles equal. */
+.exam-category-grid .priority-exam,.priority-exam{border:1px solid var(--line)!important;box-shadow:none!important;background:#fff!important;}
+.exam-category-grid .priority-exam .tile-icon{background:#eef5fc!important;}
+@media(max-width:390px){
+ body.test-active .exam-topbar{grid-template-columns:minmax(58px,.95fr) minmax(88px,1.35fr) minmax(52px,.75fr) minmax(58px,.8fr)!important;gap:4px!important;padding:5px!important;}
+ body.test-active .exam-language-btn{font-size:9px!important;padding:6px 1px!important;}
+ body.test-active .btn-grid-toggle,body.test-active .exam-submit-top{font-size:9px!important;}
+ body.test-active .question-nav-row{gap:4px!important;}
+}
+</style>
+<script>
+// Keep the current page stable on refresh; default safely to Home if the hash is absent/invalid.
+document.addEventListener('DOMContentLoaded',()=>{
+  const allowed=['home','smart-study','tests','current','account','membership','legal','copyright','support'];
+  const id=(location.hash||'').replace(/^#/,'');
+  if(!id||!allowed.includes(id)){history.replaceState(null,'',location.pathname+location.search+'#home');showPage('home');}
+});
 </script>
 
 </body>
