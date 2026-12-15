@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <!-- PNK Visual Academy | Final UI build v2 | UPSC first, Jharkhand second | Existing Firebase project configuration retained -->
 <html lang="hi">
@@ -369,9 +368,10 @@ body.study-focus .wrap{max-width:1500px;padding-top:10px}
    <p class="muted" id="authSubtitle" style="text-align:center">नया अकाउंट बनाएँ या अपने अकाउंट में Login करें।</p>
    <form id="authForm">
     <input type="text" id="fullName" placeholder="पूरा नाम लिखें" autocomplete="name" class="hidden">
+    <div id="signupAgeWrap" class="hidden"><label for="signupAge" class="muted">उम्र / Age</label><input type="number" id="signupAge" min="13" max="100" inputmode="numeric" placeholder="अपनी उम्र लिखें"></div>
     <div class="auth-methods" id="authMethods"><button type="button" id="emailMethodBtn" class="active">ईमेल से</button><button type="button" id="phoneMethodBtn">मोबाइल OTP से</button></div>
-    <p class="auth-choice-note" id="authChoiceNote">ईमेल या मोबाइल — इनमें से कोई एक तरीका चुनें। दोनों भरना जरूरी नहीं है।</p>
-    <div id="emailLoginFields"><label for="email" class="muted">ईमेल एड्रेस</label><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email"><label for="password" class="muted">पासवर्ड</label><input type="password" id="password" placeholder="कम से कम 6 अक्षर" autocomplete="current-password" minlength="6"><button type="submit" class="btn btn-blue" id="submitAuth">Student Login</button></div>
+    <p class="auth-choice-note" id="authChoiceNote">ईमेल से पासवर्ड / PIN या मोबाइल से SMS OTP द्वारा अकाउंट बनाएँ। दोनों संपर्क बाद में जोड़ सकते हैं।</p>
+    <div id="emailLoginFields"><label for="email" class="muted">ईमेल एड्रेस</label><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email"><label for="password" class="muted">पासवर्ड</label><input type="password" id="password" placeholder="6 अंकों का पासवर्ड / PIN" autocomplete="current-password" inputmode="numeric" maxlength="6" minlength="6"><button type="submit" class="btn btn-blue" id="submitAuth">Student Login</button></div>
    </form>
    <div id="phoneLoginFields" class="otp-panel hidden"><p class="otp-help" id="phoneAuthHelp">मोबाइल नंबर पर OTP भेजकर Login करें।</p><label for="phoneNumber" class="muted">मोबाइल नंबर</label><div class="phone-input-wrap"><span class="phone-prefix">+91</span><input type="tel" id="phoneNumber" placeholder="10 अंकों का मोबाइल नंबर" inputmode="numeric" autocomplete="tel-national" maxlength="10"></div><button type="button" class="btn btn-blue" id="sendPhoneOtp">OTP भेजें</button><input type="text" id="phoneOtp" placeholder="6 अंकों का OTP" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="hidden"><button type="button" class="btn btn-blue hidden" id="verifyPhoneOtp">OTP Verify करें</button><div id="recaptcha-container"></div></div>
    <button type="button" id="forgotPassword">पासवर्ड भूल गए? Email Reset करें</button>
@@ -525,14 +525,14 @@ let loginMode="student",isSignup=false,authBusy=false,authMethod="email",phoneCo
 const authForm=$("authForm"),authForms=$("authForms"),userPanel=$("userPanel"),fullName=$("fullName"),email=$("email"),password=$("password"),authMessage=$("authMessage");
 function setMode(mode){
  loginMode=mode;isSignup=false;
- email.placeholder=mode==="admin"?"••••••••":"name@example.com";password.placeholder=mode==="admin"?"••••••••":"कम से कम 6 अक्षर";email.setAttribute("aria-label",mode==="admin"?"Admin email":"ईमेल एड्रेस");password.setAttribute("aria-label",mode==="admin"?"Admin password":"पासवर्ड");password.removeAttribute("minlength");
+ email.placeholder=mode==="admin"?"••••••••":"name@example.com";password.placeholder=mode==="admin"?"Admin Password":"6 अंकों का पासवर्ड / PIN";email.setAttribute("aria-label",mode==="admin"?"Admin email":"ईमेल एड्रेस");password.setAttribute("aria-label",mode==="admin"?"Admin password":"पासवर्ड");password.removeAttribute("minlength");
  const emailLabel=document.querySelector('label[for="email"]'),passwordLabel=document.querySelector('label[for="password"]');if(emailLabel)emailLabel.textContent=mode==="admin"?"Email":"ईमेल एड्रेस";if(passwordLabel)passwordLabel.textContent=mode==="admin"?"Password":"पासवर्ड";
  $("studentModeBtn").classList.toggle("active",mode==="student");$("adminModeBtn").classList.toggle("admin-active",mode==="admin");
  $("modeLabel").style.display=mode==="admin"?"none":"block";$("modeLabel").textContent="Student Account";
  $("authTitle").textContent=mode==="admin"?"Admin Login":"Student Login";
  $("authSubtitle").style.display=mode==="admin"?"none":"block";$("authSubtitle").textContent="Login करें या नया Student अकाउंट बनाएँ।";
  $("switchMode").style.display=mode==="student"?"inline":"none";$("switchText").style.display=mode==="student"?"inline":"none";$("switchText").textContent="नया अकाउंट बनाना चाहते हैं?";$("switchMode").textContent="Sign Up करें";
- fullName.classList.add("hidden");fullName.required=false;
+ fullName.classList.add("hidden");fullName.required=false;$("signupAgeWrap").classList.add("hidden");$("signupAge").required=false;
  $("authMethods").style.display=mode==="student"?"flex":"none";$("authChoiceNote").style.display=mode==="student"?"block":"none";$("phoneLoginFields").classList.add("hidden");$("emailLoginFields").classList.remove("hidden");
  setAuthMethod("email");$("forgotPassword").style.display=mode==="admin"?"none":"block";$("submitAuth").textContent=mode==="admin"?"Login":"Student Login";authMessage.textContent="";
 }
@@ -544,7 +544,7 @@ function setAuthMethod(method){
  email.required=!phone&&loginMode==="student"||!phone&&loginMode==="admin";
  password.required=!phone;$("forgotPassword").style.display=(phone||loginMode==="admin")?"none":"inline-block";
  $("authChoiceNote").textContent=isSignup?"ईमेल या मोबाइल — इनमें से कोई एक तरीका चुनें। दोनों भरना जरूरी नहीं है।":"ईमेल/पासवर्ड या मोबाइल OTP — किसी एक तरीके से Login करें।";
- $("phoneAuthHelp").textContent=isSignup?"मोबाइल नंबर पर OTP भेजकर नया अकाउंट बनाएँ।":"मोबाइल नंबर पर OTP भेजकर Login करें।";
+ $("phoneAuthHelp").textContent=isSignup?"मोबाइल नंबर से अकाउंट बनाने के लिए SMS OTP सत्यापित करें। इसके बाद Email और PIN भी जोड़ सकते हैं।":"मोबाइल नंबर पर OTP भेजकर Login करें।";
  if(phone){email.required=false;password.required=false;}else if(isSignup){email.required=true;password.required=true;}
  if(loginMode==="admin"&&phone)setAuthMethod("email");
 }
@@ -552,9 +552,9 @@ $("emailMethodBtn").addEventListener("click",()=>setAuthMethod("email"));
 $("phoneMethodBtn").addEventListener("click",()=>{if(loginMode==="student")setAuthMethod("phone");});
 $("studentModeBtn").addEventListener("click",()=>setMode("student"));$("adminModeBtn").addEventListener("click",()=>setMode("admin"));
 $("switchMode").addEventListener("click",()=>{
- isSignup=!isSignup;fullName.classList.toggle("hidden",!isSignup);fullName.required=isSignup;
+ isSignup=!isSignup;fullName.classList.toggle("hidden",!isSignup);fullName.required=isSignup;$("signupAgeWrap").classList.toggle("hidden",!isSignup);$("signupAge").required=isSignup;
  $("authTitle").textContent=isSignup?"नया Student अकाउंट बनाएँ":"Student Login";
- $("authSubtitle").textContent=isSignup?"ईमेल या मोबाइल में से एक चुनकर अकाउंट बनाएँ।":"अपने Student अकाउंट में Login करें।";
+ $("authSubtitle").textContent=isSignup?"पहले Email या Mobile OTP चुनें। नाम और उम्र भरें।":"अपने Student अकाउंट में Login करें।";
  $("switchText").textContent=isSignup?"पहले से अकाउंट है?":"नया अकाउंट बनाना चाहते हैं?";$("switchMode").textContent=isSignup?"Login करें":"Sign Up करें";
  $("submitAuth").textContent=isSignup?"ईमेल से Sign Up":"Student Login";password.autocomplete=isSignup?"new-password":"current-password";
  setAuthMethod(authMethod);$("phoneOtp").classList.add("hidden");$("verifyPhoneOtp").classList.add("hidden");phoneConfirmation=null;authMessage.textContent="";
@@ -580,7 +580,7 @@ $("sendPhoneOtp").addEventListener("click",async()=>{
  const btn=$("sendPhoneOtp");btn.disabled=true;
  try{
   if(loginMode!=="student")throw Error("Admin Login के लिए ईमेल का उपयोग करें।");
-  if(isSignup&&!fullName.value.trim())throw Error("पहले अपना पूरा नाम लिखें।");
+  if(isSignup&&!fullName.value.trim())throw Error("पहले अपना पूरा नाम लिखें।");if(isSignup){const age=Number($("signupAge").value);if(!Number.isInteger(age)||age<13||age>100)throw Error("कृपया 13 से 100 के बीच सही उम्र लिखें।");}
   const phone=normalizePhoneE164($("phoneNumber").value);authMessage.textContent="OTP भेजा जा रहा है...";
   makePhoneVerifier();phoneConfirmation=await signInWithPhoneNumber(auth,phone,phoneVerifier);pendingPhoneSignup=isSignup;
   $("phoneOtp").classList.remove("hidden");$("verifyPhoneOtp").classList.remove("hidden");authMessage.textContent="OTP भेज दिया गया है। SMS में आया 6 अंकों का OTP डालें।";
@@ -592,7 +592,7 @@ $("verifyPhoneOtp").addEventListener("click",async()=>{
   if(!phoneConfirmation)throw Error("पहले OTP भेजें।");const code=$("phoneOtp").value.trim();if(!/^\d{6}$/.test(code))throw Error("6 अंकों का OTP डालें।");
   authMessage.textContent="OTP जाँचा जा रहा है...";const result=await phoneConfirmation.confirm(code);const user=result.user;
   if(await checkRole(user)){await signOut(auth);throw Error("यह Admin अकाउंट है। Admin Login चुनें।");}
-  if(pendingPhoneSignup){const name=fullName.value.trim();await updateProfile(user,{displayName:name});await setDoc(doc(db,"users",user.uid),{uid:user.uid,name,phoneNumber:user.phoneNumber||"",phoneVerified:true,createdAt:serverTimestamp(),loginMethod:"phone"},{merge:true});}
+  if(pendingPhoneSignup){const name=fullName.value.trim();await updateProfile(user,{displayName:name});await setDoc(doc(db,"users",user.uid),{uid:user.uid,name,age:Number($("signupAge").value),phoneNumber:user.phoneNumber||"",phoneVerified:true,createdAt:serverTimestamp(),loginMethod:"phone"},{merge:true});}
   else{await setDoc(doc(db,"users",user.uid),{uid:user.uid,phoneNumber:user.phoneNumber||"",phoneVerified:true,name:user.displayName||"Student",loginMethod:"phone"},{merge:true});}
   pendingPhoneSignup=false;phoneConfirmation=null;$("phoneOtp").value="";showUser(user,false);showPage("home");authMessage.textContent=isSignup?"मोबाइल से आपका अकाउंट बन गया है।":"मोबाइल OTP से Login सफल!";
  }catch(e){authMessage.textContent=e.code?friendlyAuthError(e):e.message||"OTP Verify नहीं हुआ।";}finally{btn.disabled=false;}
@@ -612,7 +612,7 @@ $("accountVerifyOtp").addEventListener("click",async()=>{
 $("accountLinkEmail").addEventListener("click",async()=>{
  const msg=$("accountEmailMessage"),btn=$("accountLinkEmail");btn.disabled=true;
  try{const user=auth.currentUser;if(!user||await checkRole(user))throw Error("पहले Student अकाउंट में Login करें।");if(user.email)throw Error("इस अकाउंट में ईमेल पहले से जुड़ा है।");
-  const mail=$("accountEmail").value.trim(),pass=$("accountEmailPassword").value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))throw Error("ईमेल एड्रेस सही नहीं है।");if(pass.length<6)throw Error("पासवर्ड कम से कम 6 अक्षरों का रखें।");
+  const mail=$("accountEmail").value.trim(),pass=$("accountEmailPassword").value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))throw Error("ईमेल एड्रेस सही नहीं है।");if(!/^\d{6}$/.test(pass))throw Error("पासवर्ड ठीक 6 अंकों का होना चाहिए।");
   const credential=EmailAuthProvider.credential(mail,pass);const result=await linkWithCredential(user,credential);
   await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,email:result.user.email,emailVerified:result.user.emailVerified},{merge:true});msg.textContent="ईमेल इसी मोबाइल अकाउंट से जुड़ गया है। अब ईमेल या मोबाइल दोनों से Login कर सकते हैं।";showUser(result.user,false);
  }catch(e){msg.textContent=e.code?friendlyAuthError(e):e.message||"ईमेल नहीं जुड़ पाया।";}finally{btn.disabled=false;}
@@ -772,7 +772,7 @@ const builtinFreeTests=[
  function optionTextPair(q,i){const raw=(q.options||[])[i];let hi=(q.optionsHi||q.options_hi||[])[i],en=(q.optionsEn||q.options_en||[])[i];if(raw&&typeof raw==='object'){hi=hi??raw.hi??raw.hindi??raw.textHi;en=en??raw.en??raw.english??raw.textEn;}else{hi=hi??raw;en=en??raw;}return {hi:String(hi??''),en:String(en??'')};}
  function questionTextFor(q){const p=questionTextPair(q);return examDisplayLanguage==='hi'?p.hi:examDisplayLanguage==='en'?p.en:[p.hi,p.en].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' / ');}
  function questionOptionsFor(q){return (q.optionsHi||q.options_hi||q.optionsEn||q.options_en||q.options||[]).map((_,i)=>{const p=optionTextPair(q,i);return examDisplayLanguage==='hi'?p.hi:examDisplayLanguage==='en'?p.en:[p.hi,p.en].filter((v,j,a)=>v&&a.indexOf(v)===j).join(' / ');});}
- function paletteState(i){if(i===activeQuestionIndex)return 'current';if(markedForReview.has(i))return 'review';if(activeAnswers[i]!==undefined)return 'answered';return 'unanswered';}
+ function paletteState(i){if(markedForReview.has(i))return 'review';if(activeAnswers[i]!==undefined)return 'answered';if(i===activeQuestionIndex)return 'current';return 'unanswered';}
  function renderQuestionPalette(){const root=$('questionPalette');if(!root)return;root.innerHTML='';(activeTest.questions||[]).forEach((q,i)=>{const b=el('button',String(i+1),'question-number '+paletteState(i));b.type='button';b.title='प्रश्न '+(i+1);b.onclick=()=>{navigateQuestion(i);$('questionGridPanel')?.classList.remove('open');document.querySelector('.btn-grid-toggle')?.setAttribute('aria-expanded','false');};root.append(b);});}
  function renderSectionTabs(){const root=$('testSections');if(!root)return;root.innerHTML='';const all=el('button','सभी प्रश्न','section-tab active');all.type='button';all.onclick=()=>{root.querySelectorAll('button').forEach(x=>x.classList.remove('active'));all.classList.add('active');};root.append(all);testSectionNames().forEach(name=>{const b=el('button',name,'section-tab');b.type='button';b.onclick=()=>{root.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const first=(activeTest.questions||[]).findIndex(q=>String(q.section||q.subject||'सामान्य').trim()===name);if(first>=0)navigateQuestion(first);};root.append(b);});}
  function navigateQuestion(next){if(!activeTest||next<0||next>=activeTest.questions.length)return;stopQuestionClock();activeQuestionIndex=next;renderCurrentQuestion();startQuestionClock();saveLocalAttempt();}
@@ -1059,10 +1059,10 @@ authForm.addEventListener("submit",async e=>{
  e.preventDefault();if(authMethod==="phone")return;if(authBusy)return;authBusy=true;$("submitAuth").disabled=true;authMessage.textContent="कृपया प्रतीक्षा करें...";
  try{
   const mail=email.value.trim(),pass=password.value,name=fullName.value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))throw Error("ईमेल एड्रेस सही नहीं है।");if(pass.length<6)throw Error("पासवर्ड कम से कम 6 अक्षरों का रखें।");
-  if(isSignup){if(loginMode!=="student")throw Error("Admin अकाउंट इस फॉर्म से नहीं बनाया जा सकता।");if(!name)throw Error("कृपया अपना पूरा नाम लिखें।");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))throw Error("ईमेल एड्रेस सही नहीं है।");if(loginMode==="student"&&!/^\d{6}$/.test(pass))throw Error("पासवर्ड ठीक 6 अंकों का होना चाहिए।");if(loginMode==="admin"&&pass.length<6)throw Error("Admin पासवर्ड कम से कम 6 अक्षरों का रखें।");
+  if(isSignup){if(loginMode!=="student")throw Error("Admin अकाउंट इस फॉर्म से नहीं बनाया जा सकता।");if(!name)throw Error("कृपया अपना पूरा नाम लिखें।");const age=Number($("signupAge").value);if(!Number.isInteger(age)||age<13||age>100)throw Error("कृपया 13 से 100 के बीच सही उम्र लिखें।");
    const result=await createUserWithEmailAndPassword(auth,mail,pass);await updateProfile(result.user,{displayName:name});
-   await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name,email:mail,createdAt:serverTimestamp(),loginMethod:"email"},{merge:true});
+   await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name,age,email:mail,createdAt:serverTimestamp(),loginMethod:"email"},{merge:true});
    showUser(result.user,false);showPage("home");authMessage.textContent="ईमेल से आपका अकाउंट बन गया है।";
   }else{
    const result=await signInWithEmailAndPassword(auth,mail,pass),admin=await checkRole(result.user);
@@ -1174,6 +1174,8 @@ pnkLoadBanner();pnkLoadBannerForm();pnkLoadHomeVisibility();pnkLoadStudyStructur
   "कृपया प्रतीक्षा करें...":"Please wait...",
   "ईमेल एड्रेस सही नहीं है।":"Please enter a valid email address.",
   "पासवर्ड कम से कम 6 अक्षरों का रखें।":"Password must be at least 6 characters long.",
+  "पासवर्ड ठीक 6 अंकों का होना चाहिए।":"Password must be exactly 6 digits.",
+  "कृपया 13 से 100 के बीच सही उम्र लिखें।":"Please enter a valid age between 13 and 100.",
   "Admin अकाउंट इस फॉर्म से नहीं बनाया जा सकता।":"An Admin account cannot be created using this form.",
   "कृपया अपना पूरा नाम लिखें।":"Please enter your full name.",
   "ईमेल से आपका अकाउंट बन गया है।":"Your account has been created successfully using email.",
@@ -1778,5 +1780,18 @@ body.test-active .solution-back-top{position:fixed!important;top:10px!important;
 body.test-active .solution-review.solution-only{padding:62px 4px 20px!important}
 </style>
 
+
+<style id="pnk-dec15-auth-grid-fixes">
+/* Student signup: clear fields and strict six-digit numeric PIN. */
+#password{letter-spacing:2px;font-variant-numeric:tabular-nums}
+#signupAgeWrap{margin:7px 0}
+#signupAgeWrap input{width:100%;padding:12px;border:1px solid #d7e1ed;border-radius:8px}
+.question-number.current{outline:3px solid #2468c9!important;outline-offset:2px}
+.question-number.answered{background:#16864b!important;border-color:#16864b!important;color:#fff!important}
+.question-number.review{background:#f2c94c!important;border-color:#d7a92c!important;color:#3d3210!important}
+.question-number.unanswered{background:#e5e7eb!important;color:#344054!important}
+.question-number.wrong{background:#d92d20!important;border-color:#d92d20!important;color:#fff!important}
+.pnk-grid-close{position:sticky;top:0}
+</style>
 </body>
 </html>
