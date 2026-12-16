@@ -706,12 +706,28 @@ const builtinFreeTests=[
   const solutionGridPanel=el('div','','pnk-solution-grid-panel hidden');solutionGridPanel.id='pnkSolutionQuestionGrid';
   const solutionGridHint=el('small','किसी भी प्रश्न नंबर को छूकर सीधे उस प्रश्न पर जाएँ।','pnk-solution-grid-hint');
   const solutionGridNumbers=el('div','','pnk-solution-question-grid');
-  qs.forEach((q,i)=>{const b=el('button',String(i+1),'pnk-solution-grid-number');b.type='button';b.setAttribute('aria-label','प्रश्न '+(i+1));b.addEventListener('click',()=>{showSolutionQuestion(i);solutionGridPanel.classList.add('hidden');solutionGridToggle.setAttribute('aria-expanded','false');solutionGridToggle.textContent='▦ प्रश्न ग्रिड खोलें';});solutionGridNumbers.append(b);});
-  solutionGridPanel.append(solutionGridHint,solutionGridNumbers);solutionGridWrap.append(solutionGridToggle,solutionGridPanel);
+  qs.forEach((q,i)=>{const b=el('button',String(i+1),'pnk-solution-grid-number');b.type='button';b.setAttribute('aria-label','प्रश्न '+(i+1));b.addEventListener('click',()=>{setSolutionView('single');showSolutionQuestion(i);solutionGridPanel.classList.add('hidden');solutionGridToggle.setAttribute('aria-expanded','false');solutionGridToggle.textContent='▦ प्रश्न ग्रिड खोलें';});solutionGridNumbers.append(b);});
+  solutionGridPanel.append(solutionGridHint,solutionGridNumbers);
+  const solutionModeActions=el('div','','pnk-solution-mode-actions');
+  const singleSolutionBtn=el('button','Single Solution','btn pnk-solution-mode-btn active');singleSolutionBtn.type='button';
+  const fullSolutionBtn=el('button','Full Solution','btn pnk-solution-mode-btn');fullSolutionBtn.type='button';
+  solutionGridWrap.append(solutionGridToggle,solutionModeActions,solutionGridPanel);
+  solutionModeActions.append(singleSolutionBtn,fullSolutionBtn);
+  function setSolutionView(mode){
+    const full=mode==='full';solutions.classList.toggle('pnk-full-solution-mode',full);
+    singleSolutionBtn.classList.toggle('active',!full);fullSolutionBtn.classList.toggle('active',full);
+    singleSolutionBtn.setAttribute('aria-pressed',String(!full));fullSolutionBtn.setAttribute('aria-pressed',String(full));
+    if(full){
+      solutions.querySelectorAll('.solution-item').forEach(row=>{row.classList.remove('hidden');row._setSolutionAnswerVisible?.(true);});
+      solutionGridNumbers.querySelectorAll('button').forEach((b,i)=>{b.classList.remove('current');b.classList.toggle('answered',activeAnswers[i]!==undefined);});
+    }else{showSolutionQuestion(solutionIndex);}
+  }
+  singleSolutionBtn.addEventListener('click',()=>setSolutionView('single'));
+  fullSolutionBtn.addEventListener('click',()=>setSolutionView('full'));
   solutionGridToggle.addEventListener('click',()=>{const opening=solutionGridPanel.classList.contains('hidden');solutionGridPanel.classList.toggle('hidden',!opening);solutionGridToggle.setAttribute('aria-expanded',opening?'true':'false');solutionGridToggle.textContent=opening?'✕ प्रश्न ग्रिड बंद करें':'▦ प्रश्न ग्रिड खोलें';});
   // Move the back control, heading and grid above the question cards (mobile first).
   solutions.prepend(solutionBack,solutionsHeading,solutionGridWrap);
-  solutionToggle.onclick=()=>{const opening=solutions.classList.contains('hidden');solutions.classList.toggle('hidden',!opening);report.classList.toggle('hidden',opening);result.classList.toggle('solution-mode',opening);if(opening)solutions.classList.remove('hidden');applyPostTestLanguage();if(opening){showSolutionQuestion(0);solutions.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>showSolutionQuestion(0),180);}else report.scrollIntoView({behavior:'smooth',block:'start'});};
+  solutionToggle.onclick=()=>{const opening=solutions.classList.contains('hidden');solutions.classList.toggle('hidden',!opening);report.classList.toggle('hidden',opening);result.classList.toggle('solution-mode',opening);if(opening)solutions.classList.remove('hidden');applyPostTestLanguage();if(opening){setSolutionView('single');showSolutionQuestion(0);solutions.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>showSolutionQuestion(0),180);}else report.scrollIntoView({behavior:'smooth',block:'start'});};
   const reportTitleRow=el('div','','report-title-row');reportTitleRow.append(reportHeading);report.append(langPicker,reportTitleRow,scoreLine,stats,marking);result.append(postTitle,resultActions,report,solutions);applyPostTestLanguage();
   const back=el('button','← Back to Tests','btn btn-soft result-back-top');back.type='button';back.onclick=()=>{document.body.classList.remove('test-active');$('testRunner').style.display='none';$('globalTestTimer').style.display='none';resetTestCategories();};result.append(back);r.append(result);
   const ownerKey=auth.currentUser?auth.currentUser.uid:'guest';localStorage.removeItem('pnk_deadline_'+ownerKey+'_'+activeTest.id);saveLocalAttempt();localStorage.removeItem('pnk_active_attempt_'+ownerKey+'_'+activeTest.id);localStorage.removeItem('pnk_resume_test_id');localStorage.removeItem('pnk_resume_owner_uid');
@@ -2071,4 +2087,43 @@ body.test-active #questionGridPanel.open{z-index:1000000!important;pointer-event
 @media(max-width:480px){.solution-review .pnk-solution-grid-toggle{min-height:48px!important;font-size:14px!important}.solution-review .pnk-solution-question-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}.solution-review .pnk-solution-grid-number{min-height:46px!important;font-size:14px!important}}
 @media(max-width:360px){.solution-review .pnk-solution-question-grid{gap:5px!important}.solution-review .pnk-solution-grid-number{min-height:43px!important;font-size:13px!important}}
 </style>
+
+<style id="pnk-dec16-grid-half-drawer-full-solution-v3">
+/* Exam grid: reliable half-screen drawer that drops down below the sticky test toolbar. */
+body.test-active .exam-topbar{position:sticky!important;top:0!important;z-index:1000002!important;overflow:visible!important;background:#f5f8fc!important}
+body.test-active .exam-topbar>.btn-grid-toggle{position:relative!important;left:auto!important;top:auto!important;z-index:1000004!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:100%!important;min-width:0!important;min-height:40px!important;align-items:center!important;justify-content:center!important;touch-action:manipulation!important}
+body.test-active #questionGridPanel{display:none!important}
+body.test-active #questionGridPanel.open{display:block!important;position:fixed!important;left:0!important;right:0!important;top:112px!important;bottom:auto!important;width:100vw!important;height:50vh!important;max-height:50vh!important;min-height:220px!important;z-index:1000003!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;background:#f7faff!important;border:1px solid #cbd9e9!important;border-radius:0 0 16px 16px!important;box-shadow:0 12px 30px #102b5050!important;padding:12px 14px calc(18px + env(safe-area-inset-bottom))!important;visibility:visible!important;pointer-events:auto!important}
+body.test-active #questionGridPanel.open .question-palette{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;max-height:none!important;overflow:visible!important}
+body.test-active #questionGridPanel.open .question-number{display:grid!important;place-items:center!important;min-width:0!important;min-height:44px!important;touch-action:manipulation!important;pointer-events:auto!important}
+body.test-active.test-grid-open{overflow:hidden!important}
+.solution-review .pnk-solution-grid-toolbar{display:block!important;position:sticky!important;top:62px!important;z-index:100!important;padding:8px!important;margin:8px 0 14px!important;background:#f4f8fd!important;border:1px solid #dce6f2!important;border-radius:12px!important;box-shadow:0 4px 14px #173e6810!important}
+.solution-review .pnk-solution-grid-toggle{width:100%!important;min-height:44px!important}
+.solution-review .pnk-solution-mode-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:8px!important}
+.solution-review .pnk-solution-mode-btn{width:100%!important;min-height:42px!important;background:#eaf2fb!important;color:#174f91!important;border:1px solid #cbd9e9!important;font-weight:900!important}
+.solution-review .pnk-solution-mode-btn.active{background:#123d70!important;color:#fff!important;border-color:#123d70!important;box-shadow:0 0 0 2px #f4bd55!important}
+.solution-review .pnk-solution-grid-panel{max-height:50vh!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+.solution-review.pnk-full-solution-mode .solution-item{display:block!important;margin-bottom:16px!important;break-inside:avoid!important}
+.solution-review.pnk-full-solution-mode .solution-options-list,
+.solution-review.pnk-full-solution-mode .solution-status,
+.solution-review.pnk-full-solution-mode .solution-your-answer,
+.solution-review.pnk-full-solution-mode .solution-question-nav,
+.solution-review.pnk-full-solution-mode .solution-reveal{display:none!important}
+.solution-review.pnk-full-solution-mode .solution-details{display:block!important}
+.solution-review.pnk-full-solution-mode .solution-details.hidden{display:block!important}
+.solution-review.pnk-full-solution-mode .solution-item .solution-details{padding:10px 0!important;border-top:1px solid #dce6f2!important}
+.solution-review.pnk-full-solution-mode .solution-item .solution-question{margin-bottom:8px!important}
+@media(max-width:480px){body.test-active #questionGridPanel.open{top:104px!important;height:50vh!important;max-height:50vh!important;min-height:210px!important;padding:10px!important}.solution-review .pnk-solution-grid-toolbar{top:58px!important}.solution-review .pnk-solution-mode-btn{font-size:12px!important;padding:8px 5px!important}}
+</style>
+<script id="pnk-dec16-grid-drawer-touch-v3">
+(()=>{
+ const panel=()=>document.getElementById('questionGridPanel');
+ const sync=()=>{const p=panel(),open=!!(p&&p.classList.contains('open')&&document.body.classList.contains('test-active'));document.body.classList.toggle('test-grid-open',open);const b=document.querySelector('.btn-grid-toggle');if(b){b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕ बंद करें':'▦ Grid';}};
+ document.addEventListener('click',e=>{const t=e.target.closest('.btn-grid-toggle');if(t){setTimeout(sync,0);setTimeout(sync,100);}if(e.target.closest('#questionPalette .question-number'))setTimeout(sync,0);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel()?.classList.remove('open');sync();}});
+ const watch=()=>{const p=panel();if(p&&window.MutationObserver)new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['class']});sync();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
+})();
+</script>
+
 </body></html>
