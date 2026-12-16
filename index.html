@@ -2254,15 +2254,3 @@ body.test-active.test-grid-open{overflow:hidden!important}
 
 </body>
 </html>
-
-
-
-<!-- PNK December update: reliable mobile grid toggle state -->
-<style id="pnk-grid-toggle-final-fix">
-body.test-active .exam-side#questionGridPanel.open{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;z-index:99999!important;overflow-y:auto!important;background:#f6f9fd!important;padding:16px 14px calc(24px + env(safe-area-inset-bottom))!important}
-body.test-active .exam-side#questionGridPanel.open .question-palette{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important;max-height:none!important;overflow:visible!important}
-body.test-active.test-grid-open{overflow:hidden!important}
-</style>
-<script id="pnk-grid-toggle-final-fix-js">
-(()=>{const sync=()=>{const panel=document.getElementById('questionGridPanel'),open=!!(panel&&panel.classList.contains('open')&&document.body.classList.contains('test-active'));document.body.classList.toggle('test-grid-open',open);const b=document.querySelector('.btn-grid-toggle');if(b){b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕ Close':'▦ Grid';}};document.addEventListener('click',e=>{const b=e.target.closest('.btn-grid-toggle');if(b){setTimeout(sync,30);setTimeout(sync,180);}if(e.target.closest('.pnk-grid-close'))setTimeout(sync,0);if(e.target.closest('#questionPalette .question-number'))setTimeout(sync,0);});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('questionGridPanel')?.classList.remove('open');sync();}});const watch=()=>{const p=document.getElementById('questionGridPanel');if(p)new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['class']});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();})();
-</script>
