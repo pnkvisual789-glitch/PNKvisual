@@ -898,7 +898,10 @@ const builtinFreeTests=[
       const marker=String.fromCharCode(65+j)+'. ';
       const chosenThis=chosen!==undefined&&Number(chosen)===j,correctThis=j===correctIndex;
       line.classList.toggle('is-selected',chosenThis);
-      line.classList.toggle('is-correct-option',correctThis);
+      line.classList.toggle('is-correct-option',false);
+      line.classList.toggle('is-wrong-option',false);
+      line.dataset.chosen=chosenThis?'true':'false';
+      line.dataset.correct=correctThis?'true':'false';
       const label=el('span','','solution-option-label');
       label.dataset.hi=marker+(op.hi||op.en||'');
       label.dataset.en=marker+(op.en||op.hi||'');
@@ -920,16 +923,31 @@ const builtinFreeTests=[
     exp.dataset.en=expEn;exp.dataset.hi=expHi;
     const reveal=el('button','उत्तर और Explanation देखें','btn btn-soft solution-reveal');reveal.type='button';
     const details=el('div','','solution-details hidden');
-    details.append(status,optionList,yourAnswer,answer);
+    details.append(status,yourAnswer,answer);
     if(expHi||expEn)details.append(exp);else details.append(el('p','इस प्रश्न की व्याख्या अभी एडमिन ने नहीं जोड़ी है।','solution-explanation-missing'));
-    reveal.addEventListener('click',()=>{details.classList.toggle('hidden');reveal.textContent=details.classList.contains('hidden')?(examDisplayLanguage==='en'?'Show Answer & Explanation':'उत्तर और Explanation देखें'):(examDisplayLanguage==='en'?'Hide Answer':'उत्तर छिपाएँ');});
-    row.append(question,details);row.dataset.questionIndex=String(i);row._solutionReveal=reveal;solutions.append(row);
+    function setSolutionAnswerVisible(visible){
+      details.classList.toggle('hidden',!visible);
+      optionList.querySelectorAll('.solution-option-line').forEach(option=>{
+        const isCorrect=option.dataset.correct==='true';
+        const isChosen=option.dataset.chosen==='true';
+        option.classList.toggle('is-correct-option',visible&&isCorrect);
+        option.classList.toggle('is-wrong-option',visible&&isChosen&&!isCorrect);
+        const tag=option.querySelector('.solution-option-tag');
+        if(tag){
+          tag.textContent=visible?(examDisplayLanguage==='en'?(isCorrect?'✓ Correct Answer':isChosen?'← Your Answer':''):(isCorrect?'✓ सही उत्तर':isChosen?'← आपका चुना हुआ':'')):'';
+        }
+      });
+      reveal.textContent=visible?(examDisplayLanguage==='en'?'Hide Answer':'उत्तर छिपाएँ'):(examDisplayLanguage==='en'?'Show Answer':'उत्तर दिखाएँ');
+      reveal.setAttribute('aria-expanded',visible?'true':'false');
+    }
+    reveal.addEventListener('click',()=>setSolutionAnswerVisible(details.classList.contains('hidden')));
+    row.append(question,optionList,details);row.dataset.questionIndex=String(i);row._solutionReveal=reveal;row._setSolutionAnswerVisible=setSolutionAnswerVisible;solutions.append(row);
   });
   const solutionNav=el('div','','solution-question-nav');const solutionPrev=el('button','← Previous','btn btn-soft');const solutionRevealSlot=el('div','','solution-reveal-slot');const solutionNext=el('button','Next →','btn btn-blue');solutionPrev.type=solutionNext.type='button';solutionNav.append(solutionPrev,solutionRevealSlot,solutionNext);solutions.append(solutionNav);
-  function showSolutionQuestion(index){solutionIndex=Math.max(0,Math.min(qs.length-1,index));solutions.querySelectorAll('.solution-item').forEach((node,i)=>{node.classList.toggle('hidden',i!==solutionIndex);if(i!==solutionIndex)node.querySelector('.solution-details')?.classList.add('hidden');const reveal=node._solutionReveal;if(reveal){reveal.textContent=examDisplayLanguage==='en'?'Show Answer & Explanation':'उत्तर और Explanation देखें';if(i===solutionIndex)solutionRevealSlot.replaceChildren(reveal);}});solutionGrid.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('current',i===solutionIndex);});solutionPrev.disabled=solutionIndex===0;solutionNext.disabled=solutionIndex>=qs.length-1;const current=solutions.querySelector('#solution-question-'+solutionIndex);current?.scrollIntoView({behavior:'smooth',block:'start'});}
+  function showSolutionQuestion(index){solutionIndex=Math.max(0,Math.min(qs.length-1,index));solutions.querySelectorAll('.solution-item').forEach((node,i)=>{node.classList.toggle('hidden',i!==solutionIndex);if(i!==solutionIndex)node._setSolutionAnswerVisible?.(false);const reveal=node._solutionReveal;if(reveal&&i===solutionIndex){node._setSolutionAnswerVisible?.(false);solutionRevealSlot.replaceChildren(reveal);}});solutionGrid.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('current',i===solutionIndex);});solutionPrev.disabled=solutionIndex===0;solutionNext.disabled=solutionIndex>=qs.length-1;const current=solutions.querySelector('#solution-question-'+solutionIndex);current?.scrollIntoView({behavior:'smooth',block:'start'});}
   solutionPrev.onclick=()=>showSolutionQuestion(solutionIndex-1);solutionNext.onclick=()=>showSolutionQuestion(solutionIndex+1);
   const postTitle=el('h2','','post-test-title');
-  function applyPostTestLanguage(){const en=examDisplayLanguage==='en';postTitle.textContent=en?(auto?'⏰ Time Over — Test Submitted':'✓ Test Submitted'):(auto?'⏰ समय समाप्त — टेस्ट जमा हो गया':'✓ टेस्ट जमा हो गया');reportHeading.textContent=en?'Your Report Card':'आपका रिपोर्ट कार्ड';scoreLabel.textContent=en?'Your Score':'आपका स्कोर';statNodes.forEach(x=>x.lab.textContent=en?x.en:x.hi);marking.textContent=en?'Marking: +'+positive+' per correct answer • Negative marking: '+(negativeOn?'−'+negative:'Off'):'अंक: हर सही उत्तर पर +'+positive+' • नेगेटिव मार्किंग: '+(negativeOn?'−'+negative:'बंद');solutionToggle.textContent=solutions.classList.contains('hidden')?(en?'View Solutions':'सॉल्यूशन देखें'):(en?'Back to Report Card':'रिपोर्ट कार्ड पर वापस जाएँ');solutionsHeading.textContent=en?'Solution':'Solution / समाधान';solutions.querySelectorAll('.solution-question,.solution-status,.solution-option-label,.solution-option-tag,.solution-answer,.solution-your-answer,.solution-explanation').forEach(n=>{n.textContent=en?(n.dataset.en||''):(n.dataset.hi||'');});solutions.querySelectorAll('.solution-reveal').forEach(b=>{const details=b.nextElementSibling;b.textContent=details?.classList.contains('hidden')?(en?'Show Answer & Explanation':'उत्तर और Explanation देखें'):(en?'Hide Answer':'उत्तर छिपाएँ');});langPicker.querySelectorAll('button').forEach(b=>{const active=b.dataset.lang===examDisplayLanguage;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});}
+  function applyPostTestLanguage(){const en=examDisplayLanguage==='en';postTitle.textContent=en?(auto?'⏰ Time Over — Test Submitted':'✓ Test Submitted'):(auto?'⏰ समय समाप्त — टेस्ट जमा हो गया':'✓ टेस्ट जमा हो गया');reportHeading.textContent=en?'Your Report Card':'आपका रिपोर्ट कार्ड';scoreLabel.textContent=en?'Your Score':'आपका स्कोर';statNodes.forEach(x=>x.lab.textContent=en?x.en:x.hi);marking.textContent=en?'Marking: +'+positive+' per correct answer • Negative marking: '+(negativeOn?'−'+negative:'Off'):'अंक: हर सही उत्तर पर +'+positive+' • नेगेटिव मार्किंग: '+(negativeOn?'−'+negative:'बंद');solutionToggle.textContent=solutions.classList.contains('hidden')?(en?'Solution':'सॉल्यूशन'):(en?'Back to Report':'रिपोर्ट पर वापस');solutionsHeading.textContent=en?'Solution':'Solution / समाधान';solutions.querySelectorAll('.solution-question,.solution-status,.solution-option-label,.solution-option-tag,.solution-answer,.solution-your-answer,.solution-explanation').forEach(n=>{n.textContent=en?(n.dataset.en||''):(n.dataset.hi||'');});solutions.querySelectorAll('.solution-reveal').forEach(b=>{const item=b.closest('.solution-item'),details=item?.querySelector('.solution-details'),visible=!!details&&!details.classList.contains('hidden');b.textContent=visible?(en?'Hide Answer':'उत्तर छिपाएँ'):(en?'Show Answer':'उत्तर दिखाएँ');b.setAttribute('aria-expanded',visible?'true':'false');item?.querySelectorAll('.solution-option-line').forEach(option=>{const correct=option.dataset.correct==='true',chosen=option.dataset.chosen==='true',tag=option.querySelector('.solution-option-tag');if(tag)tag.textContent=visible?(en?(correct?'✓ Correct Answer':chosen?'← Your Answer':''):(correct?'✓ सही उत्तर':chosen?'← आपका चुना हुआ':'')):'';option.classList.toggle('is-correct-option',visible&&correct);option.classList.toggle('is-wrong-option',visible&&chosen&&!correct);});});langPicker.querySelectorAll('button').forEach(b=>{const active=b.dataset.lang===examDisplayLanguage;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});}
   langPicker.className='post-test-language';[['hi','हिंदी'],['en','English']].forEach(([v,label])=>{const b=el('button',label,'exam-language-btn');b.type='button';b.dataset.lang=v;b.onclick=()=>{examDisplayLanguage=v;applyPostTestLanguage();};langPicker.append(b);});
   solutionBack.onclick=()=>{solutions.classList.add('hidden');report.classList.remove('hidden');result.classList.remove('solution-mode');applyPostTestLanguage();report.scrollIntoView({behavior:'smooth',block:'start'});};solutions.append(solutionBack,solutionsHeading,solutionGridWrap);solutionToggle.onclick=()=>{const opening=solutions.classList.contains('hidden');solutions.classList.toggle('hidden',!opening);report.classList.toggle('hidden',opening);result.classList.toggle('solution-mode',opening);if(opening)solutions.classList.remove('hidden');applyPostTestLanguage();if(opening){showSolutionQuestion(0);solutions.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>showSolutionQuestion(0),180);}else report.scrollIntoView({behavior:'smooth',block:'start'});};
   const reportTitleRow=el('div','','report-title-row');reportTitleRow.append(reportHeading);report.append(langPicker,reportTitleRow,scoreLine,stats,marking);result.append(postTitle,resultActions,report,solutions);applyPostTestLanguage();
@@ -2250,7 +2268,46 @@ body.test-active.test-grid-open{overflow:hidden!important}
   .solution-option-label{font-size:13px!important}
   .solution-option-tag{font-size:10px!important;max-width:105px}
 }
+
+/* PNK solution review update: always-visible choices and equal result actions. */
+.result-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+.result-actions>.solution-toggle,.result-actions>.result-retest{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:50px!important;height:50px!important;margin:0!important;padding:10px 12px!important;border-radius:11px!important;font-size:16px!important;font-weight:900!important;text-align:center!important;letter-spacing:0!important}
+.result-actions>.solution-toggle{background:linear-gradient(110deg,#12365f,#1768b2)!important;color:#fff!important}
+.result-actions>.result-retest{background:#fff4d9!important;color:#76520d!important;border:1px solid #e8c56f!important}
+.exam-result.solution-mode .result-actions{display:none!important}
+.solution-review.solution-only{padding-top:8px!important}
+body.test-active .solution-review .solution-back-top{position:relative!important;top:auto!important;left:auto!important;z-index:2!important;margin:0 0 12px!important;box-shadow:none!important}
+.solution-review .solution-back-top{display:inline-flex!important;position:relative!important;top:auto!important;left:auto!important;z-index:2!important;margin:0 0 12px!important}
+.solution-review .solution-item{display:block!important}
+.solution-review .solution-options-list{display:grid!important}
+.solution-review .solution-details.hidden{display:none!important}
+.solution-option-line.is-selected{border:1px solid #dce5ef!important;background:#f8fbff!important}
+.solution-option-line.is-correct-option{border:2px solid #26945a!important;background:#e8f8ee!important;color:#17633c!important}
+.solution-option-line.is-wrong-option{border:2px solid #d64545!important;background:#fff0f0!important;color:#9d2424!important}
+.solution-option-line.is-selected.is-correct-option{background:#e8f8ee!important}
+.solution-option-line.is-selected.is-wrong-option{background:#fff0f0!important}
+.solution-question{font-size:clamp(18px,2.5vw,22px)!important;line-height:1.7!important;font-weight:850!important;color:#173f70!important;margin:0 0 14px!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+.solution-option-label{font-size:15px!important;line-height:1.7!important}
+.solution-option-tag{font-size:12px!important}
+.solution-question-nav{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(112px,1.2fr) minmax(0,1fr)!important;align-items:center!important;gap:8px!important}
+.solution-question-nav>button{width:100%!important;min-height:48px!important}
+.solution-reveal-slot .solution-reveal{width:100%!important;min-height:48px!important;font-size:13px!important;font-weight:900!important;background:#fff2d3!important;color:#76520d!important;border:1px solid #e8c56f!important}
+.solution-status{margin:0 0 10px!important}
+.solution-your-answer,.solution-answer,.solution-explanation{margin:10px 0!important}
+@media(max-width:480px){.result-actions{gap:8px!important}.result-actions>.solution-toggle,.result-actions>.result-retest{height:48px!important;min-height:48px!important;font-size:15px!important;padding:8px 6px!important}.solution-item{padding:12px!important}.solution-option-line{padding:10px!important}.solution-option-label{font-size:14px!important}.solution-question-nav{grid-template-columns:minmax(0,1fr) minmax(104px,1.2fr) minmax(0,1fr)!important;gap:5px!important}.solution-question-nav>button{font-size:12px!important;padding:8px 4px!important}.solution-reveal-slot .solution-reveal{font-size:11px!important;padding:7px 3px!important}}
 </style>
 
 </body>
 </html>
+
+
+
+<!-- PNK December update: reliable mobile grid toggle state -->
+<style id="pnk-grid-toggle-final-fix">
+body.test-active .exam-side#questionGridPanel.open{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;z-index:99999!important;overflow-y:auto!important;background:#f6f9fd!important;padding:16px 14px calc(24px + env(safe-area-inset-bottom))!important}
+body.test-active .exam-side#questionGridPanel.open .question-palette{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important;max-height:none!important;overflow:visible!important}
+body.test-active.test-grid-open{overflow:hidden!important}
+</style>
+<script id="pnk-grid-toggle-final-fix-js">
+(()=>{const sync=()=>{const panel=document.getElementById('questionGridPanel'),open=!!(panel&&panel.classList.contains('open')&&document.body.classList.contains('test-active'));document.body.classList.toggle('test-grid-open',open);const b=document.querySelector('.btn-grid-toggle');if(b){b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕ Close':'▦ Grid';}};document.addEventListener('click',e=>{const b=e.target.closest('.btn-grid-toggle');if(b){setTimeout(sync,30);setTimeout(sync,180);}if(e.target.closest('.pnk-grid-close'))setTimeout(sync,0);if(e.target.closest('#questionPalette .question-number'))setTimeout(sync,0);});document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('questionGridPanel')?.classList.remove('open');sync();}});const watch=()=>{const p=document.getElementById('questionGridPanel');if(p)new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['class']});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();})();
+</script>
