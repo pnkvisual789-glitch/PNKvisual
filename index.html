@@ -587,7 +587,7 @@ const builtinFreeTests=[
   document.body.classList.add('test-active');showPage('tests');$('testCatalog').style.display='none';const runner=$('testRunner');runner.style.display='block';runner.className='exam-shell';runner.innerHTML='';
   const head=el('div','','exam-topbar');const timerSlot=el('div','','exam-timer-slot');const timerBadge=$('globalTestTimer');if(timerBadge){timerBadge.style.display='none';timerBadge.classList.remove('urgent');timerSlot.append(timerBadge);}const langRow=el('div','','exam-language-row');[['hi','हिंदी'],['en','English']].forEach(([value,label])=>{const b=el('button',label,'exam-language-btn'+(examDisplayLanguage===value?' active':''));b.type='button';b.setAttribute('aria-pressed',examDisplayLanguage===value?'true':'false');b.onclick=()=>{if(examDisplayLanguage===value)return;examDisplayLanguage=value;langRow.querySelectorAll('button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false');});renderCurrentQuestion();};langRow.append(b);});const languageSlot=el('div','','exam-language-slot');languageSlot.append(langRow);const submitTop=el('button','Submit','btn btn-submit exam-submit-top');submitTop.type='button';submitTop.onclick=()=>{if(confirm('क्या आप टेस्ट सबमिट करना चाहते हैं?'))submitActiveTest(false);};const gridToggle=el('button','▦ Grid','btn btn-grid-toggle');gridToggle.type='button';gridToggle.setAttribute('aria-controls','questionGridPanel');gridToggle.setAttribute('aria-expanded','false');gridToggle.onclick=()=>{const panel=$('questionGridPanel');if(!panel)return;const open=panel.classList.toggle('open');gridToggle.setAttribute('aria-expanded',open?'true':'false');if(open)panel.focus?.();};head.append(timerSlot,languageSlot,gridToggle,submitTop);runner.append(head);
   const sections=el('div','','exam-sections');sections.id='testSections';runner.append(sections);
-  const layout=el('div','','exam-layout');const main=el('div','','exam-main');const palette=el('aside','','exam-side');palette.id='questionGridPanel';palette.classList.remove('open');palette.append(el('h3','प्रश्न सूची','palette-title'));const legend=el('div','','palette-legend');legend.innerHTML='<span>🟦 वर्तमान</span><span>🟩 उत्तर दिया</span><span>⬜ बाकी</span><span>🟧 Review</span>';palette.append(legend);const numbers=el('div','','question-palette');numbers.id='questionPalette';palette.append(numbers);layout.append(main,palette);runner.append(layout);const progress=el('p','0 / '+t.questions.length+' उत्तर दिए','exam-progress');progress.id='testProgress';runner.append(progress);
+  const layout=el('div','','exam-layout');const main=el('div','','exam-main');const palette=el('aside','','exam-side');palette.id='questionGridPanel';palette.classList.remove('open');palette.append(el('h3','प्रश्न सूची','palette-title'));const legend=el('div','','palette-legend');legend.innerHTML='<span>🟦 वर्तमान</span><span>🟩 उत्तर दिया</span><span>⬜ बाकी</span><span>🟧 Review</span>';palette.append(legend);const numbers=el('div','','question-palette');numbers.id='questionPalette';palette.append(numbers);head.append(palette);layout.append(main);runner.append(layout);const progress=el('p','0 / '+t.questions.length+' उत्तर दिए','exam-progress');progress.id='testProgress';runner.append(progress);
   const display=el('section','','question-display');display.id='questionDisplay';main.append(display);const actions=el('div','','question-actions');actions.id='questionActions';main.append(actions);renderSectionTabs();renderCurrentQuestion();startQuestionClock();
   if(minutes>0){const timer=$('globalTestTimer');timer.style.display='block';testDeadline=savedDeadline;const tick=()=>{const left=Math.max(0,testDeadline-Date.now()),sec=Math.ceil(left/1000),mm=Math.floor(sec/60),ss=sec%60;timer.textContent='⏳ '+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');timer.classList.toggle('urgent',left<=60000);if(left<=0){timer.textContent='Time Over';submitActiveTest(true);}};tick();testTimer=setInterval(tick,500);}
   window.scrollTo({top:0,behavior:'instant'});
@@ -972,15 +972,18 @@ authForm.addEventListener("submit",async e=>{
   const mail=email.value.trim(),pass=password.value,name=fullName.value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))throw Error("ईमेल एड्रेस सही नहीं है।");if(pass.length<6)throw Error("पासवर्ड कम से कम 6 अक्षरों का रखें।");
   if(isSignup){if(loginMode!=="student")throw Error("Admin अकाउंट इस फॉर्म से नहीं बनाया जा सकता।");if(!name)throw Error("कृपया अपना पूरा नाम लिखें।");
-   const result=await createUserWithEmailAndPassword(auth,mail,pass);await updateProfile(result.user,{displayName:name});
-   const admin=false;await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name:name,email:result.user.email,createdAt:serverTimestamp(),loginMethod:"email",emailVerified:false},{merge:true});showUser(result.user,admin);showPage("home");authMessage.textContent="अकाउंट बन गया है और Login सफल है। Email Verification की जरूरत नहीं है। पासवर्ड सुरक्षित रखें।";
+   const result=await createUserWithEmailAndPassword(auth,mail,pass);
+   const admin=false;showUser(result.user,admin);showPage("home");authMessage.textContent="Sign Up सफल! आपका Login हो गया है।";
+   try{await updateProfile(result.user,{displayName:name});await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name:name,email:result.user.email,createdAt:serverTimestamp(),loginMethod:"email",emailVerified:false},{merge:true});}
+   catch(profileErr){console.warn("Account created and signed in; profile sync can be retried",profileErr);authMessage.textContent="Sign Up और Login सफल! प्रोफाइल की अतिरिक्त जानकारी बाद में अपडेट होगी।";}
   }else{
    const result=await signInWithEmailAndPassword(auth,mail,pass);
-   const admin=await checkRole(result.user);
+   let admin=false;
+   try{admin=await checkRole(result.user);}catch(roleErr){console.error("Role lookup failed after Firebase sign-in",roleErr);await signOut(auth);throw Error("Firebase में अकाउंट की भूमिका जाँची नहीं जा सकी। Firestore Rules में admins/{uid} का read access जाँचें।");}
    if(loginMode==="admin"&&!admin){await signOut(auth);throw Error("यह Admin अकाउंट नहीं है।");}
    if(loginMode==="student"&&admin){await signOut(auth);throw Error("यह Admin अकाउंट है। Admin Login चुनें।");}
-   if(!admin){await setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name:result.user.displayName||"Student",email:result.user.email,createdAt:serverTimestamp(),loginMethod:"email",emailVerified:result.user.emailVerified===true},{merge:true});}
-   showUser(result.user,admin);showPage(admin?"account":"home");authMessage.textContent=admin?"Admin Login सफल!":"Login सफल!";
+   showUser(result.user,admin);showPage(admin?"account":"home");authMessage.textContent=admin?"Admin Login सफल! आप लॉगिन हो गए हैं।":"Login सफल! आप लॉगिन हो गए हैं।";
+   if(!admin){setDoc(doc(db,"users",result.user.uid),{uid:result.user.uid,name:result.user.displayName||"Student",email:result.user.email,createdAt:serverTimestamp(),loginMethod:"email",emailVerified:result.user.emailVerified===true},{merge:true}).catch(profileErr=>console.warn("Login successful; profile sync deferred",profileErr));}
   }
  }catch(err){authMessage.textContent=err.code?friendlyAuthError(err):err.message||"कुछ गलत हुआ। फिर कोशिश करें।";}
  finally{authBusy=false;$("submitAuth").disabled=false;}
@@ -2118,11 +2121,69 @@ body.test-active.test-grid-open{overflow:hidden!important}
 <script id="pnk-dec16-grid-drawer-touch-v3">
 (()=>{
  const panel=()=>document.getElementById('questionGridPanel');
- const sync=()=>{const p=panel(),open=!!(p&&p.classList.contains('open')&&document.body.classList.contains('test-active'));document.body.classList.toggle('test-grid-open',open);const b=document.querySelector('.btn-grid-toggle');if(b){b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕ बंद करें':'▦ Grid';}};
+ const sync=()=>{const p=panel(),open=!!(p&&p.classList.contains('open')&&document.body.classList.contains('test-active'));document.body.classList.toggle('test-grid-open',open);const b=document.querySelector('.btn-grid-toggle');if(b){b.setAttribute('aria-expanded',String(open));b.textContent='▦ Grid';}};
  document.addEventListener('click',e=>{const t=e.target.closest('.btn-grid-toggle');if(t){setTimeout(sync,0);setTimeout(sync,100);}if(e.target.closest('#questionPalette .question-number'))setTimeout(sync,0);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel()?.classList.remove('open');sync();}});
  const watch=()=>{const p=panel();if(p&&window.MutationObserver)new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:['class']});sync();};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch,{once:true});else watch();
+})();
+</script>
+
+
+<style id="pnk-mobile-grid-dropdown-final-v4">
+/* Mobile + desktop live exam grid: compact dropdown directly below the Grid control. */
+body.test-active .exam-topbar{
+  position:sticky!important;top:0!important;z-index:1000002!important;
+  display:grid!important;overflow:visible!important;isolation:isolate!important;
+  background:#f5f8fc!important;
+}
+body.test-active .exam-topbar>.btn-grid-toggle{
+  position:relative!important;z-index:1000004!important;display:flex!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  min-width:0!important;min-height:40px!important;touch-action:manipulation!important;
+}
+body.test-active .exam-topbar #questionGridPanel{display:none!important;}
+body.test-active .exam-topbar #questionGridPanel.open{
+  display:block!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;
+  bottom:auto!important;width:100%!important;height:auto!important;max-height:44dvh!important;
+  min-height:0!important;margin:0!important;padding:10px 12px 12px!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  background:#f7faff!important;border:1px solid #cbd9e9!important;border-top:2px solid #f4bd55!important;
+  border-radius:0 0 14px 14px!important;box-shadow:0 10px 24px #102b5040!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:1000003!important;
+}
+body.test-active .exam-topbar #questionGridPanel .palette-title{margin:0 0 7px!important;font-size:14px!important;}
+body.test-active .exam-topbar #questionGridPanel .palette-legend{display:flex!important;flex-wrap:wrap!important;gap:6px 10px!important;margin:0 0 9px!important;font-size:10px!important;}
+body.test-active .exam-topbar #questionGridPanel.open .question-palette{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;
+  max-height:none!important;overflow:visible!important;margin:0!important;
+}
+body.test-active .exam-topbar #questionGridPanel.open .question-number{
+  display:grid!important;place-items:center!important;min-width:0!important;min-height:39px!important;
+  padding:5px 2px!important;font-size:13px!important;border-radius:8px!important;
+  touch-action:manipulation!important;pointer-events:auto!important;
+}
+body.test-active.test-grid-open{overflow-x:hidden!important;overflow-y:auto!important;}
+body.test-active.test-grid-open .question-display,
+body.test-active.test-grid-open .exam-main,
+body.test-active.test-grid-open .question-actions,
+body.test-active.test-grid-open #testProgress{visibility:visible!important;pointer-events:auto!important;}
+@media(max-width:480px){
+ body.test-active .exam-topbar #questionGridPanel.open{max-height:42dvh!important;padding:9px 10px 11px!important;}
+ body.test-active .exam-topbar #questionGridPanel.open .question-palette{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;}
+ body.test-active .exam-topbar #questionGridPanel.open .question-number{min-height:37px!important;font-size:13px!important;}
+}
+</style>
+<script id="pnk-mobile-grid-dropdown-final-behavior-v4">
+(()=>{
+ const getPanel=()=>document.getElementById('questionGridPanel');
+ const closeGrid=()=>{const p=getPanel();if(p)p.classList.remove('open');const b=document.querySelector('.btn-grid-toggle');if(b)b.setAttribute('aria-expanded','false');document.body.classList.remove('test-grid-open');};
+ document.addEventListener('click',e=>{
+  const toggle=e.target.closest('.btn-grid-toggle');
+  if(toggle){setTimeout(()=>{const p=getPanel(),opened=!!(p&&p.classList.contains('open'));toggle.setAttribute('aria-expanded',String(opened));document.body.classList.toggle('test-grid-open',opened);},0);}
+  if(e.target.closest('#questionPalette .question-number'))closeGrid();
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('test-active'))closeGrid();});
 })();
 </script>
 
