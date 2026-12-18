@@ -254,32 +254,43 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),s
 // Never place the Supabase secret/service-role key in this HTML file.
 const SUPABASE_URL = "https://sedtkoyqeaxjzlavvgfh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_zYqou0072jBw2KP1fqOJaA_OY-TYy3j";
-const SUPABASE_FUNCTION_NAME = "pnkvisual-storage";
+const SUPABASE_FUNCTION_NAME = "pnkvisual-storage"; // Updated Backblaze + pdf_library integration
 const SUPABASE_BUCKET = "pnkvisual-pdfs"; // Legacy records only; new PDFs use Backblaze B2.
-const BACKBLAZE_FUNCTION_URL = "https://us-central1-pnkvisual-e6076.cloudfunctions.net/pnkvisualStorage";
+const BACKBLAZE_FUNCTION_URL = SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/" + SUPABASE_FUNCTION_NAME;
 
-async function callBackblazeStorage({action,file=null,path=null,access="free"}){
+async function callBackblazeStorage({action,file=null,path=null,access="free",metadata={}}){
  const user=auth.currentUser;
- if((action==="upload"||action==="delete")&&!user)throw new Error("पहले Admin Login करें।");
- const headers={};
+ if(["upload","delete"].includes(action)&&!user)throw new Error("पहले Admin Login करें।");
+ if(!SUPABASE_URL.startsWith("https://")||!SUPABASE_ANON_KEY)throw new Error("Supabase Project URL और public key सेट नहीं हैं।");
+ const headers={apikey:SUPABASE_ANON_KEY};
  if(user)headers.Authorization="Bearer "+await user.getIdToken();
  let body;
  if(action==="upload"){
   if(!file)throw new Error("PDF फाइल नहीं मिली।");
-  headers["Content-Type"]=file.type||"application/pdf";
-  headers["X-Action"]=action;
+  Object.entries(metadata).forEach(([key,value])=>{if(value!==undefined&&value!==null)headers[key]=String(value)});
+  headers["X-Action"]="upload";
   headers["X-File-Name"]=encodeURIComponent(file.name||"notes.pdf");
   headers["X-Access"]=access;
+  headers["Content-Type"]=file.type||"application/pdf";
   body=file;
  }else{
   headers["Content-Type"]="application/json";
   body=JSON.stringify({action,path});
  }
  const response=await fetch(BACKBLAZE_FUNCTION_URL,{method:"POST",headers,body});
- let result={};
- try{result=await response.json();}catch(e){throw new Error("Backblaze Server से सही जवाब नहीं मिला।")}
- if(!response.ok)throw new Error(result.error||"Backblaze अनुरोध असफल रहा ("+response.status+")");
+ let result={};try{result=await response.json()}catch(e){throw new Error("Supabase Storage Function से सही जवाब नहीं मिला।")}
+ if(!response.ok||result.success===false)throw new Error(result.error||result.message||"Storage अनुरोध असफल रहा ("+response.status+")");
  return result;
+}
+async function listBackblazePdfs(){
+ const result=await callBackblazeStorage({action:"list"});
+ if(!Array.isArray(result.pdfs))throw new Error("PDF List का जवाब सही प्रारूप में नहीं मिला।");
+ return result.pdfs.map(n=>({
+  ...n,id:n.id,title:n.title||n.file_name||"Study PDF",examCategory:n.exam_category||"",subject:n.subject||"",chapter:n.chapter||"",description:n.description||"",
+  fileName:n.file_name||"",fileSizeBytes:n.file_size_bytes||0,storagePath:n.storage_path||"",storageProvider:"backblaze",bucket:n.bucket_name||"",
+  type:n.access_type||"free",price:Number(n.price||0),offerPrice:Number(n.offer_price||0),offerStartMs:n.offer_start_at?new Date(n.offer_start_at).getTime():0,offerEndMs:n.offer_end_at?new Date(n.offer_end_at).getTime():0,
+  active:n.active!==false,createdAt:n.created_at||null
+ }));
 }
 
 async function callSupabaseStorage({action,file=null,path=null,access="free"}){
@@ -305,7 +316,7 @@ async function callSupabaseStorage({action,file=null,path=null,access="free"}){
 }
 try{if(await isSupported())getAnalytics(app)}catch(e){console.warn("Analytics unavailable",e)}
 const $=id=>document.getElementById(id);
-window.loadChapterResources=async function(){const root=document.getElementById('chapterResourceList');if(!root)return;try{const [ns,vs]=await Promise.all([getDocs(query(collection(db,'publicNotes'),where('active','==',true))),getDocs(query(collection(db,'videos'),where('active','==',true),where('access','==','free')))]);const matches=[];ns.forEach(d=>{const n=d.data();if(n.active===true&&(pnkStudyExamMatches.length?pnkStudyExamMatches.includes(n.examCategory):n.examCategory===pnkSelectedExam)&&n.subject===pnkSelectedSubject&&n.chapter===pnkSelectedChapter)matches.push({kind:'PDF Notes',data:n})});vs.forEach(d=>{const v=d.data();if(v.active===true&&(pnkStudyExamMatches.length?pnkStudyExamMatches.includes(v.examCategory):v.examCategory===pnkSelectedExam)&&v.subject===pnkSelectedSubject&&v.chapter===pnkSelectedChapter&&v.youtubeId)matches.push({kind:'Video Class',data:v})});if(!matches.length){root.innerHTML='<p class="muted">इस Chapter के लिए अभी सामग्री अपलोड नहीं हुई है।</p>';return}root.innerHTML='';matches.forEach(m=>{const box=document.createElement('div');box.className='resource-row';const b=document.createElement('b');b.textContent=m.kind+' — '+(m.data.title||'Untitled');const p=document.createElement('p');p.className='muted';p.textContent=m.data.description||'';box.append(b,p);if(m.kind==='PDF Notes'&&(m.data.storagePath||m.data.fileUrl)){const a=document.createElement('button');a.className='btn btn-soft';a.textContent='PDF Preview';a.onclick=()=>m.data.storageProvider==="backblaze"?openBackblazePdfPreview(m.data.storagePath,m.data.title):(m.data.storageProvider==="supabase"?openStoredPdfPreview(m.data.storagePath,m.data.title):openPdfPreview(m.data.fileUrl,m.data.title));box.append(a)}else if(m.kind==='PDF Notes'&&m.data.type==='premium'){const lock=document.createElement('p');lock.className='tiny';const now=Date.now(),start=Number(m.data.offerStartMs||0),end=Number(m.data.offerEndMs||0),op=Number(m.data.offerPrice||0),orig=Number(m.data.price||0),valid=op>0&&op<orig&&(!start||now>=start)&&(!end||now<=end);lock.textContent='🔒 Premium PDF — '+(valid?'₹'+op+' (पहले ₹'+orig+')':'₹'+orig)+' • खरीद सुविधा अभी सक्रिय नहीं है।';box.append(lock)}if(m.kind==='Video Class'&&m.data.youtubeId){const a=document.createElement('a');a.className='content-action';a.href='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(m.data.youtubeId);a.target='_blank';a.rel='noopener noreferrer';a.textContent='वीडियो देखें';box.append(a)}root.append(box)})}catch(e){root.innerHTML='<p class="muted">सामग्री लोड नहीं हो सकी।</p>'}};
+window.loadChapterResources=async function(){const root=document.getElementById('chapterResourceList');if(!root)return;try{const [ns,vs]=await Promise.all([listBackblazePdfs(),getDocs(query(collection(db,'videos'),where('active','==',true),where('access','==','free')))]);const matches=[];ns.forEach(n=>{if(n.active===true&&(pnkStudyExamMatches.length?pnkStudyExamMatches.includes(n.examCategory):n.examCategory===pnkSelectedExam)&&n.subject===pnkSelectedSubject&&n.chapter===pnkSelectedChapter)matches.push({kind:'PDF Notes',data:n})});vs.forEach(d=>{const v=d.data();if(v.active===true&&(pnkStudyExamMatches.length?pnkStudyExamMatches.includes(v.examCategory):v.examCategory===pnkSelectedExam)&&v.subject===pnkSelectedSubject&&v.chapter===pnkSelectedChapter&&v.youtubeId)matches.push({kind:'Video Class',data:v})});if(!matches.length){root.innerHTML='<p class="muted">इस Chapter के लिए अभी सामग्री अपलोड नहीं हुई है।</p>';return}root.innerHTML='';matches.forEach(m=>{const box=document.createElement('div');box.className='resource-row';const b=document.createElement('b');b.textContent=m.kind+' — '+(m.data.title||'Untitled');const p=document.createElement('p');p.className='muted';p.textContent=m.data.description||'';box.append(b,p);if(m.kind==='PDF Notes'&&m.data.type!=='premium'&&(m.data.storagePath||m.data.fileUrl)){const a=document.createElement('button');a.className='btn btn-soft';a.textContent='PDF Preview';a.onclick=()=>openBackblazePdfPreview(m.data.storagePath,m.data.title,m.data.id,m.data.type);box.append(a)}else if(m.kind==='PDF Notes'&&m.data.type==='premium'){const lock=document.createElement('p');lock.className='tiny';const now=Date.now(),start=Number(m.data.offerStartMs||0),end=Number(m.data.offerEndMs||0),op=Number(m.data.offerPrice||0),orig=Number(m.data.price||0),valid=op>0&&op<orig&&(!start||now>=start)&&(!end||now<=end);lock.textContent='🔒 Premium PDF — '+(valid?'₹'+op+' (पहले ₹'+orig+')':'₹'+orig)+' • खरीद सुविधा अभी सक्रिय नहीं है।';box.append(lock)}if(m.kind==='Video Class'&&m.data.youtubeId){const a=document.createElement('a');a.className='content-action';a.href='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(m.data.youtubeId);a.target='_blank';a.rel='noopener noreferrer';a.textContent='वीडियो देखें';box.append(a)}root.append(box)})}catch(e){root.innerHTML='<p class="muted">सामग्री लोड नहीं हो सकी।</p>'}};
 
 let loginMode="student",isSignup=false,authBusy=false,authMethod="email",phoneConfirmation=null,phoneVerifier=null,pendingPhoneSignup=false,accountPhoneConfirmation=null,accountPhoneVerifier=null;
 const authForm=$("authForm"),authForms=$("authForms"),userPanel=$("userPanel"),fullName=$("fullName"),email=$("email"),password=$("password"),authMessage=$("authMessage");
@@ -872,38 +883,33 @@ async function openStoredPdfPreview(path,title){
   alert("PDF नहीं खुल सकी: "+(e.message||"कृपया फिर कोशिश करें।"));
  }
 }
-async function openBackblazePdfPreview(path,title){
+async function openBackblazePdfPreview(path,title,id=null,access="free"){
  try{
+  if(access==="premium"&&!auth.currentUser)throw new Error("Premium PDF खोलने के लिए Student Login करें।");
   const result=await callBackblazeStorage({action:"download",path});
-  if(!result.signedUrl)throw new Error("Backblaze से अस्थायी PDF लिंक नहीं मिला।");
-  await openPdfPreview(result.signedUrl,title);
- }catch(e){
-  console.error("Backblaze PDF access failed",e);
-  alert("PDF नहीं खुल सकी: "+(e.message||"कृपया फिर कोशिश करें।"));
- }
+  const url=result.signedUrl||result.download_url||result.url;
+  if(!url)throw new Error("Storage से अस्थायी PDF लिंक नहीं मिला।");
+  await openPdfPreview(url,title);
+ }catch(e){console.error("PDF access failed",e);alert("PDF नहीं खुल सकी: "+(e.message||"कृपया फिर कोशिश करें।"));}
 }
+
 async function loadPublicNotes(){
  const roots=[$("homeFreePdfList"),$("publicNotesList")].filter(Boolean);
  try{
-  const snap=await getDocs(query(collection(db,"publicNotes"),where("active","==",true),where("type","==","free")));
-  const notes=snap.docs.map(d=>({id:d.id,...d.data()}))
-   .filter(n=>(!!n.storagePath||!!n.fileUrl))
-   .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const notes=(await listBackblazePdfs()).filter(n=>n.active&&n.type==="free"&&n.storagePath).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
   roots.forEach(root=>{
    root.innerHTML="";
    if(!notes.length){root.textContent="अभी कोई Free PDF उपलब्ध नहीं है। नई PDF जल्द यहाँ दिखाई देगी।";return;}
    notes.forEach((n,index)=>{
-    const box=el("div","","preview-card");
-    box.append(el("span",index===0?"नई Free PDF":"FREE PDF","pill"));
-    box.append(el("h3",n.title||"Study PDF"));
-    box.append(el("p",(n.subject?"विषय: "+n.subject+" • ":"")+(n.description||"मुफ्त अध्ययन सामग्री")));
-    const a=el("button","📄 PDF Preview खोलें","btn btn-blue");a.type="button";
-    a.onclick=()=>n.storageProvider==="backblaze"?openBackblazePdfPreview(n.storagePath,n.title):(n.storageProvider==="supabase"?openStoredPdfPreview(n.storagePath,n.title):openPdfPreview(n.fileUrl,n.title));
+    const box=el("div","","preview-card");box.append(el("span",index===0?"नई Free PDF":"FREE PDF","pill"));
+    box.append(el("h3",n.title));box.append(el("p",(n.subject?"विषय: "+n.subject+" • ":"")+(n.description||"मुफ्त अध्ययन सामग्री")));
+    const a=el("button","📄 PDF Preview खोलें","btn btn-blue");a.type="button";a.onclick=()=>openBackblazePdfPreview(n.storagePath,n.title,n.id,n.type);
     box.append(a);root.append(box);
    });
   });
  }catch(e){console.warn("Free PDFs unavailable",e);roots.forEach(root=>root.textContent="Free PDFs अभी लोड नहीं हो सकीं। कृपया कुछ देर बाद फिर कोशिश करें।");}
 }
+
 async function loadAdminVideos(){
  try{
   const snap=await getDocs(collection(db,"videos"));$("adminVideoList").innerHTML="";
@@ -913,11 +919,14 @@ async function loadAdminVideos(){
 }
 async function loadAdminNotes(){
  try{
-  const snap=await getDocs(collection(db,"notes"));$("adminNotesList").innerHTML="";
-  if(snap.empty){$("adminNotesList").textContent="अभी Notes नहीं हैं।";return;}
-  snap.forEach(d=>{const n=d.data(),box=el("div","","admin-item");box.append(el("h4",n.title),el("p",(n.subject||"")+" | "+(n.type==="premium"?"Premium ₹"+n.price+(n.offerPrice?" | Offer ₹"+n.offerPrice:""):"Free")+" | "+(n.storageProvider==="backblaze"?"Backblaze B2 PDF":(n.storageProvider==="supabase"?"Supabase Private PDF":"Legacy PDF"))));if(n.type==="premium"){const offer=el("button","Edit Price / Offer","btn btn-soft");offer.type="button";offer.onclick=()=>editNoteOffer(d.id);box.append(offer);}const b=el("button","Delete Notes","delete-btn");b.type="button";b.onclick=()=>deleteNote(d.id);box.append(b);$("adminNotesList").append(box);});
- }catch(e){$("adminNotesList").textContent="Notes लोड नहीं हुए: "+e.message;}
+  const notes=await listBackblazePdfs();const root=$("adminNotesList");root.innerHTML="";
+  if(!notes.length){root.textContent="अभी कोई PDF सेव नहीं है।";return;}
+  notes.forEach(n=>{const box=el("div","","admin-item");box.append(el("h4",n.title),el("p",(n.subject||"")+" | "+(n.type==="premium"?"Premium ₹"+n.price+(n.offerPrice?" | Offer ₹"+n.offerPrice:""):"Free")+" | Backblaze B2"));
+   const b=el("button","Delete PDF","delete-btn");b.type="button";b.onclick=()=>deleteNote(n.storagePath);box.append(b);root.append(box);
+  });
+ }catch(e){$("adminNotesList").textContent="PDF List लोड नहीं हुई: "+e.message;}
 }
+
 async function deleteItem(col,id){
  if(!confirm("क्या आप यह YouTube वीडियो हटाना चाहते हैं?"))return;
  try{
@@ -928,37 +937,18 @@ async function deleteItem(col,id){
   await deleteDoc(doc(db,col,id));await loadAdminVideos();await loadPublicVideos();
  }catch(e){alert("Delete नहीं हुआ: "+e.message);}
 }
-async function editNoteOffer(id){
+async function editNoteOffer(id){alert("PDF की कीमत/ऑफर एडिट सुविधा अभी इस Storage Function में उपलब्ध नहीं है। नई PDF अपलोड करते समय कीमत और ऑफर सेट करें。");}
+
+async function deleteNote(path){
+ if(!confirm("क्या आप यह PDF स्थायी रूप से हटाना चाहते हैं?"))return;
  try{
   if(!auth.currentUser||!(await checkRole(auth.currentUser)))throw Error("Admin अनुमति आवश्यक है");
-  const snap=await getDoc(doc(db,"notes",id));if(!snap.exists())throw Error("यह Note नहीं मिला।");const n=snap.data();
-  const priceText=prompt("Paid Test Price (₹)",String(n.price||0));if(priceText===null)return;const price=Number(priceText);
-  const offerText=prompt("Offer Price (₹). ऑफर हटाने के लिए 0 लिखें।",String(n.offerPrice||0));if(offerText===null)return;const offerPrice=Number(offerText||0);
-  if(!Number.isFinite(price)||price<=0||!Number.isFinite(offerPrice)||offerPrice<0||(offerPrice>0&&offerPrice>=price))throw Error("Offer Price शून्य या Original Price से कम होनी चाहिए।");
-  const startText=prompt("Offer Start (optional ISO date/time, जैसे 2026-12-20T10:00)","");if(startText===null)return;const endText=prompt("Offer End (optional ISO date/time)","");if(endText===null)return;
-  const offerStartMs=startText?new Date(startText).getTime():0,offerEndMs=endText?new Date(endText).getTime():0;if((startText&&!offerStartMs)||(endText&&!offerEndMs)||(offerStartMs&&offerEndMs&&offerEndMs<=offerStartMs))throw Error("Offer की तारीख/समय सही नहीं है।");
-  const data={price,offerPrice:offerPrice||null,offerStartMs:offerStartMs||null,offerEndMs:offerEndMs||null,updatedAt:serverTimestamp()};
-  await updateDoc(doc(db,"notes",id),data);await updateDoc(doc(db,"publicNotes",id),data);await loadAdminNotes();
- }catch(e){alert("Offer अपडेट नहीं हुआ: "+(e.message||e));}
+  await callBackblazeStorage({action:"delete",path});
+  await loadAdminNotes();await loadPublicNotes();
+  if(typeof window.loadChapterResources==="function")await window.loadChapterResources();
+ }catch(e){alert("PDF Delete नहीं हुई: "+(e.message||e));}
 }
-async function deleteNote(id){
- if(!confirm("क्या आप ये Notes हटाना चाहते हैं?"))return;
- try{
-  if(!auth.currentUser||!(await checkRole(auth.currentUser)))throw Error("Admin अनुमति आवश्यक है");
-  const snap=await getDoc(doc(db,"notes",id));const data=snap.exists()?snap.data():{};
-  if(data.storagePath){
-   if(data.storageProvider==="backblaze"){
-    await callBackblazeStorage({action:"delete",path:data.storagePath});
-   }else if(data.storageProvider==="supabase"){
-    await callSupabaseStorage({action:"delete",path:data.storagePath});
-   }else{
-    // पुराने Firebase Storage PDF records के लिए legacy cleanup।
-    try{await deleteObject(storageRef(storage,data.storagePath));}catch(storageErr){console.warn("Legacy Firebase Storage delete warning",storageErr);}
-   }
-  }
-  await deleteDoc(doc(db,"notes",id));await deleteDoc(doc(db,"publicNotes",id));await loadAdminNotes();await loadPublicNotes();
- }catch(e){alert("Delete नहीं हुआ: "+e.message);}
-}
+
 $("videoForm").addEventListener("submit",async e=>{
  e.preventDefault();const user=auth.currentUser,msg=$("videoMessage"),btn=$("videoForm").querySelector('button[type="submit"]');
  try{
@@ -975,37 +965,29 @@ $("videoForm").addEventListener("submit",async e=>{
  finally{btn.disabled=false;}
 });
 $("notesForm").addEventListener("submit",async e=>{
- e.preventDefault();const user=auth.currentUser,msg=$("notesMessage"),btn=$("notesForm").querySelector('button[type="submit"]');let uploadedPath=null,createdNoteId=null;
+ e.preventDefault();const user=auth.currentUser,msg=$("notesMessage"),btn=$("notesForm").querySelector('button[type="submit"]');
  try{
   if(!user||!(await checkRole(user)))throw Error("केवल Admin Notes जोड़ सकता है।");
-  const title=$("noteTitle").value.trim(),examCategory=$("noteExam").value,chapter=$("noteChapter").value.trim(),subject=$("noteSubject").value,file=$("pdfFile").files[0],description=$("noteDescription").value.trim(),type=$("noteType").value,price=Number($("notePrice").value||0),offerPrice=Number($("noteOfferPrice").value||0),offerStartMs=$("noteOfferStart").value?new Date($("noteOfferStart").value).getTime():0,offerEndMs=$("noteOfferEnd").value?new Date($("noteOfferEnd").value).getTime():0;
-  if(!title)throw Error("Notes का नाम लिखें।");
-  if(!examCategory||!chapter||!subject)throw Error("Exam Category, Subject और Chapter भरें।");
-  if(!file)throw Error("PDF फाइल चुनें।");
-  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))throw Error("केवल PDF फाइल स्वीकार होगी।");
+  const title=$("noteTitle").value.trim(),examCategory=$("noteExam").value,chapter=$("noteChapter").value.trim(),subject=$("noteSubject").value,file=$("pdfFile").files[0],description=$("noteDescription").value.trim(),type=$("noteType").value,price=Number($("notePrice").value||0),offerPrice=Number($("noteOfferPrice").value||0),offerStartAt=$("noteOfferStart").value?new Date($("noteOfferStart").value).toISOString():"",offerEndAt=$("noteOfferEnd").value?new Date($("noteOfferEnd").value).toISOString():"";
+  if(!title)throw Error("Notes का नाम लिखें।");if(!examCategory||!chapter||!subject)throw Error("Exam Category, Subject और Chapter भरें।");
+  if(!file)throw Error("PDF फाइल चुनें।");if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))throw Error("केवल PDF फाइल स्वीकार होगी।");
   if(file.size===0||file.size>20*1024*1024)throw Error("PDF का आकार 20 MB से कम होना चाहिए।");
   if(type==="premium"&&price<=0)throw Error("Premium Notes की Original Price डालें।");
   if(offerPrice>0&&(type!=="premium"||offerPrice>=price))throw Error("Offer Price, Premium Original Price से कम होनी चाहिए।");
-  if(offerStartMs&&offerEndMs&&offerEndMs<=offerStartMs)throw Error("Offer End, Offer Start के बाद होना चाहिए।");
-  btn.disabled=true;msg.textContent="Backblaze B2 के सुरक्षित Bucket में PDF अपलोड हो रही है...";
-  const uploaded=await callBackblazeStorage({action:"upload",file,access:type});
-  uploadedPath=uploaded.path;
-  if(!uploadedPath)throw Error("Backblaze ने PDF path नहीं लौटाया।");
-  msg.textContent="PDF अपलोड हो गई। Firestore में जानकारी सेव हो रही है...";
-  const noteData={title,examCategory,subject,chapter,fileUrl:null,storagePath:uploadedPath,storageProvider:"backblaze",bucket:(type==="premium"?"pnk-visual-premium-files":"pnk-visual-free-files"),description,type,price,offerPrice:offerPrice||null,offerStartMs:offerStartMs||null,offerEndMs:offerEndMs||null,active:true,createdAt:serverTimestamp(),createdBy:user.uid};
-  const ref=await addDoc(collection(db,"notes"),noteData);createdNoteId=ref.id;
-  const publicData={title,examCategory,subject,chapter,description,type,price,offerPrice:offerPrice||null,offerStartMs:offerStartMs||null,offerEndMs:offerEndMs||null,active:true,createdAt:serverTimestamp()};
-  if(type==="free"){publicData.storagePath=uploadedPath;publicData.storageProvider="backblaze";}
-  await setDoc(doc(db,"publicNotes",ref.id),publicData);
-  $("notesForm").reset();msg.textContent=type==="premium"?"Premium PDF Backblaze Premium Bucket में सुरक्षित सेव हो गई। अभी केवल Admin इसे खोल सकता है।":"Free PDF Backblaze Free Bucket में अपलोड और प्रकाशित हो गई।";
-  uploadedPath=null;
+  if(offerStartAt&&offerEndAt&&new Date(offerEndAt)<=new Date(offerStartAt))throw Error("Offer End, Offer Start के बाद होना चाहिए।");
+  btn.disabled=true;msg.textContent="PDF Backblaze में अपलोड और Supabase में जानकारी सेव हो रही है...";
+  const uploaded=await callBackblazeStorage({action:"upload",file,access:type,metadata:{
+   "X-Title":title,"X-Exam-Category":examCategory,"X-Subject":subject,"X-Chapter":chapter,"X-Description":description,
+   "X-Price":String(price),"X-Offer-Price":String(offerPrice),"X-Offer-Start-At":offerStartAt,"X-Offer-End-At":offerEndAt,
+   "X-Content-Type":file.type||"application/pdf","X-File-Size-Bytes":String(file.size)
+  }});
+  if(!uploaded.path&&!uploaded.storage_path)throw Error("Storage ने PDF path नहीं लौटाया।");
+  msg.textContent="PDF अपलोड हो गई और उसकी जानकारी सेव हो गई।";$("notesForm").reset();
   await loadAdminNotes();await loadPublicNotes();
- }catch(err){
-  if(createdNoteId){try{await deleteDoc(doc(db,"notes",createdNoteId));await deleteDoc(doc(db,"publicNotes",createdNoteId));}catch(cleanupError){console.warn("Firestore cleanup failed",cleanupError);}}
-  if(uploadedPath){try{await callBackblazeStorage({action:"delete",path:uploadedPath});}catch(cleanupError){console.warn("Uploaded PDF cleanup failed",cleanupError);}}
-  msg.textContent="अपलोड/सेव नहीं हुआ: "+(err.message||"कृपया फिर कोशिश करें।");
- }finally{btn.disabled=false;}
+ }catch(err){msg.textContent="अपलोड नहीं हुआ: "+(err.message||"कृपया फिर कोशिश करें।");}
+ finally{btn.disabled=false;}
 });
+
 
 authForm.addEventListener("submit",async e=>{
  e.preventDefault();if(authMethod==="phone")return;if(authBusy)return;authBusy=true;$("submitAuth").disabled=true;authMessage.textContent="कृपया प्रतीक्षा करें...";
