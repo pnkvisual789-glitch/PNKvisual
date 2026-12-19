@@ -2248,6 +2248,242 @@ body.test-active #testRunner,body.test-active .pnk-demo-runner{background:#f5f7f
 @media(max-width:600px){.pnk-result-topbar{grid-template-columns:1fr minmax(120px,1.3fr);gap:7px;padding:7px}.pnk-result-top-spacer{display:none}.pnk-result-back{font-size:12px!important;padding:10px 8px!important}.pnk-result-solution{font-size:16px!important;padding:11px 8px!important}.pnk-solution-choice-grid{grid-template-columns:1fr}.pnk-solution-choice-grid button{min-height:105px;padding:16px}.pnk-demo-question{margin:8px 0!important}.pnk-demo-option{padding:12px!important}}
 </style>
 
+
+<script type="module" id="pnk-firebase-auth-v1">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCKVN4N7AFo1bwpIxc-1qDzdidwu7ShjyI",
+  authDomain: "pnk-visual-academy.firebaseapp.com",
+  projectId: "pnk-visual-academy",
+  storageBucket: "pnk-visual-academy.firebasestorage.app",
+  messagingSenderId: "288771586260",
+  appId: "1:288771586260:web:966e91cd6aba32dbd92341",
+  measurementId: "G-ZNMPJNZYKE"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+// Remove the old browser-only preview session so it cannot impersonate a real login.
+localStorage.removeItem("pnk_preview_account");
+sessionStorage.removeItem("pnk_preview_session");
+
+let mode = "student";
+let signup = false;
+let busy = false;
+
+function message(text, isError=false) {
+  const el = $("authMessage");
+  if (el) {
+    el.textContent = text;
+    el.style.color = isError ? "#b42318" : "";
+  }
+}
+function setMode(next) {
+  mode = next;
+  signup = false;
+  $("studentModeBtn")?.classList.toggle("active", mode === "student");
+  $("adminModeBtn")?.classList.toggle("active", mode === "admin");
+  $("modeLabel").textContent = mode === "admin" ? "Admin Account" : "Student Account";
+  $("authTitle").textContent = mode === "admin" ? "Admin Login" : "Student Login";
+  $("authSubtitle").textContent = mode === "admin"
+    ? "केवल अधिकृत Admin अपने Email और Password से Login करें।"
+    : "अपने अकाउंट में Login करें या नया Student Account बनाएँ।";
+  $("authMethods")?.classList.toggle("hidden", mode === "admin");
+  $("phoneLoginFields")?.classList.add("hidden");
+  $("emailLoginFields")?.classList.remove("hidden");
+  $("forgotPassword")?.classList.toggle("hidden", mode === "admin");
+  $("switchMode")?.classList.toggle("hidden", mode === "admin");
+  $("switchText")?.classList.toggle("hidden", mode === "admin");
+  setSignup(false);
+  message("");
+}
+function setSignup(value) {
+  signup = !!value && mode === "student";
+  $("fullName")?.classList.toggle("hidden", !signup);
+  $("fullName")?.toggleAttribute("required", signup);
+  $("submitAuth").textContent = signup ? "Create Student Account" : (mode === "admin" ? "Admin Login" : "Student Login");
+  $("switchMode").textContent = signup ? "Login करें" : "Sign Up करें";
+  $("authTitle").textContent = signup ? "Student Sign Up" : (mode === "admin" ? "Admin Login" : "Student Login");
+  $("switchText").textContent = signup ? "पहले से अकाउंट है?" : "नया अकाउंट बनाना चाहते हैं?";
+}
+function showLoggedOut() {
+  $("authForms")?.classList.remove("pnk-auth-hidden");
+  $("userPanel")?.classList.remove("pnk-user-visible");
+  if ($("studentPanel")) $("studentPanel").style.display = "none";
+  if ($("adminDashboard")) $("adminDashboard").style.display = "none";
+  $("headerAuthButton")?.classList.remove("hidden");
+  $("headerLogoutButton")?.classList.add("hidden");
+  $("studentHomePanel")?.style.setProperty("display", "none");
+}
+async function showLoggedIn(user, isAdmin) {
+  $("authForms")?.classList.add("pnk-auth-hidden");
+  $("userPanel")?.classList.add("pnk-user-visible");
+  if ($("studentPanel")) $("studentPanel").style.display = isAdmin ? "none" : "block";
+  if ($("adminDashboard")) $("adminDashboard").style.display = isAdmin ? "block" : "none";
+  $("userName").textContent = (isAdmin ? "नमस्ते, Admin" : "नमस्ते, " + (user.displayName || "Student"));
+  $("userEmail").textContent = user.email || "";
+  $("loginRoleMessage").textContent = isAdmin ? "Admin Access Verified" : "Student Account";
+  $("studentAvatar").textContent = (user.displayName || user.email || "S").trim().charAt(0).toUpperCase();
+  $("currentUid").textContent = user.uid;
+  $("adminDocStatus").textContent = isAdmin ? "Admin verified" : "Student";
+  $("headerAuthButton")?.classList.add("hidden");
+  $("headerLogoutButton")?.classList.remove("hidden");
+  $("headerProfileButton")?.classList.add("hidden");
+  if (!isAdmin) {
+    const hist = JSON.parse(localStorage.getItem("pnk_demo_test_history") || "[]");
+    $("studentResults").innerHTML = hist.length
+      ? hist.map(x => `<p>${String(x.title || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))} — ${x.score}/${x.total}</p>`).join("")
+      : '<span class="tiny">अभी कोई टेस्ट नहीं दिया गया है।</span>';
+  }
+}
+async function checkAdmin(user) {
+  try {
+    const snap = await getDoc(doc(db, "admins", user.uid));
+    return snap.exists() && snap.data()?.role === "admin";
+  } catch (err) {
+    console.error("Admin role check failed:", err);
+    message("Admin अनुमति जाँची नहीं जा सकी। Firestore Rules सेट करने के बाद फिर कोशिश करें।", true);
+    return false;
+  }
+}
+function friendlyError(err) {
+  const map = {
+    "auth/email-already-in-use":"इस ईमेल से अकाउंट पहले से मौजूद है। Login करें।",
+    "auth/invalid-email":"ईमेल एड्रेस सही नहीं है।",
+    "auth/weak-password":"पासवर्ड कम से कम 6 अक्षरों का रखें।",
+    "auth/invalid-credential":"ईमेल या पासवर्ड सही नहीं है।",
+    "auth/user-not-found":"इस ईमेल से अकाउंट नहीं मिला।",
+    "auth/wrong-password":"पासवर्ड सही नहीं है।",
+    "auth/too-many-requests":"बहुत बार कोशिश हुई है। कुछ देर बाद फिर कोशिश करें।",
+    "auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।"
+  };
+  return map[err?.code] || "कुछ गलत हुआ। (" + (err?.code || "unknown") + ") फिर कोशिश करें।";
+}
+
+$("studentModeBtn")?.addEventListener("click", () => setMode("student"));
+$("adminModeBtn")?.addEventListener("click", () => setMode("admin"));
+$("switchMode")?.addEventListener("click", () => setSignup(!signup));
+$("emailMethodBtn")?.addEventListener("click", () => {
+  $("emailMethodBtn").classList.add("active");
+  $("phoneMethodBtn")?.classList.remove("active");
+  $("emailLoginFields")?.classList.remove("hidden");
+  $("phoneLoginFields")?.classList.add("hidden");
+});
+$("phoneMethodBtn")?.addEventListener("click", () => {
+  message("मोबाइल OTP अभी चालू नहीं है। कृपया Email/Password Login इस्तेमाल करें।");
+  $("emailMethodBtn")?.classList.add("active");
+  $("phoneMethodBtn")?.classList.remove("active");
+  $("emailLoginFields")?.classList.remove("hidden");
+  $("phoneLoginFields")?.classList.add("hidden");
+});
+$("forgotPassword")?.addEventListener("click", async () => {
+  const email = $("email")?.value.trim();
+  if (!email) return message("पहले अपना Email Address भरें।", true);
+  try {
+    await sendPasswordResetEmail(auth, email);
+    message("Password Reset लिंक आपके ईमेल पर भेज दिया गया है।");
+  } catch (err) { message(friendlyError(err), true); }
+});
+
+document.addEventListener("submit", async event => {
+  if (event.target?.id !== "authForm") return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (busy) return;
+  const email = $("email")?.value.trim();
+  const password = $("password")?.value || "";
+  const name = $("fullName")?.value.trim();
+  if (!email || !password) return message("ईमेल और पासवर्ड भरें।", true);
+  if (password.length < 6) return message("पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।", true);
+  if (mode === "admin" && signup) return message("Admin अकाउंट इस फॉर्म से नहीं बनाया जा सकता।", true);
+  if (signup && !name) return message("कृपया अपना पूरा नाम लिखें।", true);
+
+  busy = true;
+  $("submitAuth").disabled = true;
+  $("submitAuth").textContent = "कृपया प्रतीक्षा करें...";
+  message("");
+  try {
+    if (mode === "admin") {
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      const allowed = await checkAdmin(credential.user);
+      if (!allowed) {
+        await signOut(auth);
+        throw new Error("NOT_ADMIN");
+      }
+      message("Admin Login सफल!");
+    } else if (signup) {
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      if (name) await updateProfile(credential.user, { displayName: name });
+      try {
+        await setDoc(doc(db, "users", credential.user.uid), {
+          name, email, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (profileErr) {
+        console.warn("Student profile write pending Firestore Rules:", profileErr);
+      }
+      message("Student अकाउंट बन गया है।");
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      message("Login सफल!");
+    }
+  } catch (err) {
+    if (err.message === "NOT_ADMIN") message("यह Admin अकाउंट नहीं है। Admin UID की जाँच करें।", true);
+    else message(friendlyError(err), true);
+  } finally {
+    busy = false;
+    $("submitAuth").disabled = false;
+    setSignup(signup);
+  }
+}, true);
+
+$("logoutBtn")?.addEventListener("click", async event => {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  try { await signOut(auth); showPage("home"); }
+  catch (err) { message(friendlyError(err), true); }
+});
+if ($("headerLogoutButton")) $("headerLogoutButton").onclick = null;
+$("headerLogoutButton")?.addEventListener("click", async event => {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  try { await signOut(auth); showPage("home"); }
+  catch (err) { message(friendlyError(err), true); }
+});
+$("headerAuthButton")?.addEventListener("click", () => {
+  showPage("account");
+  setTimeout(() => $("email")?.focus(), 100);
+});
+$("phoneMethodBtn")?.classList.add("hidden");
+$("phoneLoginFields")?.classList.add("hidden");
+$("authForms")?.querySelector(".pnk-auth-preview-note")?.remove();
+document.querySelectorAll(".pnk-auth-preview-note").forEach(n => n.remove());
+const legacyNoteObserver = new MutationObserver(() => {
+  document.querySelectorAll(".pnk-auth-preview-note").forEach(n => n.remove());
+});
+if ($("authForms")) legacyNoteObserver.observe($("authForms"), {childList:true});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { showLoggedOut(); return; }
+  const isAdmin = await checkAdmin(user);
+  if (!isAdmin && mode === "admin") {
+    await signOut(auth);
+    showLoggedOut();
+    message("यह Admin अकाउंट नहीं है।", true);
+    return;
+  }
+  await showLoggedIn(user, isAdmin);
+});
+setMode("student");
+</script>
+
 </body></html>
 <style id="pnk-final-clean-exam-style">
 #pnkExamHeader,.pnk-flow-card,.pnk-flow-back{border-color:#dce3eb!important;box-shadow:none!important}
