@@ -2455,10 +2455,21 @@ document.addEventListener("submit", async event => {
       if (name) await updateProfile(credential.user, { displayName: name });
       try {
         await setDoc(doc(db, "users", credential.user.uid), {
-          name, email, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+          uid: credential.user.uid,
+          name: name || credential.user.displayName || "Student",
+          email: credential.user.email || email,
+          role: "student",
+          status: "active",
+          loginMethod: "email",
+          emailVerified: credential.user.emailVerified === true,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          lastLoginAt: serverTimestamp()
         }, { merge: true });
       } catch (profileErr) {
-        console.warn("Student profile write pending Firestore Rules:", profileErr);
+        console.error("Student profile write failed:", profileErr);
+        message("अकाउंट बन गया है, लेकिन Student रिकॉर्ड सेव नहीं हुआ। Firestore Rules जाँचें और फिर Login करके कोशिश करें।", true);
+        return;
       }
       message("Student अकाउंट बन गया है।");
     } else {
@@ -2468,11 +2479,40 @@ document.addEventListener("submit", async event => {
         await signOut(auth);
         throw new Error("INVALID_STUDENT_LOGIN");
       }
+
+      // Keep existing blocked status unchanged. Add only missing student defaults.
+      const studentRef = doc(db, "users", credential.user.uid);
+      const studentSnap = await getDoc(studentRef);
+      const studentData = studentSnap.exists() ? studentSnap.data() : {};
+      if (studentData.role && studentData.role !== "student") {
+        await signOut(auth);
+        throw new Error("STUDENT_ROLE_INVALID");
+      }
+      const studentPatch = {
+        uid: credential.user.uid,
+        name: studentData.name || credential.user.displayName || "Student",
+        email: credential.user.email || email,
+        updatedAt: serverTimestamp(),
+        lastLoginAt: serverTimestamp(),
+        loginMethod: "email",
+        emailVerified: credential.user.emailVerified === true
+      };
+      if (!studentData.role) studentPatch.role = "student";
+      if (!studentData.status) studentPatch.status = "active";
+      await setDoc(studentRef, studentPatch, { merge: true });
+      if (studentData.status === "blocked") {
+        await signOut(auth);
+        throw new Error("STUDENT_BLOCKED");
+      }
       message("Login सफल!");
     }
   } catch (err) {
     if (err.message === "NOT_ADMIN" || err.message === "INVALID_STUDENT_LOGIN") {
       message("Wrong Email ID or Password", true);
+    } else if (err.message === "STUDENT_BLOCKED") {
+      message("आपका Student अकाउंट Block है। Admin से संपर्क करें।", true);
+    } else if (err.message === "STUDENT_ROLE_INVALID") {
+      message("Student अकाउंट की भूमिका सही नहीं है। Admin से संपर्क करें।", true);
     } else {
       const authCode = err?.code || "";
       if (mode === "student" && ["auth/invalid-credential","auth/user-not-found","auth/wrong-password"].includes(authCode)) {
