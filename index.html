@@ -66,7 +66,7 @@ button{white-space:normal;line-height:1.35;touch-action:manipulation}
 @media(max-width:390px){.brand-mark{flex-basis:28px;width:28px;height:28px;font-size:9px}}
 
 </style>
-</head><body><header><button class="menu-trigger" id="menuTrigger" type="button" aria-expanded="false" aria-controls="pnkSidebar" onclick="togglePNKMenu()">☰ <span data-i18n="menu">MENU</span></button><a class="brand" href="#home" onclick="showPage('home')"><span class="brand-main"><span class="brand-mark" role="img" aria-label="PNK Visual Academy">PNK</span><span class="brand-academy">Visual Academy</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="#home" data-page="home" class="active" onclick="showPage('home')">Home</a><a href="#smart-study" data-page="smart-study" onclick="showPage('smart-study')">Study</a><a href="#tests" data-page="tests" onclick="showPage('tests')">Tests</a><a href="#current" data-page="current" onclick="showPage('current')">Current Affairs</a><a href="#account" data-page="account" onclick="showPage('account')">My Account</a></nav><div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn active" data-lang="hi" onclick="setPNKLanguage('hi')">हिंदी</button><button type="button" class="lang-btn" data-lang="en" onclick="setPNKLanguage('en')">EN</button></div><button class="header-login" id="headerAuthButton" type="button" onclick="handleHeaderAuth()">Login / Sign Up</button><button class="header-profile hidden" id="headerProfileButton" type="button" onclick="showPage('account')" aria-label="Open profile"><span id="headerProfileAvatar">S</span></button><button class="header-logout hidden" id="headerLogoutButton" type="button" onclick="document.getElementById('logoutBtn').click()">Logout</button></header><div class="sidebar-scrim" id="sidebarScrim" onclick="togglePNKMenu(false)"></div><aside class="pnk-sidebar" id="pnkSidebar" aria-label="Main menu"><div class="sidebar-head"><b>PNK Visual Academy</b><button type="button" onclick="togglePNKMenu(false)" aria-label="Close menu">✕</button></div><a href="#home" onclick="showPage('home');togglePNKMenu(false)">⌂ <span data-i18n="home">Home</span></a><a href="#smart-study" onclick="showPage('smart-study');togglePNKMenu(false)">📚 <span data-i18n="study">Study</span></a><a href="#tests" onclick="showPage('tests');togglePNKMenu(false)">📝 <span data-i18n="tests">Tests</span></a><a href="#current" onclick="showPage('current');togglePNKMenu(false)">📰 <span data-i18n="current">Current Affairs</span></a><a href="#membership" onclick="showPage('membership');togglePNKMenu(false)">🎓 <span data-i18n="membership">Learning Plans</span></a><a href="#account" onclick="showPage('account');togglePNKMenu(false)">👤 <span data-i18n="account">My Account</span></a></aside><div id="globalTestTimer" role="status" aria-live="polite" aria-label="टेस्ट का बचा हुआ समय"></div><div id="pdfModal" style="display:none;position:fixed;inset:0;background:#07182ddd;z-index:2000;padding:14px;overflow:auto"><div class="panel" style="max-width:850px;margin:20px auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="pdfModalTitle">PDF Preview</h2><button class="btn btn-soft" onclick="closePdfPreview()">Close ✕</button></div><div id="pdfPages" class="pdf-preview">PDF लोड हो रहा है...</div></div></div><main class="wrap"><section id="home" class="page active"><div class="hero premium-hero pnk-compact-hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> PNK VISUAL ACADEMY</div><h1>सीखें। अभ्यास करें। <span>आगे बढ़ें।</span></h1><p>Visual Learning के साथ अपनी तैयारी को आसान और बेहतर बनाएँ।</p></div></div><div class="home-mock-hub home-quick-actions" aria-label="Quick learning options">
+</head><body><header><button class="menu-trigger" id="menuTrigger" type="button" aria-expanded="false" aria-controls="pnkSidebar" onclick="togglePNKMenu()">☰ <span data-i18n="menu">MENU</span></button><a class="brand" href="#home" onclick="showPage('home')"><span class="brand-main"><span class="brand-academy">PNK Visual Academy</span></span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="#home" data-page="home" class="active" onclick="showPage('home')">Home</a><a href="#smart-study" data-page="smart-study" onclick="showPage('smart-study')">Study</a><a href="#tests" data-page="tests" onclick="showPage('tests')">Tests</a><a href="#current" data-page="current" onclick="showPage('current')">Current Affairs</a><a href="#account" data-page="account" onclick="showPage('account')">My Account</a></nav><div class="language-switch" role="group" aria-label="Choose language"><button type="button" class="lang-btn active" data-lang="hi" onclick="setPNKLanguage('hi')">हिंदी</button><button type="button" class="lang-btn" data-lang="en" onclick="setPNKLanguage('en')">EN</button></div><button class="header-login" id="headerAuthButton" type="button" onclick="handleHeaderAuth()">Login / Sign Up</button><button class="header-profile hidden" id="headerProfileButton" type="button" onclick="showPage('account')" aria-label="Open profile"><span id="headerProfileAvatar">S</span></button><button class="header-logout hidden" id="headerLogoutButton" type="button" onclick="document.getElementById('logoutBtn').click()">Logout</button></header><div class="sidebar-scrim" id="sidebarScrim" onclick="togglePNKMenu(false)"></div><aside class="pnk-sidebar" id="pnkSidebar" aria-label="Main menu"><div class="sidebar-head"><b>PNK Visual Academy</b><button type="button" onclick="togglePNKMenu(false)" aria-label="Close menu">✕</button></div><a href="#home" onclick="showPage('home');togglePNKMenu(false)">⌂ <span data-i18n="home">Home</span></a><a href="#smart-study" onclick="showPage('smart-study');togglePNKMenu(false)">📚 <span data-i18n="study">Study</span></a><a href="#tests" onclick="showPage('tests');togglePNKMenu(false)">📝 <span data-i18n="tests">Tests</span></a><a href="#current" onclick="showPage('current');togglePNKMenu(false)">📰 <span data-i18n="current">Current Affairs</span></a><a href="#membership" onclick="showPage('membership');togglePNKMenu(false)">🎓 <span data-i18n="membership">Learning Plans</span></a><a href="#account" onclick="showPage('account');togglePNKMenu(false)">👤 <span data-i18n="account">My Account</span></a></aside><div id="globalTestTimer" role="status" aria-live="polite" aria-label="टेस्ट का बचा हुआ समय"></div><div id="pdfModal" style="display:none;position:fixed;inset:0;background:#07182ddd;z-index:2000;padding:14px;overflow:auto"><div class="panel" style="max-width:850px;margin:20px auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="pdfModalTitle">PDF Preview</h2><button class="btn btn-soft" onclick="closePdfPreview()">Close ✕</button></div><div id="pdfPages" class="pdf-preview">PDF लोड हो रहा है...</div></div></div><main class="wrap"><section id="home" class="page active"><div class="hero premium-hero pnk-compact-hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> PNK VISUAL ACADEMY</div><h1>सीखें। अभ्यास करें। <span>आगे बढ़ें।</span></h1><p>Visual Learning के साथ अपनी तैयारी को आसान और बेहतर बनाएँ।</p></div></div><div class="home-mock-hub home-quick-actions" aria-label="Quick learning options">
 <button class="home-hub-card home-quick-card pnk-choice-card" type="button" id="homeChooseExam" onclick="showPage('tests')"><span class="hub-icon">📚</span><b>Choose Your Exam</b><small>अपनी प्रतियोगी परीक्षा चुनें और तैयारी शुरू करें</small><span class="pnk-card-arrow">परीक्षा चुनें →</span></button>
 <button class="home-hub-card home-quick-card current pnk-current-card" type="button" id="homeDailyCurrentAffairs" onclick="showPage('current')"><span class="hub-icon">📰</span><b>Daily Current Affairs</b><small>रोज़ के नए प्रश्न, महत्वपूर्ण घटनाएँ और अपडेट</small><span class="pnk-card-arrow">आज के प्रश्न देखें →</span></button>
 </div>
@@ -1971,6 +1971,20 @@ body.test-active #testRunner{min-height:100dvh!important}
 'use strict';
 const $=id=>document.getElementById(id);
 const demoTests=[];
+function ensurePreviewTests(exam,kind,subject){
+ const already=demoTests.some(t=>t.exam===exam&&t.kind===kind&&(!subject||t.subject===subject));
+ if(already)return;
+ const questions=[
+  {hi:'भारत का संविधान कब लागू हुआ?',en:'When did the Constitution of India come into force?',oHi:['15 अगस्त 1947','26 जनवरी 1950','26 नवंबर 1949','2 अक्टूबर 1950'],oEn:['15 August 1947','26 January 1950','26 November 1949','2 October 1950'],a:1,whyHi:'भारत का संविधान 26 जनवरी 1950 को लागू हुआ।',whyEn:'The Constitution of India came into force on 26 January 1950.'},
+  {hi:'झारखंड राज्य का गठन कब हुआ?',en:'When was the state of Jharkhand formed?',oHi:['15 नवंबर 2000','1 नवंबर 2000','26 जनवरी 2001',' बिहार से पहले'],oEn:['15 November 2000','1 November 2000','26 January 2001','Before Bihar'],a:0,whyHi:'झारखंड का गठन 15 नवंबर 2000 को हुआ था।',whyEn:'Jharkhand was formed on 15 November 2000.'},
+  {hi:'सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?',en:'Which is the largest planet in the Solar System?',oHi:['पृथ्वी','मंगल','बृहस्पति','शुक्र'],oEn:['Earth','Mars','Jupiter','Venus'],a:2,whyHi:'बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है।',whyEn:'Jupiter is the largest planet in the Solar System.'},
+  {hi:'भारतीय रिजर्व बैंक की स्थापना किस वर्ष हुई?',en:'In which year was the Reserve Bank of India established?',oHi:['1935','1947','1950','1921'],oEn:['1935','1947','1950','1921'],a:0,whyHi:'भारतीय रिजर्व बैंक की स्थापना 1 अप्रैल 1935 को हुई।',whyEn:'The Reserve Bank of India was established on 1 April 1935.'},
+  {hi:'पौधे प्रकाश संश्लेषण के दौरान कौन-सी गैस लेते हैं?',en:'Which gas do plants absorb during photosynthesis?',oHi:['ऑक्सीजन','कार्बन डाइऑक्साइड','नाइट्रोजन','हाइड्रोजन'],oEn:['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],a:1,whyHi:'प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेते हैं।',whyEn:'Plants absorb carbon dioxide during photosynthesis.'}
+ ];
+ for(let n=1;n<=2;n++){
+  demoTests.push({id:`preview-${exam}-${kind}-${(subject||'full').replace(/[^a-z0-9]/gi,'-')}-${n}`,exam,kind,subject:subject||'Full Mock',title:`${exam} ${kind==='full'?'Full Mock':'Subject'} — Free Test ${n}`,minutes:5,questions:questions.map(q=>({...q,oHi:[...q.oHi],oEn:[...q.oEn]}))});
+ }
+}
 let current=null,answers=[],review=new Set(),qIndex=0,seconds=0,timer=null,lang='hi',submitted=false;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function testFor(exam,kind,subject){return demoTests.filter(t=>t.exam===exam&&t.kind===kind&&(!subject||t.subject===subject));}
@@ -1978,14 +1992,15 @@ function topScroll(){window.scrollTo({top:0,behavior:'instant'});}
 function renderSlots(type,subj){
  const h=$('pnkExamHeader'); if(!h)return;
  const heading=type==='full'?'Full Mock Test':subj+' — Subject-wise Test';
+ ensurePreviewTests(selectedExam,type,subj);
  const available=testFor(selectedExam,type,subj);
- const cards=Array.from({length:8},(_,i)=>{
+ const cards=Array.from({length:10},(_,i)=>{
   const t=available[i];
   if(t)return `<button type="button" class="pnk-flow-card pnk-live-slot" data-demo-test="${t.id}"><span class="pnk-flow-tag">FREE</span><b>📝 ${esc(t.title)}</b><small>${t.questions.length} Questions • ${t.minutes} Minutes</small><span class="pnk-slot-empty">अभी शुरू करें / Start Test</span></button>`;
-  return `<div class="pnk-flow-card pnk-empty-test ${i<2?'free':'premium'}"><span class="pnk-flow-tag">${i<2?'FREE':'PREMIUM'}</span><b>📝 Mock Test ${i+1}</b><small>${i<2?'अभी कोई अतिरिक्त Free Test उपलब्ध नहीं':'Admin द्वारा कीमत और access तय होगा'}</small><span class="pnk-slot-empty">अभी टेस्ट उपलब्ध नहीं है</span></div>`;
+  return `<div class="pnk-flow-card pnk-empty-test premium"><span class="pnk-flow-tag">PREMIUM</span><b>📝 Mock Test ${i+1}</b><small>Paid Test — Admin कीमत तय करेगा</small><span class="pnk-slot-empty">जल्द उपलब्ध होगा</span></div>`;
  }).join('');
  h.classList.remove('hidden');
- h.innerHTML=`<div class="pnk-flow-title"><div><h3>${esc(selectedExam)} — ${heading}</h3><p>पहले दो स्लॉट Free रखे गए हैं। उपलब्ध Free Test पर क्लिक करके अभ्यास करें।</p></div><button class="pnk-flow-back" id="pnkBackSlots">← वापस</button></div><div class="pnk-flow-grid">${cards}</div><p class="pnk-admin-note">ये दो अभ्यास टेस्ट वेबसाइट का चलने वाला Preview हैं। बाकी स्लॉट में Admin द्वारा प्रकाशित टेस्ट जोड़े जा सकते हैं।</p>`;
+ h.innerHTML=`<div class="pnk-flow-title"><div><h3>${esc(selectedExam)} — ${heading}</h3><p>पहले दो स्लॉट Free रखे गए हैं। उपलब्ध Free Test पर क्लिक करके अभ्यास करें।</p></div><button class="pnk-flow-back" id="pnkBackSlots">← वापस</button></div><div class="pnk-flow-grid">${cards}</div><p class="pnk-admin-note">Mock Test 1 और 2 अभी Free Preview हैं। Mock Test 3 से 10 Premium स्लॉट हैं; उनकी कीमत और वास्तविक access Admin/Payment Backend जुड़ने पर सक्रिय होंगे।</p>`;
  $('pnkBackSlots').onclick=()=>type==='full'?openExam(selectedExam):openSubjects();
  h.querySelectorAll('[data-demo-test]').forEach(b=>b.addEventListener('click',()=>startDemo(b.dataset.demoTest)));
 }
@@ -2106,6 +2121,33 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 })();
 </script>
+
+
+<style id="pnk-white-brand-ten-slot-final">
+/* Plain text-only white brand: remove the old metallic logo tile and gold treatment. */
+header{background:#173b63!important}
+header .brand,header .brand-main,header .brand-academy{
+ color:#fff!important;background:none!important;text-shadow:none!important;
+ font-weight:700!important;letter-spacing:0!important;
+}
+header .brand{gap:0!important}
+header .brand-main{display:inline-flex!important;align-items:center!important;font-size:clamp(15px,2vw,19px)!important}
+header .brand-mark{display:none!important}
+header .brand-academy{font-size:inherit!important;opacity:1!important}
+header .header-login{background:#fff!important;color:#173b63!important;box-shadow:none!important}
+#pnkExamHeader .pnk-flow-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important}
+#pnkExamHeader .pnk-flow-card{min-height:112px!important}
+#pnkExamHeader .pnk-empty-test.premium{background:#f7f9fc!important;border-color:#d9e1eb!important}
+#pnkExamHeader .pnk-empty-test.premium .pnk-flow-tag{background:#f0eafa!important;color:#7042a5!important}
+#pnkExamHeader .pnk-live-slot{border-color:#9ccfb0!important;background:#f8fffa!important;cursor:pointer!important}
+@media(max-width:760px){
+ #pnkExamHeader .pnk-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #pnkExamHeader .pnk-flow-card{min-height:94px!important;padding:10px!important}
+}
+@media(max-width:360px){
+ header .brand-main{font-size:14px!important}
+}
+</style>
 
 </body></html>
 <style id="pnk-final-clean-exam-style">
