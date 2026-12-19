@@ -2040,11 +2040,11 @@ function leaveQuestion(){if(questionStartedAt){questionElapsed[qIndex]=(question
 function goQuestion(i){leaveQuestion();qIndex=i;questionStartedAt=Date.now();renderQuestion();}
  function renderQuestion(){
   const q=current.questions[qIndex],opts=lang==='hi'?q.oHi:q.oEn;
-  $('testRunner').innerHTML=`<div class="pnk-demo-runner"><div class="pnk-demo-top"><span class="pnk-demo-timer">⏱ <b id="pnkDemoTimer"></b></span><div class="pnk-lang-switch"><button id="pnkDemoEnglish" class="${lang==='en'?'active':''}">EN</button><span>/</span><button id="pnkDemoHindi" class="${lang==='hi'?'active':''}">हिंदी</button></div><button id="pnkDemoGrid" class="pnk-grid-toggle" aria-expanded="false">▦ Grid</button><button id="pnkDemoSubmit" class="pnk-submit-btn">Submit</button></div><div id="pnkDemoQuestionGrid" class="pnk-demo-grid" hidden>${current.questions.map((_,i)=>`<button data-q="${i}" class="${answers[i]!==null?'answered':''} ${review.has(i)?'review':''} ${i===qIndex?'current':''}">${i+1}</button>`).join('')}</div><div class="pnk-demo-question"><div class="pnk-question-meta"><span>${lang==='hi'?'प्रश्न':'Question'} ${qIndex+1} ${lang==='hi'?'में से':'of'} ${current.questions.length}</span><span class="pnk-question-time"><small>⏱ ${lang==='hi'?'इस प्रश्न का समय':'Question time'}</small> <b id="pnkQuestionClock">00:00</b></span></div><h3>${esc(lang==='hi'?q.hi:q.en)}</h3>${opts.map((o,i)=>`<button class="pnk-demo-option ${answers[qIndex]===i?'selected':''}" data-option="${i}"><b>${'ABCD'[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="pnk-demo-nav"><button id="pnkDemoPrev" ${qIndex===0?'disabled':''}>← ${lang==='hi'?'पिछला':'Previous'}</button><button id="pnkDemoReview" class="pnk-review-btn">${review.has(qIndex)?'★ '+(lang==='hi'?'रिव्यू में':'Marked'):'☆ '+(lang==='hi'?'रिव्यू':'Mark for Review')}</button><button id="pnkDemoNext" class="primary">${qIndex===current.questions.length-1?(lang==='hi'?'समाप्त':'Finish'):(lang==='hi'?'अगला →':'Next →')}</button></div></div>`;
+  $('testRunner').innerHTML=`<div class="pnk-demo-runner"><div class="pnk-demo-top"><span class="pnk-demo-timer">⏱ <b id="pnkDemoTimer"></b></span><div class="pnk-lang-switch"><button id="pnkDemoEnglish" class="${lang==='en'?'active':''}">EN</button><span>/</span><button id="pnkDemoHindi" class="${lang==='hi'?'active':''}">हिंदी</button></div><button id="pnkDemoGrid" class="pnk-grid-toggle" aria-expanded="false">▦ Grid</button><button id="pnkDemoSubmit" class="pnk-submit-btn">Submit</button></div><div id="pnkDemoQuestionGrid" class="pnk-demo-grid" hidden style="display:none">${current.questions.map((_,i)=>`<button data-q="${i}" class="${answers[i]!==null?'answered':''} ${review.has(i)?'review':''} ${i===qIndex?'current':''}">${i+1}</button>`).join('')}</div><div class="pnk-demo-question"><div class="pnk-question-meta"><span>${lang==='hi'?'प्रश्न':'Question'} ${qIndex+1} ${lang==='hi'?'में से':'of'} ${current.questions.length}</span><span class="pnk-question-time"><small>⏱ ${lang==='hi'?'इस प्रश्न का समय':'Question time'}</small> <b id="pnkQuestionClock">00:00</b></span></div><h3>${esc(lang==='hi'?q.hi:q.en)}</h3>${opts.map((o,i)=>`<button class="pnk-demo-option ${answers[qIndex]===i?'selected':''}" data-option="${i}"><b>${'ABCD'[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="pnk-demo-nav"><button id="pnkDemoPrev" ${qIndex===0?'disabled':''}>← ${lang==='hi'?'पिछला':'Previous'}</button><button id="pnkDemoReview" class="pnk-review-btn">${review.has(qIndex)?'★ '+(lang==='hi'?'रिव्यू में':'Marked'):'☆ '+(lang==='hi'?'रिव्यू':'Mark for Review')}</button><button id="pnkDemoNext" class="primary">${qIndex===current.questions.length-1?(lang==='hi'?'समाप्त':'Finish'):(lang==='hi'?'अगला →':'Next →')}</button></div></div>`;
   updateTimer();updateQuestionClock();
   $('pnkDemoEnglish').onclick=()=>{lang='en';renderQuestion();};
   $('pnkDemoHindi').onclick=()=>{lang='hi';renderQuestion();};
-  $('pnkDemoGrid').onclick=()=>{const panel=$('pnkDemoQuestionGrid');panel.hidden=!panel.hidden;$('pnkDemoGrid').setAttribute('aria-expanded',String(!panel.hidden));};
+  $('pnkDemoGrid').onclick=()=>{const panel=$('pnkDemoQuestionGrid');const opening=panel.style.display==='none'||panel.hidden;panel.hidden=false;panel.style.display=opening?'grid':'none';$('pnkDemoGrid').setAttribute('aria-expanded',String(opening));$('pnkDemoGrid').textContent=opening?'▦ Close Grid':'▦ Grid';};
   $('pnkDemoSubmit').onclick=submitDemo;
   $('pnkDemoPrev').onclick=()=>{if(qIndex>0)goQuestion(qIndex-1);};
   $('pnkDemoNext').onclick=()=>{if(qIndex<current.questions.length-1)goQuestion(qIndex+1);else submitDemo();};
@@ -2058,34 +2058,59 @@ function goQuestion(i){leaveQuestion();qIndex=i;questionStartedAt=Date.now();ren
   $('testRunner').innerHTML=`<div class="pnk-demo-runner pnk-result-view"><div class="pnk-result-topbar"><button class="pnk-result-back" id="pnkExitTest">← ${lang==='hi'?'Back to Test':'Back to Test'}</button><button class="pnk-result-solution" id="pnkShowSolutions">${lang==='hi'?'SOLUTION':'SOLUTION'}</button><span class="pnk-result-top-spacer"></span></div><div class="pnk-demo-result" id="pnkResultCard"><h2>📊 Accuracy Test / ${lang==='hi'?'टेस्ट रिजल्ट':'Test Result'}</h2><h3>${esc(current.title)}</h3><div class="pnk-score-grid"><div class="pnk-flow-card"><b>${total}</b><small>${lang==='hi'?'कुल प्रश्न':'Total Questions'}</small></div><div class="pnk-flow-card"><b>${correct}</b><small>${lang==='hi'?'सही':'Correct'}</small></div><div class="pnk-flow-card"><b>${wrong}</b><small>${lang==='hi'?'गलत':'Incorrect'}</small></div><div class="pnk-flow-card"><b>${blank}</b><small>${lang==='hi'?'अनुत्तरित':'Unattempted'}</small></div><div class="pnk-flow-card"><b>${score}/${total}</b><small>${lang==='hi'?'स्कोर':'Score'}</small></div><div class="pnk-flow-card"><b>${elapsedText}</b><small>${lang==='hi'?'लगा समय':'Time Taken'}</small></div></div><p class="pnk-score-accuracy"><b>${lang==='hi'?'एक्यूरेसी':'Accuracy'}:</b> ${accuracy}% &nbsp; | &nbsp; <b>${lang==='hi'?'प्रयास किए':'Attempted'}:</b> ${attempted}/${total} &nbsp; | &nbsp; <b>${lang==='hi'?'प्रतिशत':'Percentage'}:</b> ${Math.round(score/total*100)}%</p><div class="pnk-demo-actions"><button class="pnk-flow-back" id="pnkExitTestBottom">${lang==='hi'?'टेस्ट सूची पर वापस':'Back to Tests'}</button></div></div><div id="pnkSolutionArea" hidden></div></div>`;
   $('pnkShowSolutions').onclick=showSolutions;
   const exitTests=()=>{document.body.classList.remove('test-active');$('testRunner').style.display='none';$('testRunner').innerHTML='';$('pnkExamHeader').classList.remove('hidden');renderSlots(current.kind,current.subject==='Full Mock'?'':current.subject);topScroll();};
-  $('pnkExitTest').onclick=()=>{showResultScreen();};$('pnkExitTestBottom').onclick=exitTests;
+  $('pnkExitTest').onclick=exitTests;$('pnkExitTestBottom').onclick=exitTests;
  }
- function showResultScreen(){const root=$('pnkSolutionArea');if(root)root.hidden=true;const card=$('pnkResultCard');if(card)card.hidden=false;document.querySelector('.pnk-result-topbar')?.classList.remove('solution-open');window.scrollTo({top:0,behavior:'smooth'});}
+ function showResultScreen(){const root=$('pnkSolutionArea');if(root){root.hidden=true;root.style.display='none';}const card=$('pnkResultCard');if(card){card.hidden=false;card.style.display='block';}document.querySelector('.pnk-result-topbar')?.classList.remove('solution-open');window.scrollTo({top:0,behavior:'smooth'});}
  let solutionIndex=0,solutionShown=true,solutionMode='single';
  function solutionCard(i,show){
   const q=current.questions[i],opts=lang==='hi'?q.oHi:q.oEn,question=lang==='hi'?q.hi:q.en,why=lang==='hi'?q.whyHi:q.whyEn;
   return `<article class="pnk-demo-solution"><b>Q${i+1}. ${esc(question)}</b><div class="pnk-solution-options">${opts.map((o,j)=>{let cls='pnk-solution-option';if(show&&j===q.a)cls+=' correct';if(show&&answers[i]===j&&j!==q.a)cls+=' wrong';return `<div class="${cls}"><b>${'ABCD'[j]}.</b> ${esc(o)} ${show&&j===q.a?'✓':''} ${show&&answers[i]===j&&j!==q.a?'✕':''}</div>`;}).join('')}</div></article>`;
  }
+ function saveExplanation(i,language,value){
+  const key='pnk_explanations_'+current.id;
+  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
+  saved[i]=saved[i]||{};
+  saved[i][language]=value;
+  localStorage.setItem(key,JSON.stringify(saved));
+  if(language==='hi')current.questions[i].whyHi=value;else current.questions[i].whyEn=value;
+ }
+ function getExplanation(i,language){
+  const q=current.questions[i];let saved={};
+  try{saved=JSON.parse(localStorage.getItem('pnk_explanations_'+current.id)||'{}')||{};}catch(e){}
+  return (saved[i]&&saved[i][language]) ?? (language==='hi'?q.whyHi:q.whyEn) ?? '';
+ }
+ function explanationEditor(i){
+  const value=getExplanation(i,lang);
+  return `<div class="pnk-explanation-admin"><button type="button" class="pnk-edit-explanation" data-edit-explanation="${i}">✎ ${lang==='hi'?'व्याख्या एडिट करें':'Edit Explanation'}</button><div class="pnk-explanation-editbox" id="pnkExplanationEdit${i}" hidden><label>${lang==='hi'?'विस्तृत व्याख्या लिखें':'Write a detailed explanation'}</label><textarea id="pnkExplanationText${i}" rows="5">${esc(value)}</textarea><button type="button" data-save-explanation="${i}">${lang==='hi'?'व्याख्या सेव करें':'Save Explanation'}</button><small>यह बदलाव अभी इसी ब्राउज़र के Preview में सेव होगा। Production में Admin/Database permission से जोड़ना होगा।</small></div></div>`;
+ }
+ function wireExplanationEditors(root){
+  root.querySelectorAll('[data-edit-explanation]').forEach(b=>b.onclick=()=>{const box=$('pnkExplanationEdit'+b.dataset.editExplanation);box.hidden=!box.hidden;});
+  root.querySelectorAll('[data-save-explanation]').forEach(b=>b.onclick=()=>{const i=+b.dataset.saveExplanation;saveExplanation(i,lang,$('pnkExplanationText'+i).value.trim());if(solutionMode==='full')renderFullSolutions();else renderSingleSolution();});
+ }
  function renderSingleSolution(){
-  const root=$('pnkSolutionArea');if(!root)return;root.hidden=false;
-  const q=current.questions[solutionIndex],why=lang==='hi'?q.whyHi:q.whyEn;
-  root.innerHTML=`<div class="pnk-demo-solution-toolbar"><button class="pnk-solution-back" id="pnkSolutionBack">← Back to Test</button><b>${lang==='hi'?'Single Solution':'Single Solution'} — ${solutionIndex+1}/${current.questions.length}</b><button class="pnk-flow-back" id="pnkSolutionLang">${lang==='hi'?'EN / English':'हिंदी'}</button><button class="pnk-flow-back pnk-full-btn" id="pnkFullSolution">${lang==='hi'?'Full Solution':'Full Solution'}</button></div>${solutionCard(solutionIndex,true)}<div class="pnk-solution-controls"><button id="pnkSolPrev" ${solutionIndex===0?'disabled':''}>← ${lang==='hi'?'पिछला':'Previous'}</button><button id="pnkSolNext" ${solutionIndex===current.questions.length-1?'disabled':''}>${lang==='hi'?'अगला':'Next'} →</button></div><p class="pnk-solution-explanation"><b>${lang==='hi'?'व्याख्या':'Explanation'}:</b> ${esc(why|| (lang==='hi'?'व्याख्या उपलब्ध नहीं है।':'No explanation available.'))}</p>`;
+  const root=$('pnkSolutionArea');if(!root)return;root.hidden=false;root.style.display='block';
+  const why=getExplanation(solutionIndex,lang);
+  root.innerHTML=`<div class="pnk-demo-solution-toolbar"><button class="pnk-solution-back" id="pnkSolutionBack">← Back to Test</button><b>Single Solution — ${solutionIndex+1}/${current.questions.length}</b><button class="pnk-flow-back" id="pnkSolutionLang">${lang==='hi'?'EN / English':'हिंदी'}</button><button class="pnk-flow-back pnk-full-btn" id="pnkFullSolution">Full Solution</button></div>${solutionCard(solutionIndex,true)}<div class="pnk-solution-controls"><button id="pnkSolPrev" ${solutionIndex===0?'disabled':''}>← ${lang==='hi'?'पिछला':'Previous'}</button><button id="pnkHideAnswer" aria-pressed="false">🙈 ${lang==='hi'?'उत्तर छिपाएँ':'Hide Answer'}</button><button id="pnkSolNext" ${solutionIndex===current.questions.length-1?'disabled':''}>${lang==='hi'?'अगला':'Next'} →</button></div>${explanationEditor(solutionIndex)}<p class="pnk-solution-explanation"><b>${lang==='hi'?'व्याख्या':'Explanation'}:</b> ${esc(why|| (lang==='hi'?'व्याख्या उपलब्ध नहीं है।':'No explanation available.'))}</p>`;
   $('pnkSolutionBack').onclick=showResultScreen;
   $('pnkSolutionLang').onclick=()=>{lang=lang==='hi'?'en':'hi';renderSingleSolution();};
   $('pnkFullSolution').onclick=()=>{solutionMode='full';renderFullSolutions();};
   $('pnkSolPrev').onclick=()=>{if(solutionIndex>0){solutionIndex--;renderSingleSolution();}};
   $('pnkSolNext').onclick=()=>{if(solutionIndex<current.questions.length-1){solutionIndex++;renderSingleSolution();}};
+  $('pnkHideAnswer').onclick=()=>{const card=root.querySelector('.pnk-solution-options');const hiding=card.style.display!=='none';card.style.display=hiding?'none':'grid';$('pnkHideAnswer').setAttribute('aria-pressed',String(hiding));$('pnkHideAnswer').textContent=hiding?'👁 '+(lang==='hi'?'उत्तर दिखाएँ':'Show Answer'):'🙈 '+(lang==='hi'?'उत्तर छिपाएँ':'Hide Answer');};
+  wireExplanationEditors(root);
  }
  function renderFullSolutions(){
   const root=$('pnkSolutionArea');root.hidden=false;
-  root.innerHTML=`<div class="pnk-demo-solution-toolbar"><button class="pnk-solution-back" id="pnkSolutionBack">← Back to Test</button><b>${lang==='hi'?'Full Solution':'Full Solution'}</b><button class="pnk-flow-back" id="pnkFullLang">${lang==='hi'?'EN / English':'हिंदी'}</button><button class="pnk-flow-back pnk-single-btn" id="pnkSingleSolution">${lang==='hi'?'Single Solution':'Single Solution'}</button></div>${current.questions.map((q,i)=>{const why=lang==='hi'?q.whyHi:q.whyEn;return `${solutionCard(i,true)}<p class="pnk-solution-explanation"><b>${lang==='hi'?'व्याख्या':'Explanation'}:</b> ${esc(why|| (lang==='hi'?'व्याख्या उपलब्ध नहीं है।':'No explanation available.'))}</p>`;}).join('')}`;
+  root.style.display='block';
+  root.innerHTML=`<div class="pnk-demo-solution-toolbar"><button class="pnk-solution-back" id="pnkSolutionBack">← Back to Test</button><b>Full Solution</b><button class="pnk-flow-back" id="pnkFullLang">${lang==='hi'?'EN / English':'हिंदी'}</button><button class="pnk-flow-back pnk-single-btn" id="pnkSingleSolution">Single Solution</button></div><div class="pnk-full-solution-grid">${current.questions.map((q,i)=>{const why=getExplanation(i,lang);return `<section class="pnk-full-solution-item">${solutionCard(i,true)}${explanationEditor(i)}<p class="pnk-solution-explanation"><b>${lang==='hi'?'व्याख्या':'Explanation'}:</b> ${esc(why|| (lang==='hi'?'व्याख्या उपलब्ध नहीं है।':'No explanation available.'))}</p></section>`;}).join('')}</div>`;
   $('pnkSolutionBack').onclick=showResultScreen;
   $('pnkFullLang').onclick=()=>{lang=lang==='hi'?'en':'hi';renderFullSolutions();};
   $('pnkSingleSolution').onclick=()=>{solutionMode='single';solutionIndex=0;renderSingleSolution();window.scrollTo({top:0,behavior:'smooth'});};
+  wireExplanationEditors(root);
  }
  function showSolutions(){
-  const result=$('pnkResultCard');if(result)result.hidden=true;
-  const root=$('pnkSolutionArea');root.hidden=false;solutionIndex=0;solutionShown=true;solutionMode='choice';
+  const result=$('pnkResultCard');if(result){result.hidden=true;result.style.display='none';}
+  const root=$('pnkSolutionArea');root.hidden=false;root.style.display='block';solutionIndex=0;solutionShown=true;solutionMode='choice';
   // Solutions open in English by default; the language switch remains available.
   lang='en';
   root.innerHTML=`<div class="pnk-demo-solution-toolbar pnk-solution-choice-toolbar"><button class="pnk-solution-back" id="pnkChoiceBack">← Back to Test</button><b>Choose Solution Mode</b></div><div class="pnk-solution-choice-grid"><button id="pnkChooseSingle"><strong>01. Single Solution</strong><span>View one question at a time with correct answers and explanation.</span></button><button id="pnkChooseFull"><strong>02. Full Solution</strong><span>View all questions and explanations on one scrollable page.</span></button></div>`;
@@ -2256,4 +2281,33 @@ body.test-active .pnk-flow-tag{background:#f1f4f7!important;color:#34465a!import
 .pnk-score-accuracy{padding:10px;border-radius:10px;background:#edf5ff;color:#17416e}
 @media(max-width:480px){.pnk-demo-top{grid-template-columns:minmax(64px,.9fr) minmax(98px,1.35fr) minmax(54px,.72fr) minmax(60px,.8fr)!important;gap:4px!important;padding:5px!important}.pnk-demo-timer{font-size:14px;min-height:40px;padding:4px}.pnk-lang-switch{gap:2px;min-height:40px;padding:2px;font-size:11px}.pnk-lang-switch button{font-size:11px!important;padding:6px 2px!important}.pnk-demo-top .pnk-grid-toggle,.pnk-demo-top .pnk-submit-btn{font-size:11px!important;padding:7px 3px!important}.pnk-demo-solution-toolbar{grid-template-columns:auto minmax(35px,1fr) auto auto!important;gap:4px!important;padding:5px!important}.pnk-demo-solution-toolbar button{font-size:11px!important;padding:8px 5px!important}.pnk-demo-solution-toolbar b{font-size:12px!important}.pnk-question-time-results{font-size:13px}}
 @media(max-width:350px){.pnk-demo-top{grid-template-columns:minmax(58px,.85fr) minmax(88px,1.25fr) minmax(48px,.7fr) minmax(54px,.78fr)!important}.pnk-demo-top button{font-size:10px!important}}
+</style>
+
+<style id="pnk-dec19-solution-grid-polish">
+/* Premium white, slate and restrained gold; compact spacing for mobile and desktop. */
+.pnk-demo-grid[hidden],#pnkSolutionArea[hidden],#pnkResultCard[hidden],.pnk-explanation-editbox[hidden]{display:none!important}
+.pnk-demo-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;padding:10px;margin:7px 0 10px;background:#fff;border:1px solid #e3e8ef;border-radius:12px}
+.pnk-demo-grid button{min-height:38px;border:1px solid #d9e0e8;border-radius:8px;background:#f8fafc;color:#34465a;font-weight:800}
+.pnk-demo-grid button.answered{background:#e8f6ee;border-color:#9ccfb0;color:#176b3b}
+.pnk-demo-grid button.review{background:#fff4d9;border-color:#e5c56d;color:#795500}
+.pnk-demo-grid button.current{outline:2px solid #c79b3b;outline-offset:1px}
+.pnk-demo-solution-toolbar{background:#fff!important}
+.pnk-demo-solution-toolbar .pnk-solution-back{background:#26364b!important;color:#fff!important}
+.pnk-demo-solution-toolbar .pnk-full-btn,.pnk-demo-solution-toolbar .pnk-single-btn{background:#fff7e2!important;color:#75520b!important;border:1px solid #e3c36b!important}
+.pnk-solution-controls{display:grid!important;grid-template-columns:1fr 1.15fr 1fr!important;gap:8px!important;margin:8px 0 10px!important;padding:0!important;background:transparent!important}
+.pnk-solution-controls button{min-height:44px;border-radius:9px!important;background:#26364b!important;color:#fff!important;border:1px solid #26364b!important}
+.pnk-solution-controls #pnkHideAnswer{background:#fff7e2!important;color:#73510c!important;border:1px solid #e4c66e!important}
+.pnk-explanation-admin{margin:10px 0 7px;padding:10px;background:#fff;border:1px solid #e5e9ef;border-radius:10px}
+.pnk-edit-explanation,.pnk-explanation-editbox button{border:1px solid #dfc16c!important;background:#fff7e2!important;color:#73510c!important;border-radius:8px!important;padding:9px 12px!important;font-weight:800!important}
+.pnk-explanation-editbox{display:grid;gap:8px;margin-top:9px}
+.pnk-explanation-editbox label{font-weight:800;color:#26364b}
+.pnk-explanation-editbox textarea{width:100%;min-height:110px;padding:10px;border:1px solid #cfd8e3;border-radius:8px;font:inherit;line-height:1.5;resize:vertical;background:#fff;color:#26364b}
+.pnk-explanation-editbox small{color:#66768a;line-height:1.45}
+.pnk-full-solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.pnk-full-solution-item{min-width:0;padding:10px;background:#f8fafc;border:1px solid #e4e9ef;border-radius:12px}
+.pnk-full-solution-item .pnk-demo-solution{margin:0}
+.pnk-solution-explanation{margin:8px 0 2px!important;padding:10px!important;line-height:1.55!important}
+.pnk-demo-runner{padding-bottom:12px!important}
+.pnk-demo-question{margin-bottom:7px!important}
+@media(max-width:650px){.pnk-demo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.pnk-full-solution-grid{grid-template-columns:1fr}.pnk-solution-controls{grid-template-columns:1fr 1.1fr 1fr!important;gap:5px!important}.pnk-solution-controls button{font-size:12px!important;padding:9px 4px!important}}
 </style>
