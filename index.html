@@ -1914,4 +1914,191 @@ body.test-active .exam-result{width:100%!important;max-width:100%!important;marg
 @media(max-width:520px){#pnkExamHeader{padding:11px;margin:9px 0}#pnkExamHeader .pnk-flow-grid{grid-template-columns:1fr}#pnkExamHeader .pnk-flow-card{min-height:78px;padding:12px}}
 </style>
 
+
+<style id="pnk-dec19-gold-grid-auth-tests">
+/* Gold identity and compact, top-aligned sections */
+.brand-main,.brand-academy{color:#e7b544!important}
+.brand-mark{background:linear-gradient(145deg,#ffe7a0,#d6a12b)!important;color:#654500!important;border:1px solid #c89420!important;box-shadow:0 2px 8px #c8942033!important}
+.brand-academy{font-weight:900!important;letter-spacing:.1px;text-shadow:0 1px 0 #fff3}
+header{background:linear-gradient(100deg,#102b50,#173b66)!important}
+header .brand-main,header .brand-academy{color:#f3c75d!important}
+#tests>.test-zone-panel{margin-top:0!important;padding-top:10px!important}
+#tests{scroll-margin-top:0!important}
+#pnkExamHeader{margin:0 0 10px!important;border-radius:0 0 14px 14px!important}
+#testCategoryGrid{margin-top:0!important}
+body.test-active{padding-top:0!important}
+body.test-active .wrap{padding-top:0!important}
+body.test-active #tests>.test-zone-panel{padding:0!important;margin:0!important}
+body.test-active #testRunner{min-height:100dvh!important}
+.pnk-demo-runner{width:100%;max-width:1100px;margin:0 auto;padding:clamp(10px,2vw,22px);color:#172f50}
+.pnk-demo-top{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:9px;background:#102b50;color:#fff;border-radius:12px}
+.pnk-demo-top button,.pnk-demo-nav button,.pnk-demo-actions button{border:0;border-radius:8px;padding:9px 11px;font-weight:800;cursor:pointer}
+.pnk-demo-top button{background:#f4c65c;color:#173250}
+.pnk-demo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0;padding:10px;background:#fff;border:1px solid #dce5ef;border-radius:12px}
+.pnk-demo-grid button{min-height:38px;border:1px solid #d7e0eb;border-radius:8px;background:#fff;color:#173e68;font-weight:800}
+.pnk-demo-grid button.answered{background:#e7f7ed;border-color:#85c99b}
+.pnk-demo-grid button.review{background:#fff0d6;border-color:#e4b45b}
+.pnk-demo-grid button.current{outline:2px solid #d9aa4d}
+.pnk-demo-question{margin:12px 0;padding:clamp(14px,2vw,22px);background:#fff;border:1px solid #dce5ef;border-radius:14px}
+.pnk-demo-question h3{font-size:clamp(17px,2vw,22px);line-height:1.5;margin:0 0 15px}
+.pnk-demo-option{display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px;margin:8px 0;border:1px solid #d6e0eb;border-radius:10px;background:#fff;text-align:left;color:#203c5d;cursor:pointer}
+.pnk-demo-option.selected{border-color:#d9aa4d;background:#fff8e7}
+.pnk-demo-option.correct{border-color:#269653;background:#e8f8ee;color:#176a39}
+.pnk-demo-option.wrong{border-color:#d84a4a;background:#fff0f0;color:#a32828}
+.pnk-demo-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.pnk-demo-nav button{background:#eaf1f9;color:#173e68}
+.pnk-demo-nav button.primary{background:#d9aa4d;color:#173250}
+.pnk-demo-result{padding:18px;background:#fff;border:1px solid #dce5ef;border-radius:14px}
+.pnk-demo-result h2{margin-top:0;color:#173e68}
+.pnk-demo-solution{padding:14px;margin:10px 0;border:1px solid #dce5ef;border-radius:12px;background:#fff}
+.pnk-demo-solution .right{color:#168044;font-weight:800}
+.pnk-demo-solution .wrong{color:#c33;font-weight:800}
+.pnk-auth-preview-note{padding:10px 12px;border:1px solid #e5c979;border-radius:10px;background:#fff8e4;color:#74520b;font-size:12px;margin:10px 0}
+#userPanel.pnk-user-visible{display:block!important}
+#authForms.pnk-auth-hidden{display:none!important}
+@media(max-width:600px){
+ .pnk-demo-top{grid-template-columns:1fr 1fr;gap:6px}
+ .pnk-demo-top strong{grid-column:1/-1}
+ .pnk-demo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .pnk-demo-nav button{padding:10px 5px;font-size:12px}
+ .pnk-demo-runner{padding:6px}
+}
+</style>
+<script id="pnk-dec19-functional-update">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const demoTests=[
+ {id:'upsc-full-free-1',exam:'UPSC',subject:'Full Mock',kind:'full',title:'UPSC Full Mock Test 1 — FREE',minutes:8,questions:[
+  {hi:'भारतीय संविधान कब लागू हुआ?',en:'When did the Constitution of India come into effect?',oHi:['15 अगस्त 1947','26 जनवरी 1950','26 नवंबर 1949','2 अक्टूबर 1950'],oEn:['15 August 1947','26 January 1950','26 November 1949','2 October 1950'],a:1,whyHi:'भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।',whyEn:'The Constitution of India came into effect on 26 January 1950.'},
+  {hi:'मौलिक अधिकार संविधान के किस भाग में दिए गए हैं?',en:'Fundamental Rights are provided in which Part of the Constitution?',oHi:['भाग I','भाग II','भाग III','भाग IV'],oEn:['Part I','Part II','Part III','Part IV'],a:2,whyHi:'मौलिक अधिकार संविधान के भाग III में हैं।',whyEn:'Fundamental Rights are contained in Part III.'},
+  {hi:'भारत का राष्ट्रीय पशु कौन है?',en:'What is the national animal of India?',oHi:['एशियाई हाथी','बंगाल टाइगर','एशियाई सिंह','तेंदुआ'],oEn:['Asian Elephant','Bengal Tiger','Asiatic Lion','Leopard'],a:1,whyHi:'बंगाल टाइगर भारत का राष्ट्रीय पशु है।',whyEn:'The Bengal tiger is the national animal of India.'},
+  {hi:'लोकसभा का सामान्य कार्यकाल कितने वर्ष का होता है?',en:'What is the normal term of the Lok Sabha?',oHi:['4 वर्ष','5 वर्ष','6 वर्ष','7 वर्ष'],oEn:['4 years','5 years','6 years','7 years'],a:1,whyHi:'लोकसभा का सामान्य कार्यकाल 5 वर्ष है।',whyEn:'The normal term of the Lok Sabha is five years.'},
+  {hi:'भारत में हरित क्रांति मुख्यतः किससे संबंधित है?',en:'The Green Revolution in India is mainly associated with what?',oHi:['दुग्ध उत्पादन','खाद्यान्न उत्पादन','मत्स्य उत्पादन','वन संरक्षण'],oEn:['Milk production','Food-grain production','Fish production','Forest conservation'],a:1,whyHi:'हरित क्रांति का संबंध खाद्यान्न उत्पादन में वृद्धि से है।',whyEn:'The Green Revolution is associated with increased food-grain production.'}
+ ]},
+ {id:'jh-gk-free-1',exam:'Jharkhand Exams',subject:'Jharkhand GK',kind:'subject',title:'Jharkhand GK Subject Test 1 — FREE',minutes:8,questions:[
+  {hi:'झारखंड राज्य का गठन कब हुआ?',en:'When was the state of Jharkhand formed?',oHi:['15 नवंबर 2000','1 नवंबर 2000','26 जनवरी 2001','15 अगस्त 2000'],oEn:['15 November 2000','1 November 2000','26 January 2001','15 August 2000'],a:0,whyHi:'झारखंड का गठन 15 नवंबर 2000 को हुआ।',whyEn:'Jharkhand was formed on 15 November 2000.'},
+  {hi:'झारखंड की राजधानी कौन-सी है?',en:'What is the capital of Jharkhand?',oHi:['धनबाद','जमशेदपुर','राँची','बोकारो'],oEn:['Dhanbad','Jamshedpur','Ranchi','Bokaro'],a:2,whyHi:'राँची झारखंड की राजधानी है।',whyEn:'Ranchi is the capital of Jharkhand.'},
+  {hi:'बेतला राष्ट्रीय उद्यान किस राज्य में स्थित है?',en:'Betla National Park is located in which state?',oHi:['बिहार','झारखंड','ओडिशा','छत्तीसगढ़'],oEn:['Bihar','Jharkhand','Odisha','Chhattisgarh'],a:1,whyHi:'बेतला राष्ट्रीय उद्यान झारखंड के लातेहार क्षेत्र में है।',whyEn:'Betla National Park is in the Latehar region of Jharkhand.'},
+  {hi:'झारखंड का प्रमुख खनिज संसाधन कौन-सा है?',en:'Which is a major mineral resource of Jharkhand?',oHi:['सोना','कोयला','नमक','पेट्रोलियम'],oEn:['Gold','Coal','Salt','Petroleum'],a:1,whyHi:'झारखंड कोयला भंडार और खनन के लिए प्रमुख है।',whyEn:'Jharkhand is a major coal-bearing and mining state.'},
+  {hi:'सरहुल पर्व मुख्यतः किससे जुड़ा है?',en:'The Sarhul festival is mainly associated with what?',oHi:['प्रकृति और साल वृक्ष','समुद्र पूजा','फसल कटाई के बाद दीपोत्सव','नौका उत्सव'],oEn:['Nature and the sal tree','Sea worship','A post-harvest festival of lamps','Boat festival'],a:0,whyHi:'सरहुल प्रकृति, वसंत और साल वृक्ष से जुड़ा आदिवासी पर्व है।',whyEn:'Sarhul is a tribal festival associated with nature, spring and the sal tree.'}
+ ]}
+];
+let current=null,answers=[],review=new Set(),qIndex=0,seconds=0,timer=null,lang='hi',submitted=false;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function testFor(exam,kind,subject){return demoTests.filter(t=>t.exam===exam&&t.kind===kind&&(!subject||t.subject===subject));}
+function topScroll(){window.scrollTo({top:0,behavior:'instant'});}
+function renderSlots(type,subj){
+ const h=$('pnkExamHeader'); if(!h)return;
+ const heading=type==='full'?'Full Mock Test':subj+' — Subject-wise Test';
+ const available=testFor(selectedExam,type,subj);
+ const cards=Array.from({length:8},(_,i)=>{
+  const t=available[i];
+  if(t)return `<button type="button" class="pnk-flow-card pnk-live-slot" data-demo-test="${t.id}"><span class="pnk-flow-tag">FREE</span><b>📝 ${esc(t.title)}</b><small>${t.questions.length} Questions • ${t.minutes} Minutes</small><span class="pnk-slot-empty">अभी शुरू करें / Start Test</span></button>`;
+  return `<div class="pnk-flow-card pnk-empty-test ${i<2?'free':'premium'}"><span class="pnk-flow-tag">${i<2?'FREE':'PREMIUM'}</span><b>📝 Mock Test ${i+1}</b><small>${i<2?'अभी कोई अतिरिक्त Free Test उपलब्ध नहीं':'Admin द्वारा कीमत और access तय होगा'}</small><span class="pnk-slot-empty">अभी टेस्ट उपलब्ध नहीं है</span></div>`;
+ }).join('');
+ h.classList.remove('hidden');
+ h.innerHTML=`<div class="pnk-flow-title"><div><h3>${esc(selectedExam)} — ${heading}</h3><p>पहले दो स्लॉट Free रखे गए हैं। उपलब्ध Free Test पर क्लिक करके अभ्यास करें।</p></div><button class="pnk-flow-back" id="pnkBackSlots">← वापस</button></div><div class="pnk-flow-grid">${cards}</div><p class="pnk-admin-note">ये दो अभ्यास टेस्ट वेबसाइट का चलने वाला Preview हैं। बाकी स्लॉट में Admin द्वारा प्रकाशित टेस्ट जोड़े जा सकते हैं।</p>`;
+ $('pnkBackSlots').onclick=()=>type==='full'?openExam(selectedExam):openSubjects();
+ h.querySelectorAll('[data-demo-test]').forEach(b=>b.addEventListener('click',()=>startDemo(b.dataset.demoTest)));
+}
+let selectedExam='';
+const examSubjects={
+ 'UPSC':['History','Geography','Polity','Economy','Environment','Science & Technology','Current Affairs','CSAT'],
+ 'Jharkhand Exams':['Jharkhand GK','History','Geography','Polity','Economy','Mathematics','Reasoning','Science','Current Affairs'],
+ 'SSC':['General Intelligence & Reasoning','Quantitative Aptitude','English','General Awareness'],
+ 'Railway':['Mathematics','Reasoning','General Science','General Awareness'],
+ 'Defence':['Mathematics','English','General Knowledge','Reasoning'],
+ 'Teaching':['Child Development & Pedagogy','Hindi','English','Mathematics','Environmental Studies'],
+ 'Other Exams':['General Knowledge','Reasoning','Mathematics','English','Current Affairs']
+};
+function showHeader(html){const h=$('pnkExamHeader');h.classList.remove('hidden');h.innerHTML=html;topScroll();}
+function backToCategories(){clearInterval(timer);document.body.classList.remove('test-active');$('testRunner').style.display='none';$('pnkExamHeader').classList.add('hidden');$('pnkExamHeader').innerHTML='';$('mockModeGrid').classList.add('hidden');$('testCategoryGrid').classList.remove('hidden');$('test-zone-heading')?.classList.remove('hidden');}
+function openExam(exam){
+ selectedExam=exam;$('testCategoryGrid').classList.add('hidden');$('mockModeGrid').classList.add('hidden');
+ showHeader(`<div class="pnk-flow-title"><div><h3>${esc(exam)}</h3><p>इस परीक्षा के लिए टेस्ट का प्रकार चुनें।</p></div><button class="pnk-flow-back" id="pnkBackCategories">← परीक्षा बदलें</button></div><div class="pnk-flow-grid"><button class="pnk-flow-card" id="pnkFullMode"><b>📝 Full Mock Test</b><small>सभी विषयों का संयुक्त टेस्ट</small></button><button class="pnk-flow-card" id="pnkSubjectMode"><b>📘 Subject-wise Test</b><small>अपना विषय चुनकर टेस्ट दें</small></button></div>`);
+ $('pnkBackCategories').onclick=backToCategories;$('pnkFullMode').onclick=()=>renderSlots('full','');$('pnkSubjectMode').onclick=openSubjects;
+}
+function openSubjects(){
+ const list=examSubjects[selectedExam]||examSubjects['Other Exams'];
+ showHeader(`<div class="pnk-flow-title"><div><h3>${esc(selectedExam)} — Subject-wise Test</h3><p>अपना विषय चुनें।</p></div><button class="pnk-flow-back" id="pnkBackModes">← वापस</button></div><div class="pnk-flow-grid">${list.map((x,i)=>`<button class="pnk-flow-card" data-subject="${i}"><b>📗 ${esc(x)}</b><small>Subject-wise Mock Tests</small></button>`).join('')}</div>`);
+ $('pnkBackModes').onclick=()=>openExam(selectedExam);
+ $('pnkExamHeader').querySelectorAll('[data-subject]').forEach(b=>b.onclick=()=>renderSlots('subject',list[+b.dataset.subject]));
+}
+function startDemo(id){
+ current=demoTests.find(t=>t.id===id);if(!current)return;
+ answers=Array(current.questions.length).fill(null);review=new Set();qIndex=0;seconds=current.minutes*60;submitted=false;lang=localStorage.getItem('pnk_language')||'hi';
+ $('pnkExamHeader').classList.add('hidden');$('testCategoryGrid').classList.add('hidden');$('mockModeGrid').classList.add('hidden');$('testRunner').style.display='block';document.body.classList.add('test-active');
+ renderQuestion();clearInterval(timer);timer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)submitDemo();},1000);topScroll();
+}
+function updateTimer(){const e=$('pnkDemoTimer');if(e){const m=Math.floor(Math.max(0,seconds)/60),s=Math.max(0,seconds)%60;e.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}}
+function renderQuestion(){
+ const q=current.questions[qIndex],opts=lang==='hi'?q.oHi:q.oEn;
+ $('testRunner').innerHTML=`<div class="pnk-demo-runner"><div class="pnk-demo-top"><strong>${esc(current.title)}</strong><span>⏱ <b id="pnkDemoTimer"></b></span><button id="pnkDemoLang">${lang==='hi'?'English':'हिंदी'}</button><button id="pnkDemoGrid">Grid</button><button id="pnkDemoSubmit">Submit</button></div><div id="pnkDemoQuestionGrid" class="pnk-demo-grid" hidden>${current.questions.map((_,i)=>`<button data-q="${i}" class="${answers[i]!==null?'answered':''} ${review.has(i)?'review':''} ${i===qIndex?'current':''}">${i+1}</button>`).join('')}</div><div class="pnk-demo-question"><div class="muted">Question ${qIndex+1} of ${current.questions.length}</div><h3>${esc(lang==='hi'?q.hi:q.en)}</h3>${opts.map((o,i)=>`<button class="pnk-demo-option ${answers[qIndex]===i?'selected':''}" data-option="${i}"><b>${'ABCD'[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="pnk-demo-nav"><button id="pnkDemoPrev" ${qIndex===0?'disabled':''}>← Previous</button><button id="pnkDemoReview">${review.has(qIndex)?'★ Reviewed':'☆ Mark Review'}</button><button id="pnkDemoNext">${qIndex===current.questions.length-1?'Finish':'Next →'}</button></div></div>`;
+ updateTimer();
+ $('pnkDemoLang').onclick=()=>{lang=lang==='hi'?'en':'hi';renderQuestion();};
+ $('pnkDemoGrid').onclick=()=>{$('pnkDemoQuestionGrid').hidden=!$('pnkDemoQuestionGrid').hidden;};
+ $('pnkDemoSubmit').onclick=submitDemo;
+ $('pnkDemoPrev').onclick=()=>{if(qIndex>0){qIndex--;renderQuestion();}};
+ $('pnkDemoNext').onclick=()=>{if(qIndex<current.questions.length-1){qIndex++;renderQuestion();}else submitDemo();};
+ $('pnkDemoReview').onclick=()=>{review.has(qIndex)?review.delete(qIndex):review.add(qIndex);renderQuestion();};
+ $('pnkDemoQuestionGrid').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qIndex=+b.dataset.q;renderQuestion();});
+ $('testRunner').querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{answers[qIndex]=+b.dataset.option;renderQuestion();});
+}
+function submitDemo(){
+ if(submitted)return;submitted=true;clearInterval(timer);const total=current.questions.length;
+ const correct=answers.reduce((n,a,i)=>n+(a===current.questions[i].a?1:0),0),wrong=answers.reduce((n,a,i)=>n+(a!==null&&a!==current.questions[i].a?1:0),0),blank=total-correct-wrong,score=correct;
+ try{const hist=JSON.parse(localStorage.getItem('pnk_demo_test_history')||'[]');hist.unshift({title:current.title,score,total,date:new Date().toLocaleString()});localStorage.setItem('pnk_demo_test_history',JSON.stringify(hist.slice(0,20)));}catch(e){}
+ $('testRunner').innerHTML=`<div class="pnk-demo-runner"><div class="pnk-demo-result"><h2>🎉 Test Result / टेस्ट परिणाम</h2><h3>${esc(current.title)}</h3><div class="pnk-flow-grid"><div class="pnk-flow-card"><b>${score}/${total}</b><small>Score</small></div><div class="pnk-flow-card"><b>${correct}</b><small>Correct</small></div><div class="pnk-flow-card"><b>${wrong}</b><small>Wrong</small></div><div class="pnk-flow-card"><b>${blank}</b><small>Unanswered</small></div></div><p><b>Percentage:</b> ${Math.round(score/total*100)}%</p><div class="pnk-demo-actions"><button class="pnk-flow-back" id="pnkShowSolutions">View Solutions / समाधान देखें</button> <button class="pnk-flow-back" id="pnkExitTest">Back to Tests</button></div></div><div id="pnkSolutionArea" hidden></div></div>`;
+ $('pnkShowSolutions').onclick=showSolutions;$('pnkExitTest').onclick=()=>{document.body.classList.remove('test-active');$('testRunner').style.display='none';$('testRunner').innerHTML='';$('pnkExamHeader').classList.remove('hidden');renderSlots(current.kind,current.subject==='Full Mock'?'':current.subject);topScroll();};
+}
+function showSolutions(){
+ const root=$('pnkSolutionArea');root.hidden=false;
+ root.innerHTML=`<h2>Solutions / उत्तर और व्याख्या</h2>${current.questions.map((q,i)=>{const opts=lang==='hi'?q.oHi:q.oEn;return `<article class="pnk-demo-solution"><b>Q${i+1}. ${esc(lang==='hi'?q.hi:q.en)}</b><p class="right">Correct: ${'ABCD'[q.a]}. ${esc(opts[q.a])}</p>${answers[i]!==null&&answers[i]!==q.a?`<p class="wrong">Your answer: ${'ABCD'[answers[i]]}. ${esc(opts[answers[i]])}</p>`:''}<p>${esc(lang==='hi'?q.whyHi:q.whyEn)}</p></article>`;}).join('')}`;
+ root.scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.selectTestCategory=openExam;window.resetTestCategories=backToCategories;window.backToExamChoices=backToCategories;window.backToSubjects=()=>renderSlots('subject',current?.subject||'');
+document.addEventListener('DOMContentLoaded',()=>{
+ const headerAuth=$('headerAuthButton');
+ if(headerAuth)headerAuth.onclick=()=>{showPage('account');setTimeout(()=>$('email')?.focus(),100);};
+ // Preview-only local account. This is not secure production authentication.
+ const authForm=$('authForm'),switchBtn=$('switchMode'),fullName=$('fullName'),submit=$('submitAuth');
+ let signup=false;
+ const setAuthMode=()=>{if(fullName)fullName.classList.toggle('hidden',!signup);if(submit)submit.textContent=signup?'Create Account / Sign Up':'Student Login';if(switchBtn)switchBtn.textContent=signup?'Login करें':'Sign Up करें';const t=$('authTitle');if(t)t.textContent=signup?'Student Sign Up':'Student Login';};
+ switchBtn?.addEventListener('click',()=>{signup=!signup;setAuthMode();});
+ function loggedIn(user){
+  $('authForms')?.classList.add('pnk-auth-hidden');$('userPanel')?.classList.add('pnk-user-visible');
+  $('studentPanel').style.display='block';$('adminDashboard').style.display='none';
+  $('userName').textContent='नमस्ते, '+(user.name||'Student');$('userEmail').textContent=user.email||'';
+  $('studentAvatar').textContent=(user.name||'S').trim().charAt(0).toUpperCase();
+  $('headerAuthButton')?.classList.add('hidden');$('headerProfileButton')?.classList.add('hidden');$('headerLogoutButton')?.classList.remove('hidden');
+  const hist=JSON.parse(localStorage.getItem('pnk_demo_test_history')||'[]');
+  $('studentResults').innerHTML=hist.length?hist.map(x=>`<p>${esc(x.title)} — ${x.score}/${x.total} (${esc(x.date)})</p>`).join(''):'<span class="tiny">अभी कोई टेस्ट नहीं दिया गया है।</span>';
+ }
+ function loggedOut(){
+  $('authForms')?.classList.remove('pnk-auth-hidden');$('userPanel')?.classList.remove('pnk-user-visible');
+  $('headerAuthButton')?.classList.remove('hidden');$('headerLogoutButton')?.classList.add('hidden');
+ }
+ function saveAccount(user){localStorage.setItem('pnk_preview_account',JSON.stringify(user));sessionStorage.setItem('pnk_preview_session','1');loggedIn(user);}
+ authForm?.addEventListener('submit',e=>{
+  e.preventDefault();const email=$('email')?.value.trim().toLowerCase(),password=$('password')?.value||'',name=fullName?.value.trim()||'Student';
+  if(!email||!password){$('authMessage').textContent='ईमेल और पासवर्ड भरें।';return;}
+  if(password.length<6){$('authMessage').textContent='पासवर्ड कम से कम 6 अक्षर का होना चाहिए।';return;}
+  let saved;try{saved=JSON.parse(localStorage.getItem('pnk_preview_account')||'null');}catch(e){}
+  if(signup){if(saved&&saved.email===email){$('authMessage').textContent='इस ईमेल से Preview Account पहले से है। Login करें।';return;}saveAccount({name,email});signup=false;setAuthMode();}
+  else{if(!saved||saved.email!==email){$('authMessage').textContent='इस डिवाइस पर अकाउंट नहीं मिला। पहले Sign Up करें।';return;}saveAccount(saved);}
+  $('authMessage').textContent='Preview Login सफल हुआ।'; 
+ });
+ const logout=()=>{sessionStorage.removeItem('pnk_preview_session');loggedOut();showPage('home');};
+ $('headerLogoutButton')?.addEventListener('click',logout);
+ $('logoutBtn')?.addEventListener('click',logout);
+ if(sessionStorage.getItem('pnk_preview_session')==='1'){try{const u=JSON.parse(localStorage.getItem('pnk_preview_account')||'null');if(u)loggedIn(u);}catch(e){}}
+ const note=document.createElement('div');note.className='pnk-auth-preview-note';note.textContent='Preview Login: यह केवल इसी ब्राउज़र/डिवाइस पर काम करता है। वास्तविक सुरक्षित Student Login, OTP और Admin Authentication के लिए Firebase/Backend कनेक्शन अभी जोड़ना बाकी है।';
+ $('authForms')?.append(note);
+ $('phoneMethodBtn')?.addEventListener('click',()=>{const msg=$('authMessage');if(msg)msg.textContent='मोबाइल OTP के लिए Firebase Phone Authentication कनेक्शन आवश्यक है; यह अभी सक्रिय नहीं है।';});
+ $('sendPhoneOtp')?.addEventListener('click',()=>{const msg=$('authMessage');if(msg)msg.textContent='OTP सेवा अभी Backend से कनेक्ट नहीं है। Preview के लिए ईमेल Sign Up/Login इस्तेमाल करें।';});
+});
+})();
+</script>
+
 </body></html>
