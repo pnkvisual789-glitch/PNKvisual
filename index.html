@@ -2275,7 +2275,8 @@ const $ = id => document.getElementById(id);
 localStorage.removeItem("pnk_preview_account");
 sessionStorage.removeItem("pnk_preview_session");
 
-let mode = "student";
+let mode = sessionStorage.getItem("pnk_login_mode") || "student";
+if (!["student", "admin"].includes(mode)) mode = "student";
 let signup = false;
 let busy = false;
 
@@ -2288,6 +2289,7 @@ function message(text, isError=false) {
 }
 function setMode(next) {
   mode = next;
+  sessionStorage.setItem("pnk_login_mode", mode);
   signup = false;
   $("studentModeBtn")?.classList.toggle("active", mode === "student");
   $("adminModeBtn")?.classList.toggle("active", mode === "admin");
@@ -2359,14 +2361,43 @@ function friendlyError(err) {
     "auth/email-already-in-use":"इस ईमेल से अकाउंट पहले से मौजूद है। Login करें।",
     "auth/invalid-email":"ईमेल एड्रेस सही नहीं है।",
     "auth/weak-password":"पासवर्ड कम से कम 6 अक्षरों का रखें।",
-    "auth/invalid-credential":"ईमेल या पासवर्ड सही नहीं है।",
-    "auth/user-not-found":"इस ईमेल से अकाउंट नहीं मिला।",
-    "auth/wrong-password":"पासवर्ड सही नहीं है।",
+    "auth/invalid-credential":"Wrong Email ID or Password",
+    "auth/user-not-found":"Wrong Email ID or Password",
+    "auth/wrong-password":"Wrong Email ID or Password",
     "auth/too-many-requests":"बहुत बार कोशिश हुई है। कुछ देर बाद फिर कोशिश करें।",
     "auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।"
   };
   return map[err?.code] || "कुछ गलत हुआ। (" + (err?.code || "unknown") + ") फिर कोशिश करें।";
 }
+
+
+// Accessible show/hide control for the password field.
+(function addPasswordVisibilityToggle(){
+  const password = $("password");
+  if (!password || password.dataset.visibilityReady) return;
+  password.dataset.visibilityReady = "1";
+  const wrap = document.createElement("div");
+  wrap.className = "pnk-password-wrap";
+  password.parentNode.insertBefore(wrap, password);
+  wrap.appendChild(password);
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "pnk-password-toggle";
+  toggle.setAttribute("aria-label", "पासवर्ड दिखाएँ");
+  toggle.setAttribute("aria-pressed", "false");
+  toggle.textContent = "👁";
+  toggle.addEventListener("click", () => {
+    const reveal = password.type === "password";
+    password.type = reveal ? "text" : "password";
+    toggle.setAttribute("aria-label", reveal ? "पासवर्ड छिपाएँ" : "पासवर्ड दिखाएँ");
+    toggle.setAttribute("aria-pressed", String(reveal));
+    toggle.textContent = reveal ? "🙈" : "👁";
+  });
+  wrap.appendChild(toggle);
+  const style = document.createElement("style");
+  style.textContent = ".pnk-password-wrap{position:relative;display:flex;align-items:center;width:100%}.pnk-password-wrap #password{width:100%;padding-right:52px!important}.pnk-password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);min-width:40px;min-height:38px;border:0;border-radius:8px;background:#edf3fa;color:#173e68;font-size:19px;cursor:pointer}.pnk-password-toggle:focus-visible{outline:2px solid #2878c8;outline-offset:2px}";
+  document.head.appendChild(style);
+})();
 
 $("studentModeBtn")?.addEventListener("click", () => setMode("student"));
 $("adminModeBtn")?.addEventListener("click", () => setMode("admin"));
@@ -2431,12 +2462,25 @@ document.addEventListener("submit", async event => {
       }
       message("Student अकाउंट बन गया है।");
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      const isAdminAccount = await checkAdmin(credential.user);
+      if (isAdminAccount) {
+        await signOut(auth);
+        throw new Error("INVALID_STUDENT_LOGIN");
+      }
       message("Login सफल!");
     }
   } catch (err) {
-    if (err.message === "NOT_ADMIN") message("यह Admin अकाउंट नहीं है। Admin UID की जाँच करें।", true);
-    else message(friendlyError(err), true);
+    if (err.message === "NOT_ADMIN" || err.message === "INVALID_STUDENT_LOGIN") {
+      message("Wrong Email ID or Password", true);
+    } else {
+      const authCode = err?.code || "";
+      if (mode === "student" && ["auth/invalid-credential","auth/user-not-found","auth/wrong-password"].includes(authCode)) {
+        message("Wrong Email ID or Password", true);
+      } else {
+        message(friendlyError(err), true);
+      }
+    }
   } finally {
     busy = false;
     $("submitAuth").disabled = false;
@@ -2473,15 +2517,15 @@ if ($("authForms")) legacyNoteObserver.observe($("authForms"), {childList:true})
 onAuthStateChanged(auth, async user => {
   if (!user) { showLoggedOut(); return; }
   const isAdmin = await checkAdmin(user);
-  if (!isAdmin && mode === "admin") {
+  if ((mode === "admin" && !isAdmin) || (mode === "student" && isAdmin)) {
     await signOut(auth);
     showLoggedOut();
-    message("यह Admin अकाउंट नहीं है।", true);
+    message("Wrong Email ID or Password", true);
     return;
   }
   await showLoggedIn(user, isAdmin);
 });
-setMode("student");
+setMode(mode);
 </script>
 
 </body></html>
