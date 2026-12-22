@@ -1,4 +1,3 @@
-
 import { PDFDocument } from "pdf-lib";
 
 const PROJECT_ID = "pnk-visual-academy";
@@ -241,12 +240,15 @@ function decodeFirestoreValue(v) {
   if ("booleanValue" in v) return v.booleanValue;
   if ("timestampValue" in v) return v.timestampValue;
   if ("nullValue" in v) return null;
+
   if ("mapValue" in v) {
     return decodeFirestoreFields(v.mapValue.fields || {});
   }
+
   if ("arrayValue" in v) {
     return (v.arrayValue.values || []).map(decodeFirestoreValue);
   }
+
   return null;
 }
 
@@ -873,7 +875,7 @@ export default {
         });
       }
 
-      // PUBLIC PDF PREVIEW - NO LOGIN REQUIRED
+      // PUBLIC PDF PREVIEW
       if (
         url.pathname === "/preview" &&
         request.method === "GET"
@@ -912,7 +914,6 @@ export default {
           );
         }
 
-        // Preview page count is controlled by Firestore.
         const requestedPages = Number(
           pdfDoc.data.previewPages || 5
         );
@@ -929,25 +930,55 @@ export default {
         );
 
         if (!result.ok) {
+          const detail = await result.text().catch(() => "");
           return json(
-            { error: "PDF not found or download failed" },
-            404
+            {
+              error: "PDF not found or download failed",
+              b2Status: result.status,
+              detail: detail.slice(0, 300)
+            },
+            502
           );
         }
 
         let sourcePdf;
 
         try {
-          const sourceBytes = await result.arrayBuffer();
+          const sourceBytes = new Uint8Array(
+            await result.arrayBuffer()
+          );
+
+          if (sourceBytes.length === 0) {
+            return json({
+              error: "Backblaze returned an empty file",
+              diagnostic: "EMPTY_FILE"
+            }, 422);
+          }
+
+          const headerText = new TextDecoder().decode(
+            sourceBytes.slice(0, 1024)
+          );
+
+          if (!headerText.includes("%PDF-")) {
+            return json({
+              error: "Backblaze response is not a PDF",
+              diagnostic: "PDF_HEADER_MISSING",
+              fileSize: sourceBytes.length,
+              contentType:
+                result.headers.get("content-type") || "unknown"
+            }, 422);
+          }
 
           sourcePdf = await PDFDocument.load(sourceBytes, {
             ignoreEncryption: false
           });
-        } catch (_) {
-          return json(
-            { error: "Stored file is not a readable PDF" },
-            422
-          );
+
+        } catch (error) {
+          return json({
+            error: "PDF parsing failed",
+            diagnostic: "PDF_PARSE_ERROR",
+            detail: String(error?.message || error).slice(0, 300)
+          }, 422);
         }
 
         const count = Math.min(
@@ -987,7 +1018,7 @@ export default {
         });
       }
 
-      // ALL ROUTES BELOW THIS POINT REQUIRE LOGIN
+      // LOGIN REQUIRED FOR REMAINING ROUTES
       const user = await requireUser(request);
       const uid = user.sub;
 
@@ -1438,7 +1469,7 @@ export default {
         });
       }
 
-      // FULL PDF DOWNLOAD - LOGIN REQUIRED
+      // FULL PDF DOWNLOAD
       if (
         url.pathname === "/download" &&
         request.method === "GET"
